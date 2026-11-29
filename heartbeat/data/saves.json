@@ -49,8 +49,10 @@
   {
     "id": "save_bfeef0e53a76",
     "time": "2026-11-28T20:48:37",
-    "pings_passed": 0,
-    "passed_by": [],
+    "pings_passed": 1,
+    "passed_by": [
+      "evt_88d779802d"
+    ],
     "working": false,
     "prev_working": null,
     "by": "claude-scheduled",
@@ -58,5 +60,18 @@
       "open_thread": "heartbeat v0.5.2 built (ZERO NODE stamps count as host signs, missed pulses logged); records carry the work; daily pulse 20:47 ET; next: whatever Sean brings"
     },
     "checksum": "a3b8abc0d3b681cd20db02acea2b04395eb4d844597befbe58477c945d309729"
+  },
+  {
+    "id": "save_16318a659079",
+    "time": "2026-11-29T10:13:50",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": null,
+    "by": "claude-code-session",
+    "state": {
+      "open_thread": "UTE Triadic Hinge v0.1 stages 001-003 built and tested in GitHub ute/triadic_hinge (212 tests; the triad ODE is periodic, so no novelty; a varying clock only re-times it); daily pulse 20:47 ET; next: review of those results (an independent pass) before UTE-004 or the history layer"
+    },
+    "checksum": "2846b431ac5db45ad29336d80f06ac94f68fbd32460a9a6e6f3ff9eb1c6745ce"
   }
 ]
