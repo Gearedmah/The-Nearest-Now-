@@ -1,0 +1,186 @@
+{
+ "run_utc": "2026-11-29T15:13:30Z",
+ "git_commit": "604f72aff3c81d6ff463b5946f5cd366066de72f",
+ "git_dirty_paths": [],
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+ "versions": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sympy": "1.14.0",
+  "matplotlib": "3.11.2"
+ },
+ "seed": 20261129,
+ "config": {
+  "seed": 20261129,
+  "ute001": {
+   "x0_nonzero_sum": [
+    1.0,
+    0.2,
+    -0.5
+   ],
+   "x0_neutral_sum": [
+    1.0,
+    -1.0,
+    0.0
+   ],
+   "omega": 1.3,
+   "drift_h": 0.01,
+   "drift_tau_end": 100.0,
+   "adaptive_tau_end": 1000.0,
+   "adaptive_tolerances": [
+    [
+     0.001,
+     1e-06
+    ],
+    [
+     1e-06,
+     1e-09
+    ],
+    [
+     1e-10,
+     1e-12
+    ]
+   ],
+   "convergence": {
+    "omega": 1.0,
+    "tau_end": 5.0,
+    "steps": {
+     "euler": [
+      0.02,
+      0.01,
+      0.005,
+      0.0025
+     ],
+     "implicit_midpoint": [
+      0.1,
+      0.05,
+      0.025,
+      0.0125
+     ],
+     "rk4": [
+      0.2,
+      0.1,
+      0.05,
+      0.025
+     ]
+    }
+   }
+  },
+  "ute002": {
+   "deltas": [
+    0.0,
+    0.1309,
+    0.261799,
+    0.392699,
+    0.523599,
+    0.654498,
+    0.785398,
+    0.916298,
+    1.047198,
+    1.178097,
+    1.308997,
+    1.439897,
+    1.570796,
+    1.701696,
+    1.832596,
+    1.963495,
+    2.094395,
+    2.225295,
+    2.356194,
+    2.487094,
+    2.617994,
+    2.748894,
+    2.879793,
+    3.010693,
+    3.141593
+   ],
+   "epsilons": [
+    -0.9,
+    -0.8,
+    -0.7,
+    -0.6,
+    -0.5,
+    -0.4,
+    -0.3,
+    -0.2,
+    -0.1,
+    -0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5
+   ],
+   "skew_weights": [
+    1.0,
+    0.5,
+    2.0
+   ],
+   "circulant_eps": 0.05,
+   "tau_end": 20.0
+  },
+  "ute003": {
+   "q_sweep": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.99
+   ],
+   "p_sweep": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "q_clock": 0.8,
+   "random_ratio": {
+    "q_lo": 0.6,
+    "q_hi": 0.9,
+    "N": 400
+   },
+   "clocked_triad_cycles": 25
+  }
+ },
+ "symbolic_all_hold": {
+  "UTE-001": true,
+  "UTE-002": true,
+  "UTE-003": true
+ },
+ "pytest": "212 passed in 7.75s",
+ "outputs_sha256": {
+  "figures/ute001_convergence.png": "8d140bd89a19bafe585edef570caee5f2b438171482962736bdd3ff62ecbfaf5",
+  "figures/ute001_drift.png": "1df57cba3308ea17839aa432c591d80e105795234b771a4a6b4c6f9a1219f00d",
+  "figures/ute001_trajectories.png": "e804597026faa695b8e6f01bff379f697da8d43b842fd20e05ed4d32b71927fb",
+  "figures/ute002_asymmetry.png": "ceecf22498eb0ad3be4fc71289bab2a15cb4f0cd5567777d169319fe30ac5a4d",
+  "figures/ute002_sums.png": "f056b0d6119f070435807dc9b689fbe9d019d97707fbb20491c0e6eeefdea91d",
+  "figures/ute002_sweeps.png": "583350cbf7dbdac7301b7fc573720608fb3d2fa39c736e9a6d94ad1003b17c6d",
+  "figures/ute003_clocks.png": "67fd4783529e06c77a685a7d1736e461d148fd889d8a322b1bc5d056e86b7bf0",
+  "figures/ute003_totals.png": "b7150250fb7b012ece1e1f011cdb34224782ce12311a2738d86b285f37741b03",
+  "figures/ute003_zeno.png": "d08c48421d8b11561f5c0fd42f897f16e6222427265f71672dc60e15fef4ad42",
+  "pytest.txt": "6b05e68f47e73b33a28c52a770caf8b74a7ce2839d1af3954fa67dda16cbca5e",
+  "symbolic.json": "c5eec88d5ad26276da92fcc4445c92924d45e682d9002600ac42ec67ab0dd596",
+  "ute001.json": "843f1a8e3f5e6a025f0e525ef5bf4a3c329e9e8f0119bae9ede228abdea7d99c",
+  "ute002.json": "6a037353711561e988733df617bc653b8b17f617685ce8f4a21824613994675a",
+  "ute003.json": "0bbd3a2d2cf3a67479e9a9e7dc24fc9703d99883515b2eccb46e1dc592143fb5"
+ }
+}

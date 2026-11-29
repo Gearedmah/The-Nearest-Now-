@@ -1,0 +1,24 @@
+name: UTE triadic hinge tests
+
+on:
+  push:
+    paths: ["ute/**", ".github/workflows/ute-tests.yml"]
+  pull_request:
+    paths: ["ute/**", ".github/workflows/ute-tests.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ute/triadic_hinge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Symbolic checks
+        run: python3 src/symbolic.py
+      - name: Tests
+        run: python3 -m pytest -q tests

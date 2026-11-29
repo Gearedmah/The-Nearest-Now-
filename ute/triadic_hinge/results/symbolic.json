@@ -1,0 +1,220 @@
+{
+ "UTE-001": {
+  "generator_matches_spec_equations": {
+   "holds": true,
+   "detail": "omega*M*x == spec RHS"
+  },
+  "generator_is_cross_product_with_(1,1,1)": {
+   "holds": true,
+   "detail": "M x = (1,1,1) x x"
+  },
+  "generator_skew_symmetric": {
+   "holds": true,
+   "detail": "M + M^T = 0"
+  },
+  "sum_invariant": {
+   "holds": true,
+   "detail": "d/dtau (a+h+b) = 0"
+  },
+  "squared_sum_invariant": {
+   "holds": true,
+   "detail": "d/dtau (a^2+h^2+b^2) = 0"
+  },
+  "characteristic_polynomial": {
+   "holds": true,
+   "detail": "det(lambda I - omega M) = lambda**3 + 3*lambda*omega**2"
+  },
+  "eigenvalues": {
+   "holds": true,
+   "detail": "eigenvalues = ['-sqrt(3)*I*omega', '0', 'sqrt(3)*I*omega']"
+  },
+  "eigenvector_+i_sqrt3": {
+   "holds": true,
+   "detail": "M (1, zeta^2, zeta) = i sqrt3 (1, zeta^2, zeta): h lags a by 120 degrees for omega > 0"
+  },
+  "eigenvector_0_is_(1,1,1)": {
+   "holds": true,
+   "detail": "M (1,1,1) = 0"
+  },
+  "M_cubed": {
+   "holds": true,
+   "detail": "M^3 = -3 M"
+  },
+  "M_squared": {
+   "holds": true,
+   "detail": "M^2 = J - 3I"
+  },
+  "propagator_solves_ode": {
+   "holds": true,
+   "detail": "d/dtau E = omega M E"
+  },
+  "propagator_initial_identity": {
+   "holds": true,
+   "detail": "E(0) = I"
+  },
+  "propagator_orthogonal": {
+   "holds": true,
+   "detail": "E^T E = I"
+  },
+  "propagator_det_one": {
+   "holds": true,
+   "detail": "det E = 1 (a rotation)"
+  },
+  "propagator_period": {
+   "holds": true,
+   "detail": "E(tau + 2pi/(sqrt3 omega)) = E(tau)"
+  },
+  "depends_only_on_omega_tau": {
+   "holds": true,
+   "detail": "omega -> k omega, tau -> tau/k leaves E unchanged: omega has no scale of its own"
+  },
+  "equal_amplitude_120_solution": {
+   "holds": true,
+   "detail": "s/3 + A cos(phi + sqrt3 omega tau - 2pi j/3) (j=0,1,2 for a,h,b; h lags a) solves the ODE for any s"
+  },
+  "that_solution_sum": {
+   "holds": true,
+   "detail": "a+h+b = s"
+  },
+  "that_solution_squared_sum": {
+   "holds": true,
+   "detail": "a^2+h^2+b^2 = 3*A**2/2 + s**2/3"
+  },
+  "omega_zero_control": {
+   "holds": true,
+   "detail": "omega = 0: every state is fixed"
+  }
+ },
+ "UTE-002": {
+  "three_phase_sum_zero": {
+   "holds": true,
+   "detail": "sum A sin(theta + 2pi j/3) = 0"
+  },
+  "three_phase_squared_sum": {
+   "holds": true,
+   "detail": "sum of squares = 3*A**2/2"
+  },
+  "signed_sum_is_Im(e^itheta S)": {
+   "holds": true,
+   "detail": "sum u_j = Im(e^{i theta} S), so it vanishes for all theta iff S = 0"
+  },
+  "squared_sum_is_mean_minus_Re(e^2itheta Q)/2": {
+   "holds": true,
+   "detail": "sum u_j^2 = sum A_j^2/2 - Re(e^{2i theta} Q)/2, so it is constant iff Q = 0"
+  },
+  "newton_identity": {
+   "holds": true,
+   "detail": "e2 = (e1^2 - p2)/2, so S = Q = 0 forces e2 = 0"
+  },
+  "S=Q=0_means_roots_of_Z^3=c": {
+   "holds": true,
+   "detail": "the z_j are roots of Z^3 - e1 Z^2 + e2 Z - e3; with e1 = e2 = 0 they are the cube roots of e3: equal modulus, 120 degrees apart"
+  },
+  "zeta_rotation_preserves_cube": {
+   "holds": true,
+   "detail": "zeta^3 = 1"
+  },
+  "converse_equal_120_gives_S=Q=0": {
+   "holds": true,
+   "detail": "equal amplitudes, 120 degrees: S = Q = 0"
+  },
+  "phase_offset_|S|^2": {
+   "holds": true,
+   "detail": "one channel shifted by delta: |S| = 2A|sin(delta/2)|"
+  },
+  "phase_offset_|Q|^2": {
+   "holds": true,
+   "detail": "and |Q| = 2A^2|sin delta|"
+  },
+  "amplitude_change_S": {
+   "holds": true,
+   "detail": "one channel scaled by (1+eps): S = A eps"
+  },
+  "counterexample_S=0_Q!=0": {
+   "holds": true,
+   "detail": "amps (1,1,sqrt2), phases (0, 90, 225 deg): signed sum cancels, squared sum oscillates (Q = 2i)"
+  },
+  "counterexample_Q=0_S!=0": {
+   "holds": true,
+   "detail": "equal amps, phases (0, 60, 120 deg): squared sum constant, signed sum oscillates (S = 1 + i sqrt3)"
+  },
+  "skew_asym_keeps_c.x": {
+   "holds": true,
+   "detail": "d/dtau (c . x) = 0"
+  },
+  "skew_asym_keeps_|x|^2": {
+   "holds": true,
+   "detail": "d/dtau |x|^2 = 0"
+  },
+  "skew_asym_breaks_sum": {
+   "holds": true,
+   "detail": "d/dtau (a+h+b) = x . ((1,1,1) x c) = -a*c2 + a*c3 - b*c1 + b*c2 + c1*h - c3*h; zero for all x only if c is parallel to (1,1,1)"
+  },
+  "circulant_sum_decays": {
+   "holds": true,
+   "detail": "d/dtau (a+h+b) = -eps omega (a+h+b)"
+  },
+  "circulant_squared_sum": {
+   "holds": true,
+   "detail": "d/dtau |x|^2 = eps omega (|x|^2 - (a+h+b)^2)"
+  },
+  "circulant_eigenvalues": {
+   "holds": true,
+   "detail": "eigenvalues/omega = -eps, eps/2 +- i sqrt3 (2+eps)/2  (char poly (epsilon + lambda)*(epsilon**2 - epsilon*lambda + 3*epsilon + lambda**2 + 3))"
+  }
+ },
+ "UTE-003": {
+  "geometric_partial_sum": {
+   "holds": true,
+   "detail": "sum_(n<N) T0 q^n = T0*(1 - q**N)/(1 - q) (q != 1)"
+  },
+  "geometric_total_example_q=1/2": {
+   "holds": true,
+   "detail": "q = 1/2: total = 2 T0"
+  },
+  "geometric_total_general": {
+   "holds": true,
+   "detail": "q = 9/10: total = 10 T0; in general T0/(1-q) for 0<q<1 (q^N -> 0)"
+  },
+  "geometric_q_to_1_diverges": {
+   "holds": true,
+   "detail": "T0/(1-q) -> infinity as q -> 1-: the constant clock has no Zeno point"
+  },
+  "cycles_by_time_t": {
+   "holds": true,
+   "detail": "cycles completed by elapsed t: log(1 - t*(1 - q)/T0)/log(q) (finite only for t < T0/(1-q))"
+  },
+  "scale_covariance": {
+   "holds": true,
+   "detail": "t -> k t, T0 -> k T0 leaves the cycle count (and so phase in degrees) unchanged: no absolute frequency"
+  },
+  "power_p=2_total": {
+   "holds": true,
+   "detail": "p = 2: total = zeta(2) T0 = pi^2/6 T0"
+  },
+  "power_p=1/2_convergence": {
+   "holds": true,
+   "detail": "p = 1/2: total finite = False (finite iff p > 1)"
+  },
+  "power_p=1_convergence": {
+   "holds": true,
+   "detail": "p = 1: total finite = False (finite iff p > 1)"
+  },
+  "power_p=3/2_convergence": {
+   "holds": true,
+   "detail": "p = 3/2: total finite = True (finite iff p > 1)"
+  },
+  "power_p=2_convergence": {
+   "holds": true,
+   "detail": "p = 2: total finite = True (finite iff p > 1)"
+  },
+  "power_ratio_tends_to_1": {
+   "holds": true,
+   "detail": "q_n = ((n+1)/(n+2))^p -> 1: a varying ratio"
+  },
+  "varying_rate_is_reparametrization": {
+   "holds": true,
+   "detail": "with omega(t) = W'(t), x(t) = exp(W(t) M) x0 solves dx/dt = omega(t) M x: same orbit, new timing"
+  }
+ }
+}

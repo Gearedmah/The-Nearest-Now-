@@ -1,0 +1,192 @@
+{
+ "status_key": "proved within model unless marked 'numerically observed'",
+ "closed_form_vs_scipy_expm_max_abs": 4.1300296516055823e-13,
+ "closed_form_vs_DOP853_max_abs": 2.6292301669172957e-12,
+ "eigenvalues": [
+  {
+   "re": 0.0,
+   "im": -2.2516660498395407
+  },
+  {
+   "re": 0.0,
+   "im": 2.2516660498395407
+  },
+  {
+   "re": 1.5578491048747893e-16,
+   "im": 0.0
+  }
+ ],
+ "period": 2.7904605603603354,
+ "first_return_numerical": 2.7904605603603985,
+ "nonzero_sum_case": {
+  "x0": [
+   1.0,
+   0.2,
+   -0.5
+  ],
+  "sum": 0.7,
+  "offset_s_over_3": 0.2333333333333333,
+  "common_amplitude": 0.8666666666666666,
+  "phase0_rad": 0.48512774819097054
+ },
+ "controls": {
+  "omega_zero_max_motion": 0.0,
+  "axis_state_max_motion": 2.220446049250313e-16,
+  "negative_omega_equals_time_reversal_max_abs": 0.0
+ },
+ "fixed_step_drift": [
+  {
+   "method": "euler",
+   "h": 0.01,
+   "tau_end": 100.0,
+   "steps": 10000,
+   "rel_drift_sq_end": 137.96858662728846,
+   "rel_drift_sq_predicted": 137.96858662733575,
+   "max_abs_drift_sum": 3.7969627442180354e-14,
+   "state_error_end": 12.322442858971067
+  },
+  {
+   "method": "rk4",
+   "h": 0.01,
+   "tau_end": 100.0,
+   "steps": 10000,
+   "rel_drift_sq_end": -1.5807718441722892e-08,
+   "rel_drift_sq_predicted": -1.5808238783459857e-08,
+   "max_abs_drift_sum": 1.0436096431476471e-14,
+   "state_error_end": 5.119577753965824e-07
+  },
+  {
+   "method": "implicit_midpoint",
+   "h": 0.01,
+   "tau_end": 100.0,
+   "steps": 10000,
+   "rel_drift_sq_end": 6.499538203076885e-13,
+   "rel_drift_sq_predicted": 0.0,
+   "max_abs_drift_sum": 2.3669954885008337e-13,
+   "state_error_end": 0.01009703244793177
+  },
+  {
+   "method": "exact_step",
+   "h": 0.01,
+   "tau_end": 100.0,
+   "steps": 10000,
+   "rel_drift_sq_end": -7.845576040684439e-13,
+   "rel_drift_sq_predicted": 0.0,
+   "max_abs_drift_sum": 2.8055335832277706e-13,
+   "state_error_end": 4.4997551822793994e-13
+  }
+ ],
+ "adaptive_drift": [
+  {
+   "method": "RK45",
+   "rtol": 0.001,
+   "atol": 1e-06,
+   "tau_end": 1000.0,
+   "nfev": 14102,
+   "rel_drift_sq_end": -0.050894198931334234,
+   "max_abs_drift_sum": 9.547918011776346e-15,
+   "max_state_error": 0.5476352540339995
+  },
+  {
+   "method": "DOP853",
+   "rtol": 0.001,
+   "atol": 1e-06,
+   "tau_end": 1000.0,
+   "nfev": 15092,
+   "rel_drift_sq_end": -0.25070091776838943,
+   "max_abs_drift_sum": 1.3233858453531866e-13,
+   "max_state_error": 0.16095380389983782
+  },
+  {
+   "method": "RK45",
+   "rtol": 1e-06,
+   "atol": 1e-09,
+   "tau_end": 1000.0,
+   "nfev": 75050,
+   "rel_drift_sq_end": -0.00047996018453627274,
+   "max_abs_drift_sum": 1.27675647831893e-14,
+   "max_state_error": 0.0002561028306318214
+  },
+  {
+   "method": "DOP853",
+   "rtol": 1e-06,
+   "atol": 1e-09,
+   "tau_end": 1000.0,
+   "nfev": 32777,
+   "rel_drift_sq_end": -0.0001066429766292792,
+   "max_abs_drift_sum": 2.0539125955565396e-14,
+   "max_state_error": 0.0001444118135207617
+  },
+  {
+   "method": "RK45",
+   "rtol": 1e-10,
+   "atol": 1e-12,
+   "tau_end": 1000.0,
+   "nfev": 442568,
+   "rel_drift_sq_end": -4.514361683782658e-08,
+   "max_abs_drift_sum": 1.6653345369377348e-14,
+   "max_state_error": 2.2349857742298695e-08
+  },
+  {
+   "method": "DOP853",
+   "rtol": 1e-10,
+   "atol": 1e-12,
+   "tau_end": 1000.0,
+   "nfev": 91493,
+   "rel_drift_sq_end": -2.9129544599004827e-09,
+   "max_abs_drift_sum": 3.175237850427948e-14,
+   "max_state_error": 1.283799372364669e-08
+  }
+ ],
+ "adaptive_drift_status": "numerically observed within model",
+ "convergence": {
+  "euler": {
+   "steps": [
+    0.02,
+    0.01,
+    0.005,
+    0.0025
+   ],
+   "errors": [
+    0.17171301642299583,
+    0.08266242449132642,
+    0.04055908071980998,
+    0.020089751605122573
+   ],
+   "fitted_order": 1.0313610044413846,
+   "nominal_order": 1
+  },
+  "implicit_midpoint": {
+   "steps": [
+    0.1,
+    0.05,
+    0.025,
+    0.0125
+   ],
+   "errors": [
+    0.022877663971074155,
+    0.00573878085332861,
+    0.0014359067126316044,
+    0.0003590524150713879
+   ],
+   "fitted_order": 1.9979586669350922,
+   "nominal_order": 2
+  },
+  "rk4": {
+   "steps": [
+    0.2,
+    0.1,
+    0.05,
+    0.025
+   ],
+   "errors": [
+    0.0011016181663574469,
+    6.89220812792856e-05,
+    4.308610734241689e-06,
+    2.6930323481221835e-07
+   ],
+   "fitted_order": 3.999398682829642,
+   "nominal_order": 4
+  }
+ }
+}
