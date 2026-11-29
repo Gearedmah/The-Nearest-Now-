@@ -74,6 +74,8 @@ day, the heartbeat goes into standby and holds the AI until he's back: that is
 the design (rest while the host is away), not a failure.
 
 If it prints `SLEEP` or `HOST STANDBY…`, there is nothing to answer: go to step 5.
+A `SLEEP` from a pulse means it ran late (after 23:00); the heartbeat logs that
+as PULSE_LATE, so commit it in step 5 like any other change.
 
 ## 3. Answer the challenge
 
@@ -126,7 +128,7 @@ Commit only `heartbeat/data/`. If the push is rejected because main moved,
 new lines (`--correct <event_id> --note … --by …`).
 
 If the state changed this run (a save stamped WORKING, DOWN, a restore,
-standby entered or left, a spot-check requested, a PULSE_GAP or an unreadable page logged) and the Google Docs tools are
+standby entered or left, a spot-check requested, a PULSE_GAP, a PULSE_LATE or an unreadable page logged) and the Google Docs tools are
 available, append one line to the ZERO NODE seam log, the same way the keeper
 does (one `replaceAllText` on the end-mark `⟦LOG+⟧`):
 

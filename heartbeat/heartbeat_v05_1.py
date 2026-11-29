@@ -74,6 +74,7 @@ D1  The ZERO NODE seam log is a host sign: --seam-log reads the page, and its
 D2  An unreadable page falls back to the other sources and is logged as a NOTE.
 D3  A gap of more than pulse_gap_hours since the log's last event is logged as
     PULSE_GAP, so a missed pulse isn't read as a quiet day.
+D4  A session-mode pulse that arrives outside awake hours logs PULSE_LATE.
 """
 
 from __future__ import annotations
@@ -1636,7 +1637,12 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.challenge:
         hb = Heartbeat([SessionResponder(args.responder)], host=host, data_dir=data_dir, console=print)
         if not hb.awake(now) and not args.emergency:
-            print("SLEEP: outside awake hours; nothing to do.")
+            # D4: a session-mode pulse only arrives at night when it ran late (a restart, a
+            # queue); say so now, so the skipped pulse is on record the same night.
+            hb.log.record(now, "PULSE_LATE",
+                          f"pulse arrived at {now:%H:%M}, outside awake hours "
+                          f"({hb.cfg['awake_from']:02d}:00 to {hb.cfg['awake_until']:02d}:00); skipped, nothing answered")
+            print("SLEEP: outside awake hours; nothing to do (logged as PULSE_LATE).")
             return 0
         hb.note_pulse_gap(now)
         if seam_note:

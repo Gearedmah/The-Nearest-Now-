@@ -173,6 +173,15 @@ class TestPulseGap(CliBase):
         self.assertEqual(gap["since"], "2026-11-25T20:48:00")
         self.assertEqual(gap["gap_hours"], 48.0)
 
+    def test_a_late_pulse_is_logged_the_same_night(self):
+        # Nov 27: a restart delayed the 20:47 pulse to 23:23, after awake hours
+        out = self.run_main(dt.datetime(2026, 11, 27, 23, 23), "--challenge", "--responder", "claude-scheduled",
+                            "--seam-log", str(self.page))
+        self.assertIn("SLEEP", out)
+        late = self.events("PULSE_LATE")[-1]
+        self.assertIn("23:23", late["message"])
+        self.assertFalse(self.events("SESSION_CHALLENGE"))
+
     def test_a_daily_pulse_is_not_a_gap(self):
         for day in (25, 26):
             self.run_main(dt.datetime(2026, 11, day, 20, 48), "--challenge", "--responder", "claude-scheduled",

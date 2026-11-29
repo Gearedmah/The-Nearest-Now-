@@ -29,7 +29,7 @@ The build as received is in the git history (commit "heartbeat v0.5.1 and
 EXP-005 documents, as received"), so every repair is visible as a diff.
 
 ```
-python3 -m pytest heartbeat exp005          # 78 tests
+python3 -m pytest heartbeat exp005          # 79 tests
 python3 heartbeat/heartbeat_v05_1.py --status
 ```
 
@@ -80,7 +80,13 @@ them.
 - D3: when nothing was logged for more than 26 hours, the next pulse logs a
   PULSE_GAP, so a missed pulse (Nov 27 hit a usage limit) isn't read as a
   quiet day.
-- WAKE.md step 2 makes the page a required source on every pulse.
+- D4 (added 29 Nov): a pulse that arrives after awake hours (Nov 27: a
+  restart pushed the 20:47 pulse to 23:23) logs a PULSE_LATE that night,
+  instead of leaving nothing until the next day's PULSE_GAP.
+- WAKE.md step 2 makes the page a required source on every pulse, and the
+  scheduled task's own prompt now says the same (29 Nov): it used to say not
+  to count this session at all, which contradicted counting its interactive
+  PICKUP and HANDOFF lines.
 
 **The brief's questions, as settled here.**
 
@@ -97,12 +103,12 @@ them.
 - *Missed pulses.* D3 above. It needs a pulse that does run to notice the
   gap, so the line arrives late, but it arrives.
 
-**Tests.** [`test_v05_2.py`](test_v05_2.py) has 17: the Nov 26 replay (no
+**Tests.** [`test_v05_2.py`](test_v05_2.py) has 18: the Nov 26 replay (no
 standby with the page, standby without it), HEARTBEAT lines ignored (signed
 by the pulse or by an interactive session), "~05:47" parsed, "before" and
 undated lines skipped, summer offsets, the newer of a commit and a stamp
 winning both ways, a new PICKUP lifting standby, an unreadable page falling
-back, and the gap log. Each rule was checked by breaking it in the code and
+back, the gap log, and the late-pulse log. Each rule was checked by breaking it in the code and
 watching a test fail. All 61 earlier tests still pass.
 
 ## The brief's five questions
