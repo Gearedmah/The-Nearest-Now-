@@ -34,8 +34,10 @@
   {
     "id": "save_c0a356889ee0",
     "time": "2026-11-25T20:48:56",
-    "pings_passed": 0,
-    "passed_by": [],
+    "pings_passed": 1,
+    "passed_by": [
+      "evt_d742112f27"
+    ],
     "working": false,
     "prev_working": null,
     "by": "claude-scheduled",
@@ -43,5 +45,18 @@
       "open_thread": "records carry the work; heartbeat pulses once a day (20:47 ET); EXP-005 run 1 done, follow-ups parked; next: whatever Sean brings"
     },
     "checksum": "e02e11bb9cc0f74511157c4274ff16fd4a5dc6e6311a5ba0d66847602b15a06a"
+  },
+  {
+    "id": "save_bfeef0e53a76",
+    "time": "2026-11-28T20:48:37",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": null,
+    "by": "claude-scheduled",
+    "state": {
+      "open_thread": "heartbeat v0.5.2 built (ZERO NODE stamps count as host signs, missed pulses logged); records carry the work; daily pulse 20:47 ET; next: whatever Sean brings"
+    },
+    "checksum": "a3b8abc0d3b681cd20db02acea2b04395eb4d844597befbe58477c945d309729"
   }
 ]
