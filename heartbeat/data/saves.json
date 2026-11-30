@@ -64,8 +64,10 @@
   {
     "id": "save_16318a659079",
     "time": "2026-11-29T10:13:50",
-    "pings_passed": 0,
-    "passed_by": [],
+    "pings_passed": 1,
+    "passed_by": [
+      "evt_cad778a2d4"
+    ],
     "working": false,
     "prev_working": null,
     "by": "claude-code-session",
@@ -73,5 +75,18 @@
       "open_thread": "UTE Triadic Hinge v0.1 stages 001-003 built and tested in GitHub ute/triadic_hinge (212 tests; the triad ODE is periodic, so no novelty; a varying clock only re-times it); daily pulse 20:47 ET; next: review of those results (an independent pass) before UTE-004 or the history layer"
     },
     "checksum": "2846b431ac5db45ad29336d80f06ac94f68fbd32460a9a6e6f3ff9eb1c6745ce"
+  },
+  {
+    "id": "save_2ebbc63a5dd9",
+    "time": "2026-11-29T20:50:26",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": null,
+    "by": "claude-scheduled",
+    "state": {
+      "open_thread": "UTE v0.2 built in claude.ai chat (kicked-top event observer is the only novelty source; findings doc for Parliament), not yet in GitHub; daily pulse 20:47 ET; next: commit the v0.2 folder, Parliament decisions and an independent review before UTE-004"
+    },
+    "checksum": "fae5825879d26f93ee20d22f7c43cf8ff6affe99f6349de0199623f4e92ff833"
   }
 ]
