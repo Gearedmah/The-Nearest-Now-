@@ -1,0 +1,26 @@
+name: UTE-T ternary seed tests
+
+on:
+  push:
+    paths: ["ute/ternary_seeds/**", ".github/workflows/ute-ternary-tests.yml"]
+  pull_request:
+    paths: ["ute/ternary_seeds/**", ".github/workflows/ute-ternary-tests.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ute/ternary_seeds
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python3 -m pytest -q tests
+      - name: First test (E-1 to E-8)
+        run: python3 src/first_test.py
+      - name: Planted bugs are all caught
+        run: python3 src/planted_bugs.py

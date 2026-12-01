@@ -1,0 +1,2 @@
+# Standard library only, plus pytest. Version used for the recorded run (results/manifest.json).
+pytest==9.1.1

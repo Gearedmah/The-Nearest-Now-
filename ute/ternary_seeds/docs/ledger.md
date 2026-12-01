@@ -33,7 +33,47 @@ against them below, pass or fail.
 
 ## Failures and revisions
 
-(none yet)
+Each entry: what happened, what kind of fault, what changed.
+
+- **L-001** · 2026-12-01 · layout. Two files beyond the plan's table:
+  `src/canon.py` (canonical bytes, fingerprints and the random source,
+  shared by grower and store so neither imports the other) and
+  `src/run_all.py` (runs everything, writes a manifest). Nothing in the plan
+  moved.
+- **L-002** · while writing the grower, before any run. Python's
+  `random.Random` does not promise the same `sample` results across Python
+  versions, which would let a pinned fingerprint change with the
+  interpreter. Replaced with a small SHA-256-based random source
+  (`canon.HashRng`). Not in the assumptions as written; it strengthens S-04.
+- **L-003** · before writing tests (the PAT-1 change: run edge cases first).
+  Printed: words at ±max, carries at ±max ± 1, ±max × max, encodings of
+  HALT and LOAD −40, all three seeds' test reports, 20 unpinned
+  fingerprints (20 distinct), v1 and v2 on input −3. No surprises; tests
+  were written against these outputs.
+- **L-004** · first full test run, 1 of 588 failed:
+  `test_bad_seeds_refused[case7]`, a seed whose cell value does not fit a
+  word. `check_seed` let `OverflowError` escape instead of raising
+  `SeedError`. **Code fault**; the test held the intended behaviour.
+  `check_seed` now turns `OverflowError` and `TypeError` into `SeedError`.
+  Note for PAT-1: the list of bad-seed cases was written without running
+  each case first, so it is the same habit, but this time the test was
+  right and the code wrong.
+- **L-005** · first run of `planted_bugs.py`: all ten bugs caught, but three
+  showed only "1 error". Checked by hand: with the bug planted, the grown
+  program fails its own seed's tests, so growth is rejected and the E-1
+  subprocess exits with an error. Caught for the right reason. The harness
+  then stopped at the first failure (`-x`); it now runs the whole suite and
+  records every failing test per bug. Stronger record, same verdict.
+- **L-006** · thin spot, kept visible: the bug "JN also jumps on zero" is
+  caught by exactly one test (`test_three_way_branches[0-JZ]`). The seeds
+  never reach it, because in v2 the JZ comes before the JN.
+- **L-007** · before the first commit of code. `first_test.py` and
+  `planted_bugs.py` wrote into `results/` without creating it, which a fresh
+  checkout lacks (git keeps no empty folders), so CI would have crashed.
+  Both now create it; checked by running with the folder removed.
+- **L-008** · by design, recorded so it is not mistaken for a leak: E-7's
+  refused commit stays in the store as an object nobody points to. Nothing
+  is erased, so a refused attempt leaves a trace.
 
 ## Results
 

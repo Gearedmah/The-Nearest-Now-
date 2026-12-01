@@ -1,0 +1,25 @@
+{
+  "cedes": "0.1",
+  "name": "triangle_offbyone",
+  "intent": "Read n; output 1 + 2 + ... + n. (Body is wrong on purpose: it counts down before adding, so it sums 0 + ... + n-1.)",
+  "cells": {"n": 0, "total": 0, "one": 1},
+  "body": [
+    "IN",
+    "STORE n",
+    "loop: LOAD n",
+    "JZ done",
+    "SUB one",
+    "STORE n",
+    "ADD total",
+    "STORE total",
+    "JUMP loop",
+    "done: LOAD total",
+    "OUT",
+    "HALT"
+  ],
+  "tests": [
+    {"in": [0], "out": [0]},
+    {"in": [1], "out": [1]},
+    {"in": [4], "out": [10]}
+  ]
+}

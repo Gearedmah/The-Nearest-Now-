@@ -1,0 +1,27 @@
+{
+  "cedes": "0.1",
+  "name": "triangle",
+  "intent": "Read n; output 1 + 2 + ... + n.",
+  "cells": {"n": 0, "total": 0, "one": 1},
+  "body": [
+    "IN",
+    "STORE n",
+    "loop: LOAD n",
+    "JZ done",
+    "ADD total",
+    "STORE total",
+    "LOAD n",
+    "SUB one",
+    "STORE n",
+    "JUMP loop",
+    "done: LOAD total",
+    "OUT",
+    "HALT"
+  ],
+  "tests": [
+    {"in": [0], "out": [0]},
+    {"in": [1], "out": [1]},
+    {"in": [4], "out": [10]},
+    {"in": [100], "out": [5050]}
+  ]
+}
