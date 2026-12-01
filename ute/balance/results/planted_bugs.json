@@ -1,0 +1,58 @@
+{
+  "control": {
+    "passed": true,
+    "failures": []
+  },
+  "bugs": [
+    {
+      "bug": "kick reads the wrong axis",
+      "file": "balance.py",
+      "caught": true,
+      "tests_failing": 4,
+      "failures": [
+        "FAILED tests/test_balance.py::test_no_memory_is_the_kicked_top_by_hand - Asse...",
+        "FAILED tests/test_balance.py::test_still_point_on_carrier_axis[6-0] - Asserti...",
+        "FAILED tests/test_balance.py::test_still_point_on_carrier_axis[6-0.8] - Asser...",
+        "FAILED tests/test_balance.py::test_measures_on_known_cases - assert (np.False_)"
+      ]
+    },
+    {
+      "bug": "memory pushes instead of pulls",
+      "file": "balance.py",
+      "caught": true,
+      "tests_failing": 2,
+      "failures": [
+        "FAILED tests/test_balance.py::test_full_pull_lands_on_memory - AssertionError...",
+        "FAILED tests/test_balance.py::test_measures_on_known_cases - assert not np.True_"
+      ]
+    },
+    {
+      "bug": "memory never updated",
+      "file": "balance.py",
+      "caught": true,
+      "tests_failing": 1,
+      "failures": [
+        "FAILED tests/test_balance.py::test_memory_update - AssertionError: assert np...."
+      ]
+    },
+    {
+      "bug": "exponent not renormalised",
+      "file": "balance.py",
+      "caught": true,
+      "tests_failing": 1,
+      "failures": [
+        "FAILED tests/test_balance.py::test_measures_on_known_cases - assert (not np.T..."
+      ]
+    },
+    {
+      "bug": "twin shares the start stream",
+      "file": "balance.py",
+      "caught": true,
+      "tests_failing": 1,
+      "failures": [
+        "FAILED tests/test_balance.py::test_measures_on_known_cases - ValueError: twin..."
+      ]
+    }
+  ],
+  "all_caught": true
+}
