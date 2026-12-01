@@ -79,3 +79,5 @@ sweep along it would test that).
 - **B-004** · planted bugs: 5 of 5 caught; "exponent not renormalised",
   "memory never updated" and "twin shares the start stream" are each caught
   by a single test only.
+
+- docs/plan_ridge.md (finer sweep) frozen before its code, sha256 `7056a17aa8b31838e541449ba481e6c2e51a0897aaed6ddfb31e465a59082ae7`.
