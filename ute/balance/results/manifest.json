@@ -1,0 +1,15 @@
+{
+  "git_commit": "e227af289e97a88281c68c35220445ac04544961",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pytest": "17 passed in 2.37s",
+  "plan_sha256": "b8fa6ac844241561da0350557e0fe963d2f7b7dcadbd70ac177646c7dce26b96",
+  "sha256": {
+    "src/balance.py": "01cc2cc846f7277fb462f091777563cc1c4751a122abcaa2bf02474989318b66",
+    "src/planted_bugs.py": "b1597a4a01d1c07a40882346486226a5df84a1076be796a539aad6d74f67148b",
+    "src/run_all.py": "0c6902f3bef35e82d6bddc501dff874df2da2c5cc8d9cb4617d32322e04b3eb5",
+    "results/grid.json": "cceebc401da7dc43d9f899c107322b48ac7e8e59a88c132680f6b71859e3340d",
+    "results/planted_bugs.json": "30d1021fc768d362a397e7cb42451b7cdc5f8e7cfa1e79f6548e3e369435e9d2",
+    "results/pytest.txt": "e8c32e07a4f3e11da7abfdae221d71166c5ee3399a7e5a95d2bed845dc2dd3ef"
+  }
+}
