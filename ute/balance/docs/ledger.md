@@ -81,3 +81,41 @@ sweep along it would test that).
   by a single test only.
 
 - docs/plan_ridge.md (finer sweep) frozen before its code, sha256 `7056a17aa8b31838e541449ba481e6c2e51a0897aaed6ddfb31e465a59082ae7`.
+
+## Results: finer sweep along the ridge
+
+From a clean clone of 05f42eb (`python3 src/ridge.py`, 851 cells, about 4
+minutes on 4 cores). Full grid `results/ridge.json`; map
+`results/ridge_map.txt`. **4 of 6 predictions held; R2 and R3 failed.**
+
+| ID | Prediction | Result |
+|---|---|---|
+| R1 | the ridge rises (Spearman ρ > 0.8) | held: ρ = 0.996 |
+| R2 | one connected piece, or at most two | **failed: three pieces** (26, 3 and 1 cells) |
+| R3 | a band cell at κ = 5 with λ in 0.1 to 0.2 | **failed: κ = 5 has no balanced start at any λ up to 0.325** |
+| R4 | at κ ≥ 5 the band spans at most 0.1 in λ | held: 0 to 0.05 |
+| R5 | band cells under 10% | held: 30 of 851 (3.5%) |
+| R6 | the coarse band cells reproduce | held: (3, 0) and (6, 0.5), 16 of 16 at the latter |
+
+What the map shows:
+
+- **Two different kinds of balance, not one ridge.** (A) A small island of
+  gentle futures that need no past: κ 2.75 to 3.25 at λ = 0 (3 cells).
+  (B) The main ridge: one connected strip of 26 cells from κ = 5.5 to 8,
+  plus a single cell at (5.25, 0.3) one step off it. Between κ = 3.5 and 5,
+  no band cell at all: there, every mix tried dissolves, loops or freezes.
+- **The main ridge rises steadily.** Its middle λ goes 0.3 (κ 5.25), 0.375
+  (5.5), 0.475 (6), 0.55 (6.75), 0.625 (7.25), 0.69 (8): about 0.14 more
+  memory for each unit more kick.
+- **It is very thin:** 1 to 3 grid steps (λ width 0.025 to 0.075).
+- **It sits exactly on the edge between dissolving and looping.** On the map
+  every band cell has dissolving (~) on its left and looping (=) on its
+  right: balance here is the border between too much future and too much
+  past, not a region of its own.
+- **A second, fainter streak** runs along the edge between looping and
+  freezing (cells with some balanced starts, never 12 of 16). Not predicted;
+  noted, not explained.
+
+The coarse grid's reading ("one thin diagonal ridge") was incomplete: there
+are two kinds of balance with a gap between them, and the ridge does not
+reach down to κ = 5.

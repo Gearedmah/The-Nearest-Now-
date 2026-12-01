@@ -33,12 +33,27 @@ All 7 frozen predictions held (`docs/ledger.md`). The shape is the news:
 The kicked observer was rebuilt from the v0.2 findings document without its
 code; its exponent (0.984 per observation) matches v0.2's reported 0.98.
 
+## The finer sweep (851 cells)
+
+`docs/plan_ridge.md` (frozen first), `src/ridge.py`, map in
+`results/ridge_map.txt`. 4 of 6 predictions held. The finer grid corrects
+the coarse one:
+
+- **Two kinds of balance.** Gentle futures balance with no past at all
+  (κ about 3, λ = 0). Strong futures balance only on a thin, steadily rising
+  ridge (κ 5.25 to 8, λ 0.3 to 0.7). Between them (κ 3.5 to 5) nothing
+  balances.
+- **The ridge is the border** between dissolving (too much future) and
+  looping (too much past): every balanced cell sits right on it, 1 to 3
+  grid steps wide.
+
 ## Run it
 
     pip install -r requirements.txt
     python3 -m pytest -q tests      # 17 tests
     python3 src/run_all.py          # full grid, scorecard, manifest (about a minute)
     python3 src/planted_bugs.py     # 5 planted bugs, all caught
+    python3 src/ridge.py            # finer sweep, 851 cells (about 4 min on 4 cores)
 
 ## Not claimed
 
