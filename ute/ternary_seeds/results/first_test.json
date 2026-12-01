@@ -1,0 +1,181 @@
+{
+  "E-1": {
+    "fingerprints": [
+      "a8219b61b5ad531d587ce1a448f80b8fdc51cd13039e1a4e82eaa59627360954",
+      "a8219b61b5ad531d587ce1a448f80b8fdc51cd13039e1a4e82eaa59627360954",
+      "a8219b61b5ad531d587ce1a448f80b8fdc51cd13039e1a4e82eaa59627360954"
+    ],
+    "pass": true
+  },
+  "E-2": {
+    "distinct": 20,
+    "of": 20,
+    "pass": true,
+    "rejected": 0
+  },
+  "E-3": {
+    "counts_after": {
+      "grown.jsonl": 21,
+      "log.jsonl": 1,
+      "objects": 44,
+      "rejected.jsonl": 0
+    },
+    "counts_before": {
+      "grown.jsonl": 21,
+      "log.jsonl": 1,
+      "objects": 44,
+      "rejected.jsonl": 0
+    },
+    "pass": true,
+    "reused": true,
+    "same_program": true
+  },
+  "E-4": {
+    "counts": [
+      [
+        "start",
+        {
+          "grown.jsonl": 0,
+          "log.jsonl": 0,
+          "objects": 0,
+          "rejected.jsonl": 0
+        }
+      ],
+      [
+        "planted v1",
+        {
+          "grown.jsonl": 0,
+          "log.jsonl": 1,
+          "objects": 2,
+          "rejected.jsonl": 0
+        }
+      ],
+      [
+        "grew v1 pinned",
+        {
+          "grown.jsonl": 1,
+          "log.jsonl": 1,
+          "objects": 4,
+          "rejected.jsonl": 0
+        }
+      ],
+      [
+        "grew v1 with 20 other random seeds",
+        {
+          "grown.jsonl": 21,
+          "log.jsonl": 1,
+          "objects": 44,
+          "rejected.jsonl": 0
+        }
+      ],
+      [
+        "planted v2",
+        {
+          "grown.jsonl": 21,
+          "log.jsonl": 2,
+          "objects": 46,
+          "rejected.jsonl": 0
+        }
+      ],
+      [
+        "grew v2 pinned",
+        {
+          "grown.jsonl": 22,
+          "log.jsonl": 2,
+          "objects": 48,
+          "rejected.jsonl": 0
+        }
+      ]
+    ],
+    "history": [
+      {
+        "commit": "da1cb0a6c8931f7d32802733d9b3fcda01758fdef93d9c5162ef7d7cadbfc674",
+        "note": "triangle v2: output 0 for negative n",
+        "seed": "2910a9feca9cdde8eac244a8a601547434112ba943589efab6ce378d77ea8f3c"
+      },
+      {
+        "commit": "d9cdced16a465b91219e38b9e7067a31a46512977bf0b832ff64d8c45c08af85",
+        "note": "triangle v1",
+        "seed": "c5e9064e4e9033515cc404c4c1e5eb5d37f803c46065fef823374803ed1e5f32"
+      }
+    ],
+    "pass": true,
+    "v1_program_still_kept": true,
+    "v1_regrown_fingerprint": "a8219b61b5ad531d587ce1a448f80b8fdc51cd13039e1a4e82eaa59627360954",
+    "v1_seed_unchanged": true
+  },
+  "E-5": {
+    "pass": true,
+    "v1_on_-3": "step-limit",
+    "v2_on_-3": [
+      0
+    ]
+  },
+  "E-6": {
+    "fsck_after_byte_flip": [
+      "object c5e9064e4e9033515cc404c4c1e5eb5d37f803c46065fef823374803ed1e5f32 has been changed"
+    ],
+    "fsck_after_line_removed": [
+      "log.jsonl line 2: chain broken"
+    ],
+    "pass": true,
+    "read_refused": true
+  },
+  "E-7": {
+    "head_still_v2": true,
+    "log_lines_unchanged": true,
+    "pass": true,
+    "refused": true
+  },
+  "E-8": {
+    "failed_cases": [
+      {
+        "expected": [
+          1
+        ],
+        "got": [
+          0
+        ],
+        "in": [
+          1
+        ],
+        "ok": false,
+        "status": "halted",
+        "steps": 16
+      },
+      {
+        "expected": [
+          10
+        ],
+        "got": [
+          6
+        ],
+        "in": [
+          4
+        ],
+        "ok": false,
+        "status": "halted",
+        "steps": 43
+      }
+    ],
+    "kept": false,
+    "not_in_grown_index": true,
+    "pass": true,
+    "rejection_logged": true
+  },
+  "all_pass": true,
+  "grower": "ute-t-stand-in-grower 0.1",
+  "main_store_counts": {
+    "grown.jsonl": 22,
+    "log.jsonl": 3,
+    "objects": 51,
+    "rejected.jsonl": 1
+  },
+  "main_store_fsck": [],
+  "pinned_rng": 20261201,
+  "seeds": {
+    "offbyone": "12d2f71f7555838ac1f5d577f9319cee3cc0f4df514c220e3d0754c1f021742b",
+    "v1": "c5e9064e4e9033515cc404c4c1e5eb5d37f803c46065fef823374803ed1e5f32",
+    "v2": "2910a9feca9cdde8eac244a8a601547434112ba943589efab6ce378d77ea8f3c"
+  }
+}

@@ -77,4 +77,50 @@ Each entry: what happened, what kind of fault, what changed.
 
 ## Results
 
-(none yet)
+From a clean clone of e17bdf7, run with `python3 src/run_all.py` on
+2026-12-01 (Python 3.13.18, pytest 9.1.1). Every output is hashed in
+`results/manifest.json`. Status labels: **passed as predicted**, **failed**.
+
+| ID | Expectation | Result | Status |
+|---|---|---|---|
+| R-01 | E-1 same seed, same program | `triangle` v1, pinned at 20261201, grew to `a8219b61…360954` in two separate processes and stores and once in-process: three identical fingerprints. | passed as predicted |
+| R-02 | E-2 unpinned growth differs | 20 other random seeds gave 20 distinct programs (predicted ≥ 10); all 20 passed the seed's 4 tests; none rejected. | passed as predicted |
+| R-03 | E-3 grow once, keep it | Growing again with the same key returned the kept program; object and log counts identical before and after (44 objects, 21 kept growths). | passed as predicted |
+| R-04 | E-4 the old seed stays | History after v2: [v2, v1], newest first, v2's parent is v1. v1's seed reads back byte-identical by its fingerprint `c5e9064e…`; its kept program is still indexed; v1 regrown pinned in a fresh store gave `a8219b61…` again. Counts never went down across six steps. | passed as predicted |
+| R-05 | E-5 the change did something | v1 on input −3: step-limit fault (counts down past zero forever). v2 on input −3: outputs 0. | passed as predicted |
+| R-06 | E-6 tampering is caught | One byte changed in v1's stored seed: reading it is refused and `fsck` names that object (exactly one problem). One middle log line removed: `fsck` reports "log.jsonl line 2: chain broken". | passed as predicted |
+| R-07 | E-7 rewrites are refused | A commit on v1 (bypassing v2) was refused; log unchanged; head still v2. The refused commit stays as an unreferenced object (L-008). | passed as predicted |
+| R-08 | E-8 bad seeds are not kept | `triangle_offbyone` grew a program that output 0 for n = 1 and 6 for n = 4 (its tests expect 1 and 10); not kept, not indexed, rejection logged with the report. | passed as predicted |
+| R-09 | E-9 planted bugs | 10 of 10 caught; the bug-free control passes. Tests failing per bug: 22, 13, 1, 17, 7, 3, 4, 3, 3, 4 (the 1 is L-006). | passed as predicted |
+
+Final main store: 51 objects, 3 log lines, 22 kept growths, 1 rejection;
+`fsck` sound. 588 tests pass.
+
+### What this does and does not show
+
+- It shows the mechanics work as designed: a seed grows the same program
+  every time its growth is pinned, the old seed and its program survive a
+  change, and the store refuses rewrites and notices tampering.
+- It shows pushback 2 from the chat concretely: without pinning, one seed
+  gave 20 different programs from 20 random seeds, all correct. With an AI
+  grower the spread would be far wider, so the store has to keep what grew.
+- It does not show that ternary helps. Nothing here depends on base 3; the
+  same store and seeds would work on a binary machine.
+- The grower is a stand-in (assumption S-03). An AI grower would add a
+  question this test cannot reach: whether a seed's tests are enough to
+  catch a wrong program the AI grows. Here the off-by-one seed was caught by
+  its tests, but its tests were written by the same hand as its body.
+- Removing the last log line cannot be detected from inside the store; that
+  needs an outside anchor (the heartbeat's chain, or a commit in git).
+
+## Open (for Sean, and for an independent review)
+
+- Q-1: What should a seed hold in the real design: plain-language intent
+  only, or intent plus tests (as here)? Who writes the tests?
+- Q-2: Should the next step put a real AI in the grower seat (the same seed
+  grown by different models, the Parliament's cross-vendor idea), and count
+  how often its tests catch a wrong program?
+- Q-3: Do the 7 Nov CEDES cards (compact glyphs) map to these seeds, or are
+  they a different thing?
+- Q-4: Should the store anchor its log outside itself (for example, a hash
+  of the log's last line written into the ZERO NODE or the heartbeat log)?

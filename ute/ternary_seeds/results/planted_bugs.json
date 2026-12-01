@@ -1,0 +1,166 @@
+{
+  "control": {
+    "passed": true,
+    "failures": []
+  },
+  "bugs": [
+    {
+      "bug": "carry lost in the trit adder",
+      "file": "trits.py",
+      "caught": true,
+      "tests_failing": 22,
+      "failures": [
+        "FAILED tests/test_grower.py::test_every_variant_passes_its_tests[v1] - Assert...",
+        "FAILED tests/test_grower.py::test_every_variant_passes_its_tests[v2] - Assert...",
+        "FAILED tests/test_grower.py::test_bad_seed_fails_its_own_tests - assert [[0],...",
+        "FAILED tests/test_machine.py::test_sub_mul_neg_store - assert [-22, 7] == [-4...",
+        "FAILED tests/test_machine.py::test_fault_overflow[ADD-193710244-1] - Assertio...",
+        "FAILED tests/test_store.py::test_grow_once_keep_it - store.GrowthRejected: gr...",
+        "FAILED tests/test_store.py::test_grow_key_includes_rng - store.GrowthRejected...",
+        "FAILED tests/test_store.py::test_reopened_store_sees_everything - store.Growt...",
+        "FAILED tests/test_trits.py::test_add_every_pair - assert (-35 + (0 * (3 ** 4)...",
+        "FAILED tests/test_trits.py::test_sub_every_pair - assert (-27 + (0 * (3 ** 4)...",
+        "FAILED tests/test_trits.py::test_mul_every_pair - assert (25 + (6 * (3 ** 4))...",
+        "FAILED tests/test_trits.py::test_add_mul_18_random_and_edges - assert (193710...",
+        "ERROR tests/test_first_test.py::test_expectation[E-1] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-2] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-3] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-4] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-5] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-6] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-7] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-8] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_same_fingerprint_three_ways - subprocess...",
+        "ERROR tests/test_first_test.py::test_main_store_sound - subprocess.CalledProc..."
+      ]
+    },
+    {
+      "bug": "sign read from the wrong end",
+      "file": "trits.py",
+      "caught": true,
+      "tests_failing": 13,
+      "failures": [
+        "FAILED tests/test_grower.py::test_every_variant_passes_its_tests[v2] - Assert...",
+        "FAILED tests/test_machine.py::test_three_way_branches[-2-JN] - AssertionError...",
+        "FAILED tests/test_trits.py::test_sign_is_leading_nonzero_trit - assert -1 == ...",
+        "ERROR tests/test_first_test.py::test_expectation[E-1] - store.GrowthRejected:...",
+        "ERROR tests/test_first_test.py::test_expectation[E-2] - store.GrowthRejected:...",
+        "ERROR tests/test_first_test.py::test_expectation[E-3] - store.GrowthRejected:...",
+        "ERROR tests/test_first_test.py::test_expectation[E-4] - store.GrowthRejected:...",
+        "ERROR tests/test_first_test.py::test_expectation[E-5] - store.GrowthRejected:...",
+        "ERROR tests/test_first_test.py::test_expectation[E-6] - store.GrowthRejected:...",
+        "ERROR tests/test_first_test.py::test_expectation[E-7] - store.GrowthRejected:...",
+        "ERROR tests/test_first_test.py::test_expectation[E-8] - store.GrowthRejected:...",
+        "ERROR tests/test_first_test.py::test_same_fingerprint_three_ways - store.Grow...",
+        "ERROR tests/test_first_test.py::test_main_store_sound - store.GrowthRejected:..."
+      ]
+    },
+    {
+      "bug": "JN also jumps on zero",
+      "file": "machine.py",
+      "caught": true,
+      "tests_failing": 1,
+      "failures": [
+        "FAILED tests/test_machine.py::test_three_way_branches[0-JZ] - AssertionError:..."
+      ]
+    },
+    {
+      "bug": "subtraction's second form drops the last NEG",
+      "file": "grower.py",
+      "caught": true,
+      "tests_failing": 17,
+      "failures": [
+        "FAILED tests/test_grower.py::test_pinned_fingerprint_is_stable - AssertionErr...",
+        "FAILED tests/test_grower.py::test_every_variant_passes_its_tests[v1] - Assert...",
+        "FAILED tests/test_grower.py::test_every_variant_passes_its_tests[v2] - Assert...",
+        "FAILED tests/test_grower.py::test_both_subtraction_forms_occur_and_agree - as...",
+        "FAILED tests/test_grower.py::test_bad_seed_fails_its_own_tests - assert [[0],...",
+        "FAILED tests/test_store.py::test_grow_once_keep_it - store.GrowthRejected: gr...",
+        "FAILED tests/test_store.py::test_grow_key_includes_rng - store.GrowthRejected...",
+        "ERROR tests/test_first_test.py::test_expectation[E-1] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-2] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-3] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-4] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-5] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-6] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-7] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_expectation[E-8] - subprocess.CalledProc...",
+        "ERROR tests/test_first_test.py::test_same_fingerprint_three_ways - subprocess...",
+        "ERROR tests/test_first_test.py::test_main_store_sound - subprocess.CalledProc..."
+      ]
+    },
+    {
+      "bug": "random source ignores its seed",
+      "file": "canon.py",
+      "caught": true,
+      "tests_failing": 7,
+      "failures": [
+        "FAILED tests/test_first_test.py::test_expectation[E-2] - AssertionError: {'di...",
+        "FAILED tests/test_first_test.py::test_main_store_sound - assert False",
+        "FAILED tests/test_grower.py::test_pinned_fingerprint_is_stable - AssertionErr...",
+        "FAILED tests/test_grower.py::test_every_variant_passes_its_tests[v1] - Assert...",
+        "FAILED tests/test_grower.py::test_every_variant_passes_its_tests[v2] - Assert...",
+        "FAILED tests/test_grower.py::test_both_subtraction_forms_occur_and_agree - as...",
+        "FAILED tests/test_store.py::test_grow_key_includes_rng - AssertionError: asse..."
+      ]
+    },
+    {
+      "bug": "store reads without checking the hash",
+      "file": "store.py",
+      "caught": true,
+      "tests_failing": 3,
+      "failures": [
+        "FAILED tests/test_first_test.py::test_expectation[E-6] - AssertionError: {'re...",
+        "FAILED tests/test_first_test.py::test_main_store_sound - assert False",
+        "FAILED tests/test_store.py::test_changed_object_is_caught - Failed: DID NOT R..."
+      ]
+    },
+    {
+      "bug": "store lets history be rewritten",
+      "file": "store.py",
+      "caught": true,
+      "tests_failing": 4,
+      "failures": [
+        "FAILED tests/test_first_test.py::test_expectation[E-6] - AssertionError: {'re...",
+        "FAILED tests/test_first_test.py::test_expectation[E-7] - AssertionError: {'re...",
+        "FAILED tests/test_first_test.py::test_main_store_sound - AssertionError: asse...",
+        "FAILED tests/test_store.py::test_rewrite_refused - Failed: DID NOT RAISE Rewr..."
+      ]
+    },
+    {
+      "bug": "kept programs looked up without the random seed",
+      "file": "store.py",
+      "caught": true,
+      "tests_failing": 3,
+      "failures": [
+        "FAILED tests/test_first_test.py::test_expectation[E-2] - AssertionError: {'di...",
+        "FAILED tests/test_first_test.py::test_main_store_sound - assert False",
+        "FAILED tests/test_store.py::test_grow_key_includes_rng - AssertionError: asse..."
+      ]
+    },
+    {
+      "bug": "programs kept even when their tests fail",
+      "file": "store.py",
+      "caught": true,
+      "tests_failing": 3,
+      "failures": [
+        "FAILED tests/test_first_test.py::test_expectation[E-8] - AssertionError: {'ke...",
+        "FAILED tests/test_first_test.py::test_main_store_sound - assert False",
+        "FAILED tests/test_store.py::test_bad_seed_rejected_and_logged - Failed: DID N..."
+      ]
+    },
+    {
+      "bug": "log lines not chained",
+      "file": "store.py",
+      "caught": true,
+      "tests_failing": 4,
+      "failures": [
+        "FAILED tests/test_first_test.py::test_expectation[E-6] - AssertionError: {'re...",
+        "FAILED tests/test_first_test.py::test_main_store_sound - AssertionError: asse...",
+        "FAILED tests/test_store.py::test_plant_and_history - AssertionError: assert [...",
+        "FAILED tests/test_store.py::test_log_chain - AssertionError: assert ['log.jso..."
+      ]
+    }
+  ],
+  "all_caught": true
+}

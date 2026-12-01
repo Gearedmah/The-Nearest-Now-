@@ -1,0 +1,55 @@
+{
+  "git_commit": "e17bdf7a1cf769ec4e738901e1ae3477a1870061",
+  "python": "3.13.18",
+  "pytest": "9.1.1",
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "exit_codes": {
+    "pytest": 0,
+    "first_test": 0,
+    "planted_bugs": 0
+  },
+  "summaries": {
+    "pytest": "588 passed in 1.25s",
+    "first_test": [
+      "E-1 PASS",
+      "E-2 PASS",
+      "E-3 PASS",
+      "E-4 PASS",
+      "E-5 PASS",
+      "E-6 PASS",
+      "E-7 PASS",
+      "E-8 PASS",
+      "main store fsck: sound",
+      "all pass: True"
+    ],
+    "planted_bugs": [
+      "control passes: True",
+      "CAUGHT   22 tests fail | carry lost in the trit adder",
+      "CAUGHT   13 tests fail | sign read from the wrong end",
+      "CAUGHT    1 tests fail | JN also jumps on zero",
+      "CAUGHT   17 tests fail | subtraction's second form drops the last NEG",
+      "CAUGHT    7 tests fail | random source ignores its seed",
+      "CAUGHT    3 tests fail | store reads without checking the hash",
+      "CAUGHT    4 tests fail | store lets history be rewritten",
+      "CAUGHT    3 tests fail | kept programs looked up without the random seed",
+      "CAUGHT    3 tests fail | programs kept even when their tests fail",
+      "CAUGHT    4 tests fail | log lines not chained"
+    ]
+  },
+  "sha256": {
+    "src/canon.py": "31478eb891506c95a66c359d454039b9a6ae10c77fa8fe6a625aff82e20fe553",
+    "src/first_test.py": "68e822c6faf1525427d90cf69eb7db8a2d9e541f0617ef33d63d3d9ba0f024c2",
+    "src/grower.py": "786f18c139fc75aae0dc99f5a777e90052b19009a6f55e3e8af88357794fb4b9",
+    "src/machine.py": "f05a66e3d49ba2123b3a76442c58b1dc437b2c9a67c96bdce811a381aa3478a3",
+    "src/planted_bugs.py": "1f5bc981c2816a6bdf6a7d2209abcdc1194dabbc4d710d3a5b026e8fbb4abf9c",
+    "src/run_all.py": "7bad91d4feae791717311e5949942c8052c2f39616ee3457840d074a2df5b6e7",
+    "src/store.py": "78b90501e0bb22efa496f4681a23714279958673fb381f88bfa493fd93c66b8a",
+    "src/trits.py": "5d91a66e465a20bd55a33f75686fe69779498ff1d3aaa8d6b8ec7bef7312539b",
+    "seeds/triangle_offbyone.json": "d019d62e5fef19a2a430745b720085d22e93adbe7ec4fce95e3e41391f0027f6",
+    "seeds/triangle_v1.json": "b447fc3e8e221878c72597556372a337612f46ca9c2e62340f45ad6205637680",
+    "seeds/triangle_v2.json": "73b75b227bd132e1838dd4cb705bd233d3ffbf37266bf8842e7bcd9ccb74805c",
+    "results/first_test.json": "840cc259766865c6f96ce5005cf659edb62bfbfe05b837ade03b0a4e53f0d5cc",
+    "results/planted_bugs.json": "9439398aba387cfa5e4abbdf2cc85da29bb64139d2db09c6ee5878e110f73d9f",
+    "results/pytest.txt": "7a61148f96e635e62c9bcbad2aa6f4c6dbffd5efc44c4003e3d60da6297e008c"
+  }
+}
