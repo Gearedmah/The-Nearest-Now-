@@ -79,8 +79,10 @@
   {
     "id": "save_2ebbc63a5dd9",
     "time": "2026-11-29T20:50:26",
-    "pings_passed": 0,
-    "passed_by": [],
+    "pings_passed": 1,
+    "passed_by": [
+      "evt_6411fb52ec"
+    ],
     "working": false,
     "prev_working": null,
     "by": "claude-scheduled",
@@ -88,5 +90,18 @@
       "open_thread": "UTE v0.2 built in claude.ai chat (kicked-top event observer is the only novelty source; findings doc for Parliament), not yet in GitHub; daily pulse 20:47 ET; next: commit the v0.2 folder, Parliament decisions and an independent review before UTE-004"
     },
     "checksum": "fae5825879d26f93ee20d22f7c43cf8ff6affe99f6349de0199623f4e92ff833"
+  },
+  {
+    "id": "save_97c8663453c1",
+    "time": "2026-12-01T20:48:45",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": null,
+    "by": "claude-scheduled",
+    "state": {
+      "open_thread": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004"
+    },
+    "checksum": "be8692e44fd8cb53ded6fe103e0a22fddaa25afae6c53616fe2c3edac0f7c579"
   }
 ]
