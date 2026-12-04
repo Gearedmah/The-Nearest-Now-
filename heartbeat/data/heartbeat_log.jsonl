@@ -59,3 +59,7 @@
 {"id": "evt_04bf9fc8a1", "time": "2026-12-02T20:48:13", "event": "HOST_WAKE", "message": "HOST WAKE 2/3 -> FAILED", "attempt": 2, "h": "10caac59adc94eed"}
 {"id": "evt_ddffb77ab7", "time": "2026-12-02T20:48:13", "event": "HOST_WAKE", "message": "HOST WAKE 3/3 -> FAILED", "attempt": 3, "h": "a4ebab13a34b6584"}
 {"id": "evt_4e87b77958", "time": "2026-12-02T20:48:13", "event": "HOST_UNREACHABLE", "message": "host unreachable; entering STANDBY (backoff 30m); AI held, state saved as save_97c8663453c1", "backoff_min": 30, "snapshot": "save_97c8663453c1", "h": "49d7e004c8c7d068"}
+{"id": "evt_5dcb13bf1f", "time": "2026-12-03T20:48:09", "event": "HOST_WAKE", "message": "HOST WAKE 1/3 -> FAILED", "attempt": 1, "h": "4811e0f7ee298b07"}
+{"id": "evt_b4fc66a821", "time": "2026-12-03T20:48:09", "event": "HOST_WAKE", "message": "HOST WAKE 2/3 -> FAILED", "attempt": 2, "h": "864a4aa949607851"}
+{"id": "evt_b582e11873", "time": "2026-12-03T20:48:09", "event": "HOST_WAKE", "message": "HOST WAKE 3/3 -> FAILED", "attempt": 3, "h": "a89b1789cf4d9f41"}
+{"id": "evt_06b96188b4", "time": "2026-12-03T20:48:09", "event": "STANDBY_BACKOFF", "message": "host still unreachable; staying in STANDBY (next retry in 60m)", "backoff_min": 60, "h": "4f040a29ef733760"}
