@@ -1,6 +1,6 @@
 {
-  "liveness": "STANDBY",
-  "probation_pings": 9,
+  "liveness": "ALIVE",
+  "probation_pings": 10,
   "challenge_history": [
     "ok 3510",
     "ok 2715",
@@ -10,11 +10,12 @@
     "ok 8146",
     "ok 3317",
     "ok 6443",
-    "ok 5918"
+    "ok 5918",
+    "ok 1286"
   ],
-  "standby_entered_at": "2026-12-02T20:48:13",
-  "standby_backoff_step": 1,
-  "next_retry_at": "2026-12-03T21:48:09",
-  "standby_snapshot_saved": true,
-  "standby_snapshot_id": "save_97c8663453c1"
+  "standby_entered_at": null,
+  "standby_backoff_step": 0,
+  "next_retry_at": null,
+  "standby_snapshot_saved": false,
+  "standby_snapshot_id": null
 }
