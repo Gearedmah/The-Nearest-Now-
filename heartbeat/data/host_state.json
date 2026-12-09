@@ -14,8 +14,8 @@
     "ok 1286"
   ],
   "standby_entered_at": "2026-12-05T20:47:57",
-  "standby_backoff_step": 2,
-  "next_retry_at": "2026-12-07T22:47:58",
+  "standby_backoff_step": 3,
+  "next_retry_at": "2026-12-09T00:48:03",
   "standby_snapshot_saved": true,
   "standby_snapshot_id": "save_97c8663453c1"
 }
