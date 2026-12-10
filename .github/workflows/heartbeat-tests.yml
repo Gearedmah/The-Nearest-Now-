@@ -2,9 +2,9 @@ name: Heartbeat, EXP-005 and subconscious tests
 
 on:
   push:
-    paths: ["heartbeat/**", "exp005/**", "subconscious/**", ".github/workflows/heartbeat-tests.yml"]
+    paths: ["heartbeat/**", "exp005/**", "subconscious/**", "!subconscious/data/**", ".github/workflows/heartbeat-tests.yml"]
   pull_request:
-    paths: ["heartbeat/**", "exp005/**", "subconscious/**", ".github/workflows/heartbeat-tests.yml"]
+    paths: ["heartbeat/**", "exp005/**", "subconscious/**", "!subconscious/data/**", ".github/workflows/heartbeat-tests.yml"]
 
 jobs:
   test:

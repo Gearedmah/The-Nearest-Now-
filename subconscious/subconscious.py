@@ -29,11 +29,17 @@ top self can always ask where a feeling came from.
 Log: data/subconscious_log.jsonl is append-only and hash-chained like the
 heartbeat's (same code). "All's well" writes nothing; only changes are logged.
 
+One writer: only `tick` changes state.json, the log and wake_request.json (in
+place, that's the free GitHub clock, .github/workflows/subconscious-clock.yml).
+The top self answers by `ack`, which only appends a line to data/acks.jsonl;
+the next tick reads it and applies it. So the pulse and the clock never edit
+the same file.
+
 Usage (from the repository root):
     python3 subconscious/subconscious.py tick [--seam-log FILE] [--now ISO]
     python3 subconscious/subconscious.py report        # what the top self is woken with
     python3 subconscious/subconscious.py ack --by WHO [--next-in MIN]
-    python3 subconscious/subconscious.py takeover fan 1.0 --minutes 30
+    python3 subconscious/subconscious.py takeover fan 1.0 --minutes 30 --by WHO
     python3 subconscious/subconscious.py simulate --days 3 [--fault fan --fault-at 30]
 """
 from __future__ import annotations
@@ -55,7 +61,7 @@ from core import LABELS  # noqa: E402
 from gut import MiddleSelf  # noqa: E402
 from wake import TopSelf  # noqa: E402
 
-VERSION = "0.1"
+VERSION = "0.1.1"
 CATCH_UP_MAX_MIN = 3 * 1440
 NOTE = ("A busy loop that tends a body is not shown to be awareness; this build is a "
         "way to test the idea, not a claim that it is one.")
@@ -82,6 +88,7 @@ class Subconscious:
         self.last_tick: Optional[str] = None
         self.last_mood: str = "calm"
         self.ill: list[str] = []
+        self.acks_applied: int = 0
         self._load()
 
     # ---- state ----
@@ -102,11 +109,12 @@ class Subconscious:
         self.last_tick = d.get("last_tick")
         self.last_mood = d.get("last_mood", "calm")
         self.ill = d.get("ill", [])
+        self.acks_applied = int(d.get("acks_applied", 0))
 
     def save(self) -> None:
         d = {
             "version": VERSION, "last_tick": self.last_tick, "last_mood": self.last_mood,
-            "ill": self.ill, "middle": self.middle.to_dict(), "top": self.top.to_dict(),
+            "ill": self.ill, "acks_applied": self.acks_applied, "middle": self.middle.to_dict(), "top": self.top.to_dict(),
             "sim": self.sim.to_dict() if self.sim else None, "sim_origin": self.sim_origin,
         }
         tmp = self.state_path.with_suffix(".tmp")
@@ -136,9 +144,58 @@ class Subconscious:
         while self.sim.minute < target:
             self.sim.step()
 
+    # ---- acks: the top self's answers, written by whoever woke ----
+    @property
+    def acks_path(self) -> Path:
+        return self.data_dir / "acks.jsonl"
+
+    def _read_acks(self) -> list[dict[str, Any]]:
+        try:
+            lines = self.acks_path.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            return []
+        out = []
+        for line in lines:
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                out.append({})  # a bad line still counts, so the count stays honest
+        return out
+
+    def unapplied_acks(self) -> list[dict[str, Any]]:
+        return self._read_acks()[self.acks_applied:]
+
+    def _apply_acks(self, now: dt.datetime) -> None:
+        acks = self._read_acks()
+        for a in acks[self.acks_applied:]:
+            if not a.get("at"):
+                continue
+            at = dt.datetime.fromisoformat(a["at"])
+            if a.get("takeover"):
+                k = a["takeover"]
+                self._take_over(now, str(k.get("control")), float(k.get("value", 0)),
+                                int(k.get("minutes", 30)))
+                continue
+            newer = self.top.pending
+            if newer is not None and "saw" in a and a["saw"] != newer.get("since"):
+                # a new request came after the one that was answered: keep it
+                self.top.ack(at, a.get("next_in"))
+                self.top.pending = newer
+            else:
+                newer = None
+                taken = self.top.ack(at, a.get("next_in"))
+            by = a.get("by", "someone")
+            what = "with no request waiting"
+            if newer is None and taken:
+                what = "for: " + ", ".join(sorted({r["reason"] for r in taken["reasons"]}))
+            self._say(now, "WOKE", f"{by} rose {what}", by=by, acked_at=a["at"],
+                      next_check_in_min=self.top.check_in_min)
+        self.acks_applied = len(acks)
+
     # ---- one tick ----
     def tick(self, now: dt.datetime, seam_text: Optional[str] = None,
              use_git: bool = True) -> dict[str, Any]:
+        self._apply_acks(now)
         self._run_sim_to(now)
         signals, notes, flags, dis_eases = [], [], [], []
         host_sign, host_via, seed = None, "", ""
@@ -187,6 +244,9 @@ class Subconscious:
                  "Read as records: this report was written by a loop, not remembered."]
         lines.append(f"Mood: {self.last_mood} · check-in every {self.top.check_in_min} min · "
                      f"last tick {self.last_tick or 'never'}")
+        for a in self.unapplied_acks():
+            lines.append(f"Answered by {a.get('by', '?')} at {a.get('at', '?')}; "
+                         "the next tick applies it.")
         if p is None:
             lines.append("No wake request. All's well is not a message.")
             return "\n".join(lines)
@@ -211,22 +271,38 @@ class Subconscious:
         lines.append(NOTE)
         return "\n".join(lines)
 
-    def ack(self, now: dt.datetime, by: str, next_in: Optional[int] = None) -> Optional[dict[str, Any]]:
-        taken = self.top.ack(now, next_in)
-        reasons = sorted({r["reason"] for r in taken["reasons"]}) if taken else []
-        self._say(now, "WOKE", f"{by} rose" + (f" for: {', '.join(reasons)}" if reasons else
-                                                " with no request waiting"),
-                  by=by, next_check_in_min=self.top.check_in_min)
-        self.save()
-        return taken
+    def ack(self, now: dt.datetime, by: str, next_in: Optional[int] = None) -> dict[str, Any]:
+        """The top self rose. Appends one line to acks.jsonl and changes nothing else;
+        the next tick applies it (one writer for the state)."""
+        line = {"at": now.isoformat(), "by": by, "next_in": next_in,
+                "saw": self.top.pending.get("since") if self.top.pending else None}
+        with self.acks_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(line, ensure_ascii=False) + "\n")
+        return line
 
-    def takeover(self, now: dt.datetime, control: str, value: float, minutes: int) -> bool:
+    def ask_takeover(self, now: dt.datetime, by: str, control: str, value: float,
+                     minutes: int) -> dict[str, Any]:
+        """The top self asks to take over a control (breathing). Like ack, this only
+        appends a line; the next tick carries it out."""
+        line = {"at": now.isoformat(), "by": by,
+                "takeover": {"control": control, "value": value, "minutes": minutes}}
+        with self.acks_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(line, ensure_ascii=False) + "\n")
+        return line
+
+    def _take_over(self, now: dt.datetime, control: str, value: float, minutes: int) -> bool:
         self._run_sim_to(now)
         ok = bool(self.sim and self.sim.take_over(control, value, minutes))
         if ok:
             self._say(now, "TAKEOVER", f"{control} held at {value} for {minutes} min")
         else:
             self._say(now, "REFUSED", f"{control} can't be taken over (it runs itself, like a heartbeat)")
+        return ok
+
+    def takeover(self, now: dt.datetime, control: str, value: float, minutes: int) -> bool:
+        """In-process takeover, for the simulation, where the top self and the body
+        share one process (and so one writer)."""
+        ok = self._take_over(now, control, value, minutes)
         self.save()
         return ok
 
@@ -272,7 +348,9 @@ def simulate(data_dir: Path, days: float = 3, tick_every_min: int = 30,
         for c in out["changes"]:
             events.append((now.isoformat(timespec="minutes"), c))
         if sc.top.ready(now):
-            taken = sc.ack(now, by="sim top self")
+            taken = sc.top.pending
+            sc.ack(now, by="sim top self")
+            sc._apply_acks(now)  # in-process: the stand-in top self and the body share a writer
             events.append((now.isoformat(timespec="minutes"),
                            "woke for " + ", ".join(sorted({r["reason"] for r in taken["reasons"]}))))
             if top_acts:
@@ -301,6 +379,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     k.add_argument("control")
     k.add_argument("value", type=float)
     k.add_argument("--minutes", type=int, default=30)
+    k.add_argument("--by", default="claude")
     s = sub.add_parser("simulate")
     s.add_argument("--days", type=float, default=3)
     s.add_argument("--tick", type=int, default=30)
@@ -333,8 +412,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(sc.report(now))
     elif args.cmd == "ack":
         sc.ack(now, args.by, args.next_in)
+        print("answered; the next tick applies it")
     elif args.cmd == "takeover":
-        return 0 if sc.takeover(now, args.control, args.value, args.minutes) else 1
+        sc.ask_takeover(now, args.by, args.control, args.value, args.minutes)
+        print("asked; the next tick carries it out")
     return 0
 
 

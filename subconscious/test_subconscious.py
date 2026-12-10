@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -350,10 +351,17 @@ def test_state_carries_over_and_ack_clears_the_request(tmp_path):
     for lab in ("BODY", "MEMORY", "KNOWLEDGE", "GUESS"):
         assert lab in text
     assert "missed_beat" in text and "READY" in text
-    taken = again.ack(T0, by="test", next_in=600)
-    assert taken is not None and again.top.pending is None and again.top.check_in_min == 600
-    assert json.loads((tmp_path / "data" / "wake_request.json").read_text()) is None
-    assert again.log.read_all()[-1]["event"] == "WOKE"
+    again.ack(T0, by="test", next_in=600)
+    # ack only appends a line: the state waits for the next tick (one writer)
+    assert again.top.pending is not None
+    assert "Answered by test" in Subconscious(tmp_path / "data", repo=repo, console=None).report(T0)
+    clock = Subconscious(tmp_path / "data", repo=repo, sim=True, console=None)
+    clock.tick(T0 + dt.timedelta(minutes=30), use_git=False)
+    assert clock.top.check_in_min == 600
+    woke = [e for e in clock.log.read_all() if e["event"] == "WOKE"]
+    assert len(woke) == 1 and "missed_beat" not in woke[0]["message"] and "trouble" in woke[0]["message"]
+    clock.tick(T0 + dt.timedelta(minutes=60), use_git=False)  # applied once, not again
+    assert len([e for e in clock.log.read_all() if e["event"] == "WOKE"]) == 1
 
 
 def test_a_long_absence_catches_the_body_up_but_not_forever(tmp_path):
@@ -363,3 +371,65 @@ def test_a_long_absence_catches_the_body_up_but_not_forever(tmp_path):
     sc.tick(T0 + dt.timedelta(days=10))
     assert sc.sim.minute == start + 10 * 1440  # the clock is right...
     # ...but it only ran the last three days, so a long gap can't hang a tick
+
+
+def test_an_answer_to_an_old_request_keeps_a_newer_one(tmp_path):
+    sc = Subconscious(tmp_path, repo=None, sim=True, console=None)
+    sc.tick(T0)
+    sc.ack(T0, by="pulse")  # answered when nothing was waiting
+    sc.top.pending = {"since": (T0 + dt.timedelta(minutes=5)).isoformat(), "reasons": [],
+                      "urgent": False, "deliver_after": T0.isoformat(), "top": "trouble"}
+    sc.tick(T0 + dt.timedelta(minutes=30))
+    assert sc.top.pending is not None  # the newer request still waits
+
+
+def test_a_takeover_asked_from_outside_is_carried_out_by_the_next_tick(tmp_path):
+    sc = Subconscious(tmp_path, repo=None, sim=True, console=None)
+    sc.tick(T0)
+    sc.ask_takeover(T0, "pulse", "heartbeat", 1.0, 30)
+    sc.ask_takeover(T0, "pulse", "fan", 1.0, 30)
+    sc.tick(T0 + dt.timedelta(minutes=30))
+    events = [e["event"] for e in sc.log.read_all()]
+    assert events.count("REFUSED") == 1 and events.count("TAKEOVER") == 1
+
+
+# ---------- the free clock ----------
+from clock import merge, should_commit, stash  # noqa: E402
+
+
+def test_the_clock_keeps_the_newer_state_and_never_the_cached_acks(tmp_path):
+    data, cache = tmp_path / "data", tmp_path / "cache"
+    sc = Subconscious(data, repo=None, sim=True, console=None)
+    sc.tick(T0)
+    stash(cache, data)
+    later = Subconscious(cache, repo=None, sim=True, console=None)
+    later.tick(T0 + dt.timedelta(hours=1))
+    (cache / "acks.jsonl").write_text('{"at": "2000-01-01T00:00:00", "by": "stale"}\n')
+    sc.ack(T0, by="pulse")
+    assert "cached" in merge(cache, data)
+    assert json.loads((data / "state.json").read_text())["last_tick"] == (T0 + dt.timedelta(hours=1)).isoformat()
+    assert "stale" not in (data / "acks.jsonl").read_text()
+    assert "committed" in merge(cache, data)  # same age now: nothing to take
+
+
+def _git(repo, *args):
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+
+
+def test_the_clock_commits_only_when_a_reader_needs_it(tmp_path):
+    repo = tmp_path
+    data = repo / "subconscious" / "data"
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@example.invalid")
+    _git(repo, "config", "user.name", "t")
+    sc = Subconscious(data, repo=None, sim=True, console=None)
+    sc.tick(T0)
+    now = dt.datetime.now(dt.timezone.utc)
+    assert should_commit(now, data, repo)  # nothing committed yet
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "subconscious: tick")
+    sc.tick(T0 + dt.timedelta(minutes=30))  # calm: state moves, nothing a reader needs
+    assert not should_commit(now, data, repo)
+    assert should_commit(now + dt.timedelta(hours=7), data, repo)  # state getting old
+    sc.tick(T0 + dt.timedelta(hours=40))  # a change worth reading
+    assert should_commit(now, data, repo)

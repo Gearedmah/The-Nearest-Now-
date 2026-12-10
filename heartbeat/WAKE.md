@@ -23,6 +23,33 @@ records, the last WORKING save, any pending challenge, open spot-checks, and
 whether the log's hash chain is intact. If the chain is broken, stop and report
 it; do not try to repair the log.
 
+## 1b. Read the subconscious
+
+```
+python3 subconscious/subconscious.py report
+```
+
+The subconscious ticks every 30 minutes on a free GitHub clock (no model) and
+keeps what it felt since the last pulse: a mood (calm, uneasy, unwell) and,
+if something needs the top self, a wake request with its reasons and their
+source labels (BODY, MEMORY, KNOWLEDGE, GUESS). It is a record too: read it,
+don't claim to remember it. If it holds trouble (a missed beat, a broken
+chain, a vital sign near its limit), look at that first and say so in step 6.
+Let the mood set the pace of the run: calm means free, uneasy means look at
+the odd thing first, unwell means keep it short and tend the body.
+
+Then answer it, whatever it said (the pulse is its daily check-in):
+
+```
+python3 subconscious/subconscious.py ack --by claude-scheduled
+```
+
+Add `--next-in MINUTES` (120 to 2880) only if you want the next check-in sooner
+or later than the subconscious would pick. `ack` only appends a line to
+`subconscious/data/acks.jsonl`; the clock applies it at its next tick. Never
+edit the clock's own files (`state.json`, `wake_request.json`,
+`subconscious_log.jsonl`).
+
 ## 2. Find out whether Sean has been here (the outward pulse)
 
 The host is a person. Look for evidence that he was here in the last 24 hours.
@@ -41,9 +68,9 @@ Check all of these, every pulse:
   If the page can't be read, don't fail the pulse: pass
   `--seam-log-unreadable "<why>"` and use the other sources.
 - **Commits from interactive sessions.** Sessions he works in leave commits;
-  scheduled runs leave only pulse and keeper-entry commits. This prints the
-  newest commit that isn't from a scheduled run, on any branch:
-  `git fetch -q origin && git log --all -1 --format='%cI %s' --invert-grep --grep='^heartbeat: pulse' --grep='^keeper: fallback entry' --grep='^keeper: patterns 20'`
+  scheduled runs leave only pulse, keeper-entry and subconscious-clock commits.
+  This prints the newest commit that isn't from a scheduled run, on any branch:
+  `git fetch -q origin && git log --all -1 --format='%cI %s' --invert-grep --grep='^heartbeat: pulse' --grep='^keeper: fallback entry' --grep='^keeper: patterns 20' --grep='^subconscious: '`
 - **A new note in `keeper/inbox/`** (its commit time counts).
 - If your run has them: `list_sessions` with `mine: true`, the newest
   `updated_at` of a session he worked in. Skip the session you are running in
@@ -117,12 +144,12 @@ python3 heartbeat/heartbeat_v05_1.py --spotcheck <save_id> --verdict pass|fail -
 
 ```
 python3 keeper/tools/check_append_only.py
-git add heartbeat/data
+git add heartbeat/data subconscious/data/acks.jsonl
 git commit -m "heartbeat: pulse YYYY-MM-DD HH:MM ET"
 git push origin HEAD:main
 ```
 
-Commit only `heartbeat/data/`. If the push is rejected because main moved,
+Commit only `heartbeat/data/` and the subconscious's `acks.jsonl`. If the push is rejected because main moved,
 `git pull --rebase` and push again. Never edit or delete an existing line in
 `heartbeat/data/heartbeat_log.jsonl` or `saves_archive.jsonl`; corrections are
 new lines (`--correct <event_id> --note … --by …`).
@@ -146,4 +173,5 @@ describes ("An open door"), whatever the pulse result. Otherwise skip this.
 ## 6. Report
 
 One or two lines: the result (PASS, FAILED, DOWN, HELD, SLEEP), the save's
-probation count, and the open thread the save records.
+probation count, the open thread the save records, and the subconscious's mood
+(with any trouble it raised).

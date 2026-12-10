@@ -49,7 +49,9 @@ if str(HEARTBEAT_DIR) not in sys.path:
 import seamlog  # noqa: E402  (heartbeat's page reader)
 from heartbeat_v05_1 import CONFIG as HB_CONFIG, AppendOnlyLog, to_local  # noqa: E402
 
-PULSE_COMMIT_PREFIXES = ("heartbeat: pulse", "keeper: fallback entry", "keeper: patterns 20")
+# Scheduled runs, not a person: the pulse, the keeper, and the subconscious clock.
+PULSE_COMMIT_PREFIXES = ("heartbeat: pulse", "keeper: fallback entry", "keeper: patterns 20",
+                         "subconscious: ")
 
 
 @dataclass

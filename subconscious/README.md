@@ -73,19 +73,22 @@ python3 subconscious/subconscious.py ack --by "<who rose>" [--next-in MIN]
   gate halves the interval when trouble rings (down to 2 hours) and relaxes it
   when calm; the top self can also set it itself when it acks (2 to 48 hours).
 
-## Not in place yet
+## In place (Dec 10 2026, on Sean's yes)
 
-Nothing here runs on a clock yet, and the heartbeat doesn't read it yet.
-Putting it in place needs Sean's yes, because a pushed commit (on any branch)
-counts as a host sign for the pulse. The proposed steps:
-
-1. Push this branch to main.
-2. In WAKE.md, a new step 1b: `python3 subconscious/subconscious.py tick
-   --seam-log <page file>` then `report`; the pulse reads the report, and
-   `ack`s it once it has acted on it. Commit `subconscious/data/` with
-   `heartbeat/data/` in the pulse commit, so it stays under the excluded
-   "heartbeat: pulse" message.
-3. A real doorbell, so the top self can rise between pulses. Options are in
-   the design note; the free one is a GitHub Actions schedule that ticks the
-   body every 30 minutes with no model, and a scheduled check in the
-   Heartbeat home session that only does work when a wake request is ready.
+- **The free body clock.** `.github/workflows/subconscious-clock.yml` runs
+  `tick` at :15 and :45 past every hour on GitHub Actions: no model, no key,
+  free on a public repository. It keeps the state in the Actions cache every
+  tick and commits `subconscious/data/` to main only when a reader needs it
+  (a new log line, a new or answered wake request, or state over six hours
+  old), as `subconscious: tick ... ET`. Those commits are not host signs
+  (WAKE.md step 2 and `body_record.py` skip them). GitHub may run a scheduled
+  job late, and it can't read the ZERO NODE page, so between pulses the record
+  body sees commits but not page stamps.
+- **The pulse reads it.** WAKE.md step 1b: the pulse reads `report` first, lets
+  the mood set its pace, and answers with `ack`. `ack` and `takeover` only
+  append to `data/acks.jsonl`; the clock applies them at its next tick, so the
+  clock is the only writer of its own files.
+- **What it doesn't do.** It never wakes Claude by itself. A wake request waits
+  for the next pulse or session to read it; an urgent one also shows as a
+  warning on the Actions run. A real doorbell between pulses would need a
+  scheduled check in the Heartbeat home session, which uses plan usage.

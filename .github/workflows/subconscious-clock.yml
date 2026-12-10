@@ -1,0 +1,64 @@
+name: Subconscious clock
+
+# The free body clock: ticks the subconscious every 30 minutes with no model.
+# It never wakes Claude; the wake request waits for the next pulse to read.
+# Its commits start "subconscious: ", which the pulse doesn't count as a host sign.
+on:
+  schedule:
+    - cron: "15,45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: subconscious-clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bring back the body's state
+        uses: actions/cache/restore@v4
+        with:
+          path: .subconscious-cache
+          key: subconscious-state-${{ github.run_id }}
+          restore-keys: subconscious-state-
+      - name: Tick
+        run: |
+          python3 subconscious/clock.py merge .subconscious-cache
+          python3 subconscious/subconscious.py tick | tee tick.txt
+          python3 subconscious/subconscious.py report > report.txt
+          cat report.txt >> "$GITHUB_STEP_SUMMARY"
+          if grep -q "WAKE READY" tick.txt && grep -q "URGENT" report.txt; then
+            echo "::warning title=Subconscious::an urgent wake request is waiting for the top self"
+          fi
+          python3 subconscious/clock.py stash .subconscious-cache
+      - name: Keep the body's state
+        uses: actions/cache/save@v4
+        with:
+          path: .subconscious-cache
+          key: subconscious-state-${{ github.run_id }}
+      - name: Commit if a reader needs it
+        run: |
+          if [ "$(python3 subconscious/clock.py should-commit)" != "yes" ]; then
+            echo "calm: state kept in the cache only"; exit 0
+          fi
+          git config user.name "subconscious-clock"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add subconscious/data
+          git commit -q -m "subconscious: tick $(TZ=America/New_York date '+%Y-%m-%d %H:%M') ET"
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull -q --rebase origin main
+          done
+          echo "push failed three times; the cache still holds the state"; exit 1
