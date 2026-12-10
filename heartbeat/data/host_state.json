@@ -15,7 +15,7 @@
   ],
   "standby_entered_at": "2026-12-05T20:47:57",
   "standby_backoff_step": 3,
-  "next_retry_at": "2026-12-09T00:48:03",
+  "next_retry_at": "2026-12-10T00:47:37",
   "standby_snapshot_saved": true,
   "standby_snapshot_id": "save_97c8663453c1"
 }

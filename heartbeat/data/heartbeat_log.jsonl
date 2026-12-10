@@ -83,3 +83,7 @@
 {"id": "evt_6d9d6c344b", "time": "2026-12-08T20:48:03", "event": "HOST_WAKE", "message": "HOST WAKE 2/3 -> FAILED", "attempt": 2, "h": "de542ef59e3cabb3"}
 {"id": "evt_01721a02f0", "time": "2026-12-08T20:48:03", "event": "HOST_WAKE", "message": "HOST WAKE 3/3 -> FAILED", "attempt": 3, "h": "8aff7ac6dd65bfb7"}
 {"id": "evt_1fd061c218", "time": "2026-12-08T20:48:03", "event": "STANDBY_BACKOFF", "message": "host still unreachable; staying in STANDBY (next retry in 240m)", "backoff_min": 240, "h": "875b605cc38b0fb9"}
+{"id": "evt_1299e28e1a", "time": "2026-12-09T20:47:37", "event": "HOST_WAKE", "message": "HOST WAKE 1/3 -> FAILED", "attempt": 1, "h": "31f38e002ebe8af4"}
+{"id": "evt_e221be6ba1", "time": "2026-12-09T20:47:37", "event": "HOST_WAKE", "message": "HOST WAKE 2/3 -> FAILED", "attempt": 2, "h": "f8d331aa69596c91"}
+{"id": "evt_763e4429bd", "time": "2026-12-09T20:47:37", "event": "HOST_WAKE", "message": "HOST WAKE 3/3 -> FAILED", "attempt": 3, "h": "3d026e71f3bece3d"}
+{"id": "evt_d724f50348", "time": "2026-12-09T20:47:37", "event": "STANDBY_BACKOFF", "message": "host still unreachable; staying in STANDBY (next retry in 240m)", "backoff_min": 240, "h": "e17939b52e0e1fdb"}
