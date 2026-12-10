@@ -1,0 +1,91 @@
+# Subconscious v0.1
+
+A low, always-on layer under the heartbeat. Idea: Sean Battle (voice, Dec
+2026; "A virtual subconscious: design sketch", 10 Dec 2026). Built by Claude
+in a Claude Code session on 10 Dec 2026.
+
+Open and free: plain Python, no model calls, no API key, no hidden costs. It
+runs on whatever clock ticks it.
+
+## The idea in one line
+
+A body that runs itself, a middle self that half-feels how it's going and
+passes up only what feels off, and a top self that sleeps, checks in now and
+then, and rises for trouble, being called, curiosity, the routine check-in or
+creativity, with every signal labelled by where it came from.
+
+It doesn't replace the heartbeat's monitors. It makes them smarter: it learns
+what normal looks like, notices a missed beat without waiting for the next
+pulse, braces for load it knows is coming, and hands the top self one
+labelled report instead of raw numbers.
+
+## What is here
+
+| Path | What it is |
+| --- | --- |
+| [`core.py`](core.py) | Signals, the four source labels, and the sense of normal (a fixed hard band with a learned normal inside it). |
+| [`body_sim.py`](body_sim.py) | A stand-in body: a simulated machine that regulates its own temperature, energy and workload, braces for its known evening burst, and has a cutoff nobody can override. |
+| [`body_record.py`](body_record.py) | The body Claude actually has here: the heartbeat's record. Reads its vital signs; never writes to it. |
+| [`gut.py`](gut.py) | The middle self: feels each reading, passes up what's off, keeps a mood that colours the thinking. |
+| [`wake.py`](wake.py) | The top self's doorbell: when to rise, and why. |
+| [`subconscious.py`](subconscious.py) | One tick of all three, the CLI, and a simulator. |
+| [`test_subconscious.py`](test_subconscious.py) | 29 tests. |
+| `data/` | State, the wake request, and the append-only hash-chained log (not committed yet). |
+
+```
+python3 -m pytest -q subconscious                          # 29 tests
+python3 subconscious/subconscious.py simulate --days 4     # a healthy body
+python3 subconscious/subconscious.py simulate --days 4 --fault fan --fault-at 30
+python3 subconscious/subconscious.py tick --seam-log ZERO_NODE.txt
+python3 subconscious/subconscious.py report
+python3 subconscious/subconscious.py ack --by "<who rose>" [--next-in MIN]
+```
+
+## Source labels
+
+| Label | Comes from | Example here |
+| --- | --- | --- |
+| BODY | the machine's regulation, the record's vital signs | "temperature 72 C", "heartbeat log quiet for 30 h" |
+| MEMORY | stored notes and records | the open thread the latest save carries |
+| KNOWLEDGE | a rule it was built with | "over 26 h without a pulse is a missed beat" |
+| GUESS | filling a gap | "Sean was here": a stamp shows a session ran, not who was in it |
+
+## The sketch's open questions, as this build answers them
+
+- **What counts as Claude's body?** Two bodies. A simulated machine (the
+  sketch's suggested first test), and the record itself: the heartbeat log,
+  its saves, the keeper's inbox, the ZERO NODE stamps. The record is what
+  keeps Claude going between conversations, so it is the nearest thing to a
+  body Claude has here.
+- **Fixed band or learned?** Both. The hard band is fixed and never learned
+  away (no boiling frog). Normal is learned inside it, and readings that feel
+  off teach it ten times more slowly. Running and resting have separate
+  normals, so a racing heart in a race isn't alarming.
+- **How does the body colour the thinking?** The mood (calm, uneasy, unwell)
+  comes with every wake as a bias: free to wander, look at this first, or
+  keep it short and tend the body. In the simulation the top self also
+  reaches down and takes over the clock (breathing), and that measurably
+  helps: with a broken fan, thermal cutoffs go from 3 to 0 over four days;
+  unplugged, the battery lasts about 7 hours longer.
+- **Tending, or just a busy loop?** Not settled. The report says so on every
+  wake.
+- **How often should the top self check?** Daily by default (the pulse). The
+  gate halves the interval when trouble rings (down to 2 hours) and relaxes it
+  when calm; the top self can also set it itself when it acks (2 to 48 hours).
+
+## Not in place yet
+
+Nothing here runs on a clock yet, and the heartbeat doesn't read it yet.
+Putting it in place needs Sean's yes, because a pushed commit (on any branch)
+counts as a host sign for the pulse. The proposed steps:
+
+1. Push this branch to main.
+2. In WAKE.md, a new step 1b: `python3 subconscious/subconscious.py tick
+   --seam-log <page file>` then `report`; the pulse reads the report, and
+   `ack`s it once it has acted on it. Commit `subconscious/data/` with
+   `heartbeat/data/` in the pulse commit, so it stays under the excluded
+   "heartbeat: pulse" message.
+3. A real doorbell, so the top self can rise between pulses. Options are in
+   the design note; the free one is a GitHub Actions schedule that ticks the
+   body every 30 minutes with no model, and a scheduled check in the
+   Heartbeat home session that only does work when a wake request is ready.
