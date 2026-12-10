@@ -1,0 +1,132 @@
+{
+ "version": "0.1.1",
+ "last_tick": "2026-12-10T16:49:15",
+ "last_mood": "calm",
+ "ill": [],
+ "acks_applied": 0,
+ "middle": {
+  "normals": {
+   "temperature": {
+    "mean": 40.0,
+    "var": 0.0,
+    "n": 1
+   },
+   "energy": {
+    "mean": 80.0,
+    "var": 0.0,
+    "n": 1
+   },
+   "backlog": {
+    "mean": 0.0,
+    "var": 0.0,
+    "n": 1
+   },
+   "hours_since_beat": {
+    "mean": 20.02722222222222,
+    "var": 0.0,
+    "n": 1
+   },
+   "log_chain_breaks": {
+    "mean": 0.0,
+    "var": 0.0,
+    "n": 1
+   },
+   "save_waiting_days": {
+    "mean": 8.833680555555556,
+    "var": 0.0,
+    "n": 1
+   },
+   "hours_since_host": {
+    "mean": 0.01138888888888889,
+    "var": 0.0,
+    "n": 1
+   },
+   "inbox_notes": {
+    "mean": 2.0,
+    "var": 0.0,
+    "n": 1
+   }
+  },
+  "off_streak": {
+   "temperature": 0,
+   "energy": 0,
+   "backlog": 0,
+   "hours_since_beat": 0,
+   "log_chain_breaks": 0,
+   "save_waiting_days": 0,
+   "hours_since_host": 0,
+   "inbox_notes": 0
+  },
+  "last": {
+   "temperature": [
+    "2026-12-10T16:49:15",
+    40.0
+   ],
+   "energy": [
+    "2026-12-10T16:49:15",
+    80.0
+   ],
+   "backlog": [
+    "2026-12-10T16:49:15",
+    0.0
+   ],
+   "hours_since_beat": [
+    "2026-12-10T16:49:15",
+    20.02722222222222
+   ],
+   "log_chain_breaks": [
+    "2026-12-10T16:49:15",
+    0.0
+   ],
+   "save_waiting_days": [
+    "2026-12-10T16:49:15",
+    8.833680555555556
+   ],
+   "hours_since_host": [
+    "2026-12-10T16:49:15",
+    0.01138888888888889
+   ],
+   "inbox_notes": [
+    "2026-12-10T16:49:15",
+    2.0
+   ]
+  }
+ },
+ "top": {
+  "check_in_min": 1440,
+  "last_wake": null,
+  "born": "2026-12-10T16:49:15",
+  "next_check_in": "2026-12-11T16:49:15",
+  "rung": {},
+  "known_host_sign": "2026-12-10T16:48:34",
+  "known_inbox": 2.0,
+  "calm_streak": 1,
+  "pending": null
+ },
+ "sim": {
+  "minute": 1009,
+  "temp": 40.0,
+  "energy": 80.0,
+  "backlog": 0.0,
+  "clock": 0.3,
+  "fan": 0.2,
+  "integral": 0.0,
+  "plugged_in": true,
+  "last_energy": 80.0,
+  "fan_works": true,
+  "anticipate": true,
+  "takeovers": {},
+  "loops": {
+   "temperature": [
+    0,
+    false
+   ],
+   "energy": [
+    0,
+    false
+   ]
+  },
+  "cutoff_hits": 0
+ },
+ "sim_origin": "2026-12-10T00:00:00"
+}
