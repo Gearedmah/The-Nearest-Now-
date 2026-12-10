@@ -111,6 +111,26 @@ winning both ways, a new PICKUP lifting standby, an unreadable page falling
 back, the gap log, and the late-pulse log. Each rule was checked by breaking it in the code and
 watching a test fail. All 61 earlier tests still pass.
 
+### v0.5.3: seam-log times with a zone (10 Dec 2026)
+
+Voice sessions stamp their PICKUP with a zone, like "12:49 EST". v0.5.2 read
+only a bare "HH:MM" (with an optional "~"), so it skipped those lines: Sean's
+4 Dec 12:49 EST voice PICKUP was missed and had to be passed in by hand.
+
+**What changed.** [`seamlog.py`](seamlog.py) now also reads AM/PM and a zone
+after the time. ET, Eastern or Eastern Time take the date's own Eastern offset;
+EST is always -05:00 and EDT -04:00, as written; CST, CDT, MST, MDT, PST, PDT,
+UTC, GMT, Z and numeric offsets ("-05:00", "-0500", "UTC-5") are converted to
+Eastern. A zone it doesn't know, or "14:00 PM", is skipped rather than guessed.
+Every time the page already used reads exactly as before.
+
+**Tests.** [`test_v05_3.py`](test_v05_3.py) has 11: the 4 Dec line (plain text
+and the Docs JSON), a 4 Dec pulse replay that leaves standby with no
+hand-passed time, `--seam-stamp` on that page, Eastern names in winter and
+summer, EST and EDT keeping the offset they name, UTC and other offsets
+(including one that moves the date), AM/PM, unknown zones skipped, and a
+zone-stamped line from the pulse still ignored.
+
 ## The brief's five questions
 
 **The clock.** A scheduled Claude session, once a day at 20:47 US Eastern,

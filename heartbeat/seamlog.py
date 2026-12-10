@@ -17,6 +17,13 @@ The rule, as the v0.5.2 brief sets it:
 - "~05:47" counts as 05:47. A time marked "before", a date with no time, or a
   line with no date (such as the voice PICKUP under the Rosetta Stone) is
   skipped.
+- (v0.5.3, 10 Dec 2026) A time may also carry AM/PM and a zone, the way voice
+  sessions stamp it ("12:49 EST"). ET, Eastern or Eastern Time take the date's
+  own Eastern offset; EST is always -05:00 and EDT -04:00, as written; the
+  other US zones (CST, CDT, MST, MDT, PST, PDT), UTC, GMT, Z and numeric
+  offsets ("+00:00", "-0500", "UTC-5") are converted too. A zone the reader
+  doesn't know is skipped rather than guessed. Before this, any zone made the
+  line unreadable: Sean's 4 Dec 12:49 EST voice PICKUP was missed.
 
 A stamp shows that a session ran and signed itself, not that Sean was in it.
 That is the same limit the session list has; the log says so rather than
@@ -43,14 +50,64 @@ PULSE_WHO = ("claude-scheduled",)
 _LINE = re.compile(
     r"^\s*(?P<kind>[A-Z][A-Z+]*)\s*\|\s*(?P<date>\d{4}-\d{2}-\d{2})(?P<time>[^|]*)\|(?P<who>[^|]*)\|"
 )
-# The whole time field must be an optional "~" and HH:MM, nothing else.
-_TIME = re.compile(r"^\s*~?\s*(?P<h>\d{1,2}):(?P<m>\d{2})\s*$")
+# The whole time field must be an optional "~", HH:MM, an optional AM/PM and an
+# optional zone, nothing else.
+_TIME = re.compile(
+    r"^\s*~?\s*(?P<h>\d{1,2}):(?P<m>\d{2})"
+    r"(?:\s*(?P<ampm>[AaPp]\.?[Mm]\.?)(?![A-Za-z]))?"
+    r"(?:\s*\(?\s*(?P<zone>[A-Za-z][A-Za-z_/ ]*?|[A-Za-z]*\s*[+-]\s*\d{1,2}(?::?\d{2})?|Z)\s*\)?)?"
+    r"\s*$"
+)
+# Zones written by name with a fixed offset, in hours from UTC. The Eastern names
+# below take the date's own offset instead.
+_FIXED_HOURS = {
+    "EST": -5, "EDT": -4,
+    "CST": -6, "CDT": -5,
+    "MST": -7, "MDT": -6,
+    "PST": -8, "PDT": -7,
+    "UTC": 0, "GMT": 0, "Z": 0,
+}
+_EASTERN_NAMES = ("ET", "EASTERN", "EASTERN TIME", "US/EASTERN", "AMERICA/NEW_YORK")
+_OFFSET = re.compile(r"^(?:UTC|GMT)?\s*(?P<sign>[+-])\s*(?P<h>\d{1,2})(?::?(?P<m>\d{2}))?$")
+
+
+def _zone_info(zone: Optional[str], tz: str) -> Optional[dt.tzinfo]:
+    """The tzinfo for a written zone; the seam log's own zone when none is written.
+
+    Returns None for a zone this reader doesn't know, so the line is skipped
+    rather than given a guessed offset.
+    """
+    if zone is None:
+        return ZoneInfo(tz)
+    z = " ".join(zone.split()).upper()
+    if z in _EASTERN_NAMES:
+        return ZoneInfo(SEAM_TZ)
+    if z in _FIXED_HOURS:
+        return dt.timezone(dt.timedelta(hours=_FIXED_HOURS[z]))
+    m = _OFFSET.match(z)
+    if m:
+        h, mins = int(m.group("h")), int(m.group("m") or 0)
+        if h > 14 or mins > 59:
+            return None
+        delta = dt.timedelta(hours=h, minutes=mins)
+        return dt.timezone(-delta if m.group("sign") == "-" else delta)
+    return None
+
+
+def _clock(h: int, ampm: Optional[str]) -> Optional[int]:
+    """24-hour hour from the written hour and AM/PM; None if they don't fit."""
+    if ampm is None:
+        return h
+    if not 1 <= h <= 12:
+        return None
+    pm = ampm.lower().startswith("p")
+    return (h % 12) + (12 if pm else 0)
 
 
 @dataclass(frozen=True)
 class Stamp:
     kind: str
-    when: dt.datetime  # aware, US Eastern with the date's own offset
+    when: dt.datetime  # aware, US Eastern with the date's own offset (a written zone is converted)
     who: str
     line: str
 
@@ -115,12 +172,20 @@ def parse_stamps(text: str, tz: str = SEAM_TZ) -> list[Stamp]:
         t = _TIME.match(m.group("time"))
         if not t:
             continue  # "before 12:00", a date with no time, anything unclear
+        info = _zone_info(t.group("zone"), tz)
+        hour = _clock(int(t.group("h")), t.group("ampm"))
+        if info is None or hour is None:
+            continue  # a zone it doesn't know, or "14:00 PM": skip, don't guess
         try:
             day = dt.date.fromisoformat(m.group("date"))
-            naive = dt.datetime.combine(day, dt.time(int(t.group("h")), int(t.group("m"))))
+            naive = dt.datetime.combine(day, dt.time(hour, int(t.group("m"))))
         except ValueError:
             continue
-        stamps.append(Stamp(m.group("kind"), naive.replace(tzinfo=zone), who, line.strip()))
+        when = naive.replace(tzinfo=info)
+        if t.group("zone") is not None:
+            # A written zone: show the time in the seam log's own zone.
+            when = when.astimezone(zone)
+        stamps.append(Stamp(m.group("kind"), when, who, line.strip()))
     return stamps
 
 

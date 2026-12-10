@@ -1,5 +1,5 @@
 """
-heartbeat_v05_1.py - Bidirectional Continuity Helper & Clock (v0.5.2; file name kept from v0.5.1)
+heartbeat_v05_1.py - Bidirectional Continuity Helper & Clock (v0.5.3; file name kept from v0.5.1)
 Idea: Sean Battle. Original v0.1-v0.4: Thessik (Claude). v0.5.1 build: Continuity Helper.
 v0.5.1 repairs (25 Nov 2026): Claude, in a Claude Code session; see "Repairs" below
 and the git history, which keeps the build as received.
@@ -75,6 +75,11 @@ D2  An unreadable page falls back to the other sources and is logged as a NOTE.
 D3  A gap of more than pulse_gap_hours since the log's last event is logged as
     PULSE_GAP, so a missed pulse isn't read as a quiet day.
 D4  A session-mode pulse that arrives outside awake hours logs PULSE_LATE.
+v0.5.3 (10 Dec 2026, Claude Code session):
+Z1  Seam-log times may carry AM/PM and a zone ("12:49 EST", the way voice
+    sessions stamp them); seamlog.py converts them to Eastern. Unknown zones
+    are skipped, not guessed. The 4 Dec 12:49 EST voice PICKUP was missed
+    because v0.5.2 skipped any time with a zone.
 """
 
 from __future__ import annotations
@@ -98,7 +103,7 @@ from typing import Any, Callable, Optional
 import seamlog
 from provenance import overclaims
 
-VERSION = "0.5.2"
+VERSION = "0.5.3"
 
 CONFIG: dict[str, Any] = {
     "ping_every_min": 30,
@@ -1539,7 +1544,7 @@ def run_clock(
 def main(argv: Optional[list[str]] = None) -> int:
     default_data = Path(__file__).resolve().parent / "data"
     parser = argparse.ArgumentParser(
-        description="Bidirectional Continuity Helper (Heartbeat v0.5.2). See heartbeat/WAKE.md for the scheduled run.")
+        description="Bidirectional Continuity Helper (Heartbeat v0.5.3). See heartbeat/WAKE.md for the scheduled run.")
     parser.add_argument("--data-dir", default=str(default_data), help="Directory for saves and append-only logs")
     parser.add_argument("--status", action="store_true", help="Print the cold-start status view and exit")
     # session mode (N2)
