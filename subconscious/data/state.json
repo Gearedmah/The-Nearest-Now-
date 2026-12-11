@@ -1,50 +1,50 @@
 {
- "version": "0.1.2",
- "last_tick": "2026-12-10T21:52:52",
+ "version": "0.2.0",
+ "last_tick": "2026-12-11T03:12:23",
  "last_mood": "calm",
  "ill": [],
  "acks_applied": 1,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 45.07437852945196,
-    "var": 49.12590928550314,
-    "n": 3
+    "mean": 46.81360640382446,
+    "var": 45.91917276111018,
+    "n": 4
    },
    "energy": {
-    "mean": 86.77583333333332,
-    "var": 87.45716805555561,
-    "n": 3
+    "mean": 90.081875,
+    "var": 98.38261054687509,
+    "n": 4
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 3
+    "n": 4
    },
    "hours_since_beat": {
-    "mean": 13.711481481481481,
-    "var": 79.97732779492456,
-    "n": 3
+    "mean": 11.880972222222223,
+    "var": 70.03528829089507,
+    "n": 4
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 3
+    "n": 4
    },
    "save_waiting_days": {
-    "mean": 8.904182098765434,
-    "var": 0.00984820247604192,
-    "n": 3
+    "mean": 8.994739583333335,
+    "var": 0.03198812589082828,
+    "n": 4
    },
    "hours_since_host": {
-    "mean": 0.09888888888888889,
-    "var": 0.012708796296296296,
-    "n": 3
+    "mean": 0.0786111111111111,
+    "var": 0.010765162037037038,
+    "n": 4
    },
    "inbox_notes": {
-    "mean": 2.0,
-    "var": 0.0,
-    "n": 3
+    "mean": 2.25,
+    "var": 0.1875,
+    "n": 4
    }
   },
   "off_streak": {
@@ -59,36 +59,36 @@
   },
   "last": {
    "temperature": [
-    "2026-12-10T21:52:52",
-    54.98563558835589
+    "2026-12-11T03:12:23",
+    52.03129002694195
    ],
    "energy": [
-    "2026-12-10T21:52:52",
+    "2026-12-11T03:12:23",
     100.0
    ],
    "backlog": [
-    "2026-12-10T21:52:52",
+    "2026-12-11T03:12:23",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-10T21:52:52",
-    1.0641666666666667
+    "2026-12-11T03:12:23",
+    6.389444444444444
    ],
    "log_chain_breaks": [
-    "2026-12-10T21:52:52",
+    "2026-12-11T03:12:23",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-10T21:52:52",
-    9.044525462962962
+    "2026-12-11T03:12:23",
+    9.266412037037037
    ],
    "hours_since_host": [
-    "2026-12-10T21:52:52",
-    0.25805555555555554
+    "2026-12-11T03:12:23",
+    0.017777777777777778
    ],
    "inbox_notes": [
-    "2026-12-10T21:52:52",
-    2.0
+    "2026-12-11T03:12:23",
+    3.0
    ]
   }
  },
@@ -98,23 +98,29 @@
   "born": "2026-12-10T16:49:15",
   "next_check_in": "2026-12-11T20:48:45",
   "rung": {},
-  "known_host_sign": "2026-12-10T21:37:23",
-  "known_inbox": 2.0,
-  "calm_streak": 3,
+  "known_host_sign": "2026-12-11T03:11:19",
+  "known_inbox": 3.0,
+  "calm_streak": 4,
   "pending": {
    "since": "2026-12-10T21:52:52",
    "reasons": [
     {
      "reason": "called",
      "what": "host sign",
-     "detail": "a new sign at 2026-12-10T21:37:23 (interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma))",
+     "detail": "a new sign at 2026-12-11T03:11:19 (interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,))",
      "label": "GUESS"
+    },
+    {
+     "reason": "curiosity",
+     "what": "inbox_notes",
+     "detail": "1 new note(s) in the keeper's inbox",
+     "label": "BODY"
     }
    ],
    "urgent": false,
    "top": "called",
    "deliver_after": "2026-12-10T21:52:52",
-   "updated": "2026-12-10T21:52:52",
+   "updated": "2026-12-11T03:12:23",
    "mood": "calm",
    "felt_sense": "nothing feels funky",
    "bias": {
@@ -126,7 +132,7 @@
     "BODY": [
      {
       "name": "temperature",
-      "value": 54.9856,
+      "value": 52.0313,
       "unit": "C",
       "label": "BODY",
       "source": "sim-machine:fan loop",
@@ -156,7 +162,7 @@
      },
      {
       "name": "hours_since_beat",
-      "value": 1.0642,
+      "value": 6.3894,
       "unit": "h",
       "label": "BODY",
       "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -176,7 +182,7 @@
      },
      {
       "name": "save_waiting_days",
-      "value": 9.0445,
+      "value": 9.2664,
       "unit": "days",
       "label": "BODY",
       "source": "heartbeat save save_97c8663453c1",
@@ -186,17 +192,17 @@
      },
      {
       "name": "hours_since_host",
-      "value": 0.2581,
+      "value": 0.0178,
       "unit": "h",
       "label": "BODY",
-      "source": "interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma)",
+      "source": "interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,)",
       "note": "",
       "kind": "interest",
       "context": ""
      },
      {
       "name": "inbox_notes",
-      "value": 2.0,
+      "value": 3.0,
       "unit": "notes",
       "label": "BODY",
       "source": "keeper/inbox/",
@@ -221,10 +227,10 @@
     "GUESS": [
      {
       "name": "host_present",
-      "value": 0.2581,
+      "value": 0.0178,
       "unit": "",
       "label": "GUESS",
-      "source": "interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma)",
+      "source": "interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,)",
       "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
       "kind": "vital",
       "context": ""
@@ -235,13 +241,13 @@
   }
  },
  "sim": {
-  "minute": 1312,
-  "temp": 54.98563558835589,
+  "minute": 1632,
+  "temp": 52.03129002694195,
   "energy": 100.0,
   "backlog": 0.0,
-  "clock": 0.35,
-  "fan": 0.13585786819894352,
-  "integral": 34.91156228486254,
+  "clock": 0.2,
+  "fan": 0.0,
+  "integral": -50.0,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -259,5 +265,110 @@
   },
   "cutoff_hits": 0
  },
- "sim_origin": "2026-12-10T00:00:00"
+ "sim_origin": "2026-12-10T00:00:00",
+ "loops": {
+  "loops": {
+   "d85d8507": {
+    "id": "d85d8507",
+    "sign": 1,
+    "what": "open thread: UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the stron",
+    "tags": [
+     "person:sean",
+     "topic:thread"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2026-12-11T03:12:23",
+    "last_touched": "2026-12-11T03:12:23",
+    "state": "open",
+    "key": "thread:303cea2de1",
+    "stamp": "thread:303cea2de1",
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "b333d2ed": {
+    "id": "b333d2ed",
+    "sign": 1,
+    "what": "keeper inbox note: 2026-11-25-heartbeat-build-and-continuity",
+    "tags": [
+     "file:heartbeat_log",
+     "person:sean"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2026-12-11T03:12:23",
+    "last_touched": "2026-12-11T03:12:23",
+    "state": "open",
+    "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
+    "stamp": "1796976741",
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "e2ef2e4a": {
+    "id": "e2ef2e4a",
+    "sign": 1,
+    "what": "keeper inbox note: 2026-11-29-ute-triadic-hinge-001-003",
+    "tags": [
+     "person:sean",
+     "topic:ute-triadic-hinge-001-003"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2026-12-11T03:12:23",
+    "last_touched": "2026-12-11T03:12:23",
+    "state": "open",
+    "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
+    "stamp": "1796976741",
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "f4aafefe": {
+    "id": "f4aafefe",
+    "sign": 1,
+    "what": "keeper inbox note: 2026-12-11-subconscious-v0-2-standby",
+    "tags": [
+     "person:sean",
+     "topic:subconscious-v0-2-standby"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2026-12-11T03:12:23",
+    "last_touched": "2026-12-11T03:12:23",
+    "state": "open",
+    "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
+    "stamp": "1796976741",
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "d3b1aec4": {
+    "id": "d3b1aec4",
+    "sign": -1,
+    "what": "totem unsealed: no totem key yet: the notes carry no seal",
+    "tags": [
+     "signal:totem"
+    ],
+    "source": "BODY",
+    "weight": 1.0,
+    "first_seen": "2026-12-11T03:12:23",
+    "last_touched": "2026-12-11T03:12:23",
+    "state": "open",
+    "key": "totem:unsealed",
+    "stamp": "no totem key yet: the notes carry no seal",
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   }
+  },
+  "answered": {},
+  "seen": []
+ },
+ "gears": {
+  "gear": 1,
+  "since": "2026-12-11T03:12:23",
+  "why": "start"
+ }
 }
