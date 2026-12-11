@@ -94,9 +94,10 @@
   {
     "id": "save_97c8663453c1",
     "time": "2026-12-01T20:48:45",
-    "pings_passed": 1,
+    "pings_passed": 2,
     "passed_by": [
-      "evt_8509a59be1"
+      "evt_8509a59be1",
+      "evt_f4e80f7568"
     ],
     "working": false,
     "prev_working": null,
