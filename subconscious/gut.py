@@ -126,7 +126,9 @@ class MiddleSelf:
                          attention=[p.name for p in trouble] or [p.name for p in up]))
 
     def _judge(self, now: dt.datetime, s: Signal, f: Feeling) -> Optional[PassedUp]:
-        streak = self.off_streak.get(s.name, 0) + 1 if f.off > 1.0 else 0
+        # off normal on the harmless side (cooler, emptier backlog) isn't a feeling
+        side_ok = s.watch == "both" or f.side == s.watch
+        streak = self.off_streak.get(s.name, 0) + 1 if (f.off > 1.0 and side_ok) else 0
         self.off_streak[s.name] = streak
         val = f"{s.value:.1f}{(' ' + s.unit) if s.unit else ''}"
         if f.near_limit >= 0.5:

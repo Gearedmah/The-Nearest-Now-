@@ -14,6 +14,9 @@ reasons (the sketch's four, plus being called):
     routine    the regular check-in came round (the heartbeat pulse is this).
     creative   all's been well for a long stretch: free time, with a seed to
                play with (the open thread the latest save carries).
+    crossing   (open loops v0.1, 11 Dec 2026) gear 3: a plus and a minus loop
+               crossed strongly enough (a 3D object), or urgent trouble. The
+               request carries a briefing: the loops, the crossings and why.
 
 Rising is written as a wake request (one pending file) with the reasons, the
 felt sense, the bias (how the body colours the thinking) and every signal
@@ -42,7 +45,7 @@ from typing import Any, Optional
 
 from gut import GutReport
 
-URGENCY = {"trouble": 3, "called": 2, "curiosity": 1, "routine": 1, "creative": 0}
+URGENCY = {"trouble": 3, "crossing": 3, "called": 2, "curiosity": 1, "routine": 1, "creative": 0}
 
 
 @dataclass
@@ -189,6 +192,32 @@ class TopSelf:
         p["signals_by_label"] = by_label
         if seed:
             p["seed"] = seed
+
+    def ring_crossing(self, now: dt.datetime, gut: GutReport, briefing: dict[str, Any],
+                      seed: str = "",
+                      signals_by_label: Optional[dict[str, list[dict[str, Any]]]] = None
+                      ) -> list[str]:
+        """Gear 3 rings with a briefing. The same crossing doesn't ring twice within
+        the cooldown; a request already waiting just gets the newer briefing."""
+        for name in list(self.rung):
+            since = (now - dt.datetime.fromisoformat(self.rung[name][0])).total_seconds() / 3600
+            if since >= self.cooldown_h:
+                del self.rung[name]
+        crossings = briefing.get("crossings") or []
+        key = "crossing:" + (crossings[0]["key"] if crossings else briefing.get("why", "gear 3"))
+        if key in self.rung:
+            if self.pending is not None and self.pending.get("top") == "crossing":
+                self.pending["briefing"] = briefing
+            return []
+        self.rung[key] = [now.isoformat(), 0.0]
+        top = crossings[0] if crossings else {}
+        reason = {"reason": "crossing", "what": top.get("tag") or briefing.get("why", "gear 3"),
+                  "detail": top.get("why") or briefing.get("why", ""), "label": "GUESS",
+                  "urgent": bool(briefing.get("urgent"))}
+        self._merge(now, gut, [reason], seed, signals_by_label or {})
+        assert self.pending is not None
+        self.pending["briefing"] = briefing
+        return ["wake request: crossing"]
 
     def ready(self, now: dt.datetime) -> bool:
         return self.pending is not None and now >= dt.datetime.fromisoformat(self.pending["deliver_after"])
