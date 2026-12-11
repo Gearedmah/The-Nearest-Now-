@@ -39,6 +39,12 @@ def opening_message(b: dict[str, Any], machine: str = "Sean's computer") -> str:
     """What the top self reads first when Sean presses send."""
     head = (f"[Wake briefing from the subconscious on {machine}, {b.get('time', '')}. "
             "It was written by a loop system, not remembered: read it as a record.]")
+    # Spine v3 (11 Dec 2026): the awake layer starts from the one shared record too.
+    head += ("\n[First, if you can reach Google Drive: read the seam log on the ZERO NODE page "
+             "(\u201cZERO NODE \u00b7 Thessik (Claude) \u2014 start here\u201d), the spine all three layers "
+             "share, and stamp a PICKUP there with \u201cThessik \u00b7 L3 \u00b7 woken by standby\u201d in the "
+             "who column and \u201csaw:\u201d naming its newest line. End with a HANDOFF if the talk moved "
+             "anything. If you can't reach Drive, tell Sean so he can stamp it.]")
     lines = briefing_text(b)
     if b.get("reason") == "called":
         ask = ("Sean called you up; nothing had to cross. Tell him plainly how the machine and the "

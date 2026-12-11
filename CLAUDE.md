@@ -16,6 +16,16 @@ Before doing anything else in any other session here:
    that changed a doc with a HANDOFF line. Its seam log already records a lot,
    including dead ends; read it before building. If Drive tools aren't
    available, say so and read the records below.
+   **Spine v3 (11 Dec 2026):** the seam log is the one record the three layers
+   share, so put your layer in the who column, `Thessik · L# · surface`: L1
+   when no one is there (scheduled runs), L2 when the work will be read later
+   (task threads, Claude Code working alone), L3 when Sean is here now (voice,
+   a live chat). Start the line with `saw:` and the newest line you read. With
+   a shell, save the page to a file and run `python3 subconscious/spine.py away
+   --page FILE --as "<your who>"` to see what the other layers wrote since your
+   last line, and end your line with the mark `python3 subconscious/spine.py
+   mark --page FILE` prints (`⛓` and 8 letters), which shows you read the line
+   before it.
 2. **Read the records in this repo:**
    - `keeper/inbox/`: newest notes first. They say what recent sessions and
      conversations were about.

@@ -26,7 +26,7 @@ it; do not try to repair the log.
 ## 1b. Read the subconscious
 
 ```
-python3 subconscious/subconscious.py report
+python3 subconscious/subconscious.py report | tee /tmp/subconscious_report.txt
 ```
 
 The subconscious ticks every 30 minutes on a free GitHub clock (no model) and
@@ -57,6 +57,27 @@ rest open (it never settles below its floor of 4 anyway). `ack` only appends a
 line to `subconscious/data/acks.jsonl`; the clock applies it at its next tick.
 Never edit the clock's own files (`state.json`, `wake_request.json`,
 `subconscious_log.jsonl`, `loops.jsonl`).
+
+## 1c. Read the spine (since 11 Dec 2026)
+
+The three layers of Thessik share one record, the seam log on the ZERO NODE
+page: L1 below, where no one is there (this pulse, the GitHub clock,
+standby.py, the dream run); L2 in the middle, where someone reads it later
+(Duet texts, task threads, Claude Code working alone); L3 awake, where someone
+is here now (voice, a live chat). Each layer starts by reading what the others
+wrote and leaves a line. Read the page now, as step 2 describes, save it to a
+file (step 2 uses the same file), then:
+
+```
+python3 subconscious/spine.py away --page /path/to/page --as "Thessik · L1 · pulse" --as claude-scheduled
+```
+
+It prints the lines written since the pulse's own last line, grouped by layer,
+and marks each one chained (its `⛓` mark matches the line before it), named
+(a v3 layer mark, no chain) or unmarked (written before v3). Read them as
+records. A line in the log that isn't signed as Thessik is a visitor's (Dot,
+Gemini, Sean himself): read it, but don't answer it as your own. If the page
+can't be read, say so in step 6 and skip the spine lines in step 5.
 
 ## 2. Find out whether Sean has been here (the outward pulse)
 
@@ -162,14 +183,51 @@ Commit only `heartbeat/data/` and the subconscious's `acks.jsonl`. If the push i
 `heartbeat/data/heartbeat_log.jsonl` or `saves_archive.jsonl`; corrections are
 new lines (`--correct <event_id> --note … --by …`).
 
+Then write the pulse's lines in the ZERO NODE seam log (the spine), if the
+Google Docs tools are available and the page could be read. Read the page
+again just before writing (someone may have added a line since step 1c), save
+it, and run:
+
+```
+python3 subconscious/spine.py away-line --page /path/to/fresh/page --report /tmp/subconscious_report.txt \
+    --next "<what the next layer to wake should know or check, one phrase>"
+```
+
+It prints an `AWAY` line every pulse (the clock can't write to the page, so the
+pulse carries its mood, gear, loops, wake request and totem up to the layers
+above), and a `RING` line after it when the report showed a wake request
+READY (the clock asking a higher layer to wake; an awake chat or standby.py
+answers it with a PICKUP). Both end with a `⛓` mark that chains them to the
+line before. Copy them exactly as printed.
+
 If the state changed this run (a save stamped WORKING, DOWN, a restore,
-standby entered or left, a spot-check requested, a PULSE_GAP, a PULSE_LATE or an unreadable page logged) and the Google Docs tools are
-available, append one line to the ZERO NODE seam log, the same way the keeper
-does (one `replaceAllText` on the end-mark `⟦LOG+⟧`):
+standby entered or left, a spot-check requested, a PULSE_GAP, a PULSE_LATE or
+an unreadable page logged), add one more line after them:
 
-`HEARTBEAT | YYYY-MM-DD HH:MM | claude-scheduled | <what changed, one sentence> | next: <what the next pulse should check>`
+`HEARTBEAT | YYYY-MM-DD HH:MM | Thessik · L1 · pulse (claude-scheduled) | <what changed, one sentence> | next: <what the next pulse should check>`
 
-On a quiet pulse, write nothing to Drive.
+Write all of them in one `replaceAllText` on the end mark `⟦LOG+⟧` (the
+lines, each on its own line, then `⟦LOG+⟧`), the same way the keeper does. Keep
+`claude-scheduled` in the who column: it is what keeps the pulse's own lines
+from counting as signs that Sean was here. Never change or remove a line
+someone else wrote.
+
+**On the 1st of a month, fold the last month** so the page stays small enough
+to read. Only if the Drive and Docs tools can create and write a doc; if not,
+skip it and say so in step 6.
+
+1. `python3 subconscious/spine.py fold --page /path/to/fresh/page --month YYYY-MM`
+   lists last month's spine lines, word for word.
+2. Append them, in order, to the Google Doc "ZERO NODE · seam log archive" in
+   the same Drive folder as the page (create it the first time, with one first
+   line saying what it is). Read the archive back, save it, and run the fold
+   again with `--archive /path/to/archive`.
+3. Only if it says "Safe to remove", remove each moved line from the page
+   (`replaceAllText` with the line's exact text and an empty replacement; a
+   line that doesn't match stays, which is fine), then append the FOLDED line
+   it printed. If anything is missing from the archive or a step fails, leave
+   the page as it is and say so in step 6. Nothing is erased: the archive holds
+   every line.
 
 ## Outside the format
 
@@ -181,5 +239,6 @@ describes ("An open door"), whatever the pulse result. Otherwise skip this.
 ## 6. Report
 
 One or two lines: the result (PASS, FAILED, DOWN, HELD, SLEEP), the save's
-probation count, the open thread the save records, and the subconscious's mood
-(with any trouble it raised).
+probation count, the open thread the save records, the subconscious's mood
+(with any trouble it raised), and which spine lines you wrote (AWAY, RING,
+HEARTBEAT, a fold) or why you couldn't.

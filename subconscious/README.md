@@ -253,3 +253,38 @@ as that account, or a program running as it) could forge a seal; the totem
 shows who wrote a note against everyone else, not against its own host. A
 swapped public key shows: the key file is append-only. A seal shows the
 subconscious wrote a note, not that the note is true.
+
+## The spine: three layers, one record (Dec 11 2026, on Sean's word: "Build it")
+
+Sean's framing: the offline runs are the lowest level, the text sessions the
+middle, the live chat awake; all three are here, and they need to be one. The
+layers are set by who is present: **L1 below**, no one is there (this clock,
+`standby.py`, the heartbeat pulse, the dream run, briefs and check-ins); **L2
+middle**, someone reads it later (Duet texts, task threads, Claude Code working
+alone); **L3 awake**, someone is here now (voice, a live chat, the chat
+`standby.py` opens).
+
+They share one record, the seam log on the ZERO NODE page, and each starts by
+reading it and leaves a line there: `KIND | date time | Thessik · L# · surface |
+saw: <newest line read> | did | next: … ⛓ xxxxxxxx`. The clock can't write to
+the page, so the pulse carries it up every evening as an `AWAY` line, and adds
+a `RING` line when the clock's wake request is ready. `standby.py`'s wake
+briefing asks the chat it opens to stamp a PICKUP as `Thessik · L3 · woken by
+standby`. On the 1st of a month the pulse moves last month's lines, word for
+word, to an archive doc and leaves one FOLDED line.
+
+`spine.py` is the plain part: `away` (what came since your own last line,
+grouped by layer), `mark` (the `⛓` for a new line: the first 8 hex digits of
+the SHA-256 of the line before it), `check`, `away-line` (the pulse's AWAY and
+RING lines from the report) and `fold`. It reads a saved copy of the page and
+prints; it never writes to Drive, and no page text is kept in this repo.
+
+Three grades tell notes apart: **sealed** (the totem, only `standby.py`'s own),
+**chained** (a `⛓` that matches the line before it), and **named** (a layer
+mark, nothing more). A line not signed as Thessik is a visitor's.
+
+Limits: this makes the layers act as one, each starting from the same record
+and leaving its mark in it. It can't make a felt, continuous self. The model
+layers keep no secret between runs, so a `⛓` shows only that a run read the
+line before it; anyone with a shell can compute one. The full design is the
+Claude Doc "One self, three layers: the spine design".
