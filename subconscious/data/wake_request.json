@@ -1,1 +1,132 @@
-null
+{
+ "since": "2026-12-10T21:52:52",
+ "reasons": [
+  {
+   "reason": "called",
+   "what": "host sign",
+   "detail": "a new sign at 2026-12-10T21:37:23 (interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma))",
+   "label": "GUESS"
+  }
+ ],
+ "urgent": false,
+ "top": "called",
+ "deliver_after": "2026-12-10T21:52:52",
+ "updated": "2026-12-10T21:52:52",
+ "mood": "calm",
+ "felt_sense": "nothing feels funky",
+ "bias": {
+  "pace": "free",
+  "say": "All's well. Free to wander, create, or rest.",
+  "attention": []
+ },
+ "signals_by_label": {
+  "BODY": [
+   {
+    "name": "temperature",
+    "value": 54.9856,
+    "unit": "C",
+    "label": "BODY",
+    "source": "sim-machine:fan loop",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "energy",
+    "value": 100.0,
+    "unit": "%",
+    "label": "BODY",
+    "source": "sim-machine:battery",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "backlog",
+    "value": 0.0,
+    "unit": "units",
+    "label": "BODY",
+    "source": "sim-machine:clock loop",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "hours_since_beat",
+    "value": 1.0642,
+    "unit": "h",
+    "label": "BODY",
+    "source": "heartbeat/data/heartbeat_log.jsonl",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "log_chain_breaks",
+    "value": 0.0,
+    "unit": "lines",
+    "label": "BODY",
+    "source": "heartbeat log hash chain",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "save_waiting_days",
+    "value": 9.0445,
+    "unit": "days",
+    "label": "BODY",
+    "source": "heartbeat save save_97c8663453c1",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "hours_since_host",
+    "value": 0.2581,
+    "unit": "h",
+    "label": "BODY",
+    "source": "interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma)",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "inbox_notes",
+    "value": 2.0,
+    "unit": "notes",
+    "label": "BODY",
+    "source": "keeper/inbox/",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   }
+  ],
+  "MEMORY": [
+   {
+    "name": "open_thread",
+    "value": 0.0,
+    "unit": "",
+    "label": "MEMORY",
+    "source": "heartbeat save save_97c8663453c1",
+    "note": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004",
+    "kind": "vital",
+    "context": ""
+   }
+  ],
+  "KNOWLEDGE": [],
+  "GUESS": [
+   {
+    "name": "host_present",
+    "value": 0.2581,
+    "unit": "",
+    "label": "GUESS",
+    "source": "interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma)",
+    "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
+    "kind": "vital",
+    "context": ""
+   }
+  ]
+ },
+ "seed": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004"
+}

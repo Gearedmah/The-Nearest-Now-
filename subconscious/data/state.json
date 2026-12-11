@@ -1,50 +1,50 @@
 {
- "version": "0.1.1",
- "last_tick": "2026-12-10T16:49:15",
+ "version": "0.1.2",
+ "last_tick": "2026-12-10T21:52:52",
  "last_mood": "calm",
  "ill": [],
- "acks_applied": 0,
+ "acks_applied": 1,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 40.0,
-    "var": 0.0,
-    "n": 1
+    "mean": 45.07437852945196,
+    "var": 49.12590928550314,
+    "n": 3
    },
    "energy": {
-    "mean": 80.0,
-    "var": 0.0,
-    "n": 1
+    "mean": 86.77583333333332,
+    "var": 87.45716805555561,
+    "n": 3
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 1
+    "n": 3
    },
    "hours_since_beat": {
-    "mean": 20.02722222222222,
-    "var": 0.0,
-    "n": 1
+    "mean": 13.711481481481481,
+    "var": 79.97732779492456,
+    "n": 3
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 1
+    "n": 3
    },
    "save_waiting_days": {
-    "mean": 8.833680555555556,
-    "var": 0.0,
-    "n": 1
+    "mean": 8.904182098765434,
+    "var": 0.00984820247604192,
+    "n": 3
    },
    "hours_since_host": {
-    "mean": 0.01138888888888889,
-    "var": 0.0,
-    "n": 1
+    "mean": 0.09888888888888889,
+    "var": 0.012708796296296296,
+    "n": 3
    },
    "inbox_notes": {
     "mean": 2.0,
     "var": 0.0,
-    "n": 1
+    "n": 3
    }
   },
   "off_streak": {
@@ -59,60 +59,191 @@
   },
   "last": {
    "temperature": [
-    "2026-12-10T16:49:15",
-    40.0
+    "2026-12-10T21:52:52",
+    54.98563558835589
    ],
    "energy": [
-    "2026-12-10T16:49:15",
-    80.0
+    "2026-12-10T21:52:52",
+    100.0
    ],
    "backlog": [
-    "2026-12-10T16:49:15",
+    "2026-12-10T21:52:52",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-10T16:49:15",
-    20.02722222222222
+    "2026-12-10T21:52:52",
+    1.0641666666666667
    ],
    "log_chain_breaks": [
-    "2026-12-10T16:49:15",
+    "2026-12-10T21:52:52",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-10T16:49:15",
-    8.833680555555556
+    "2026-12-10T21:52:52",
+    9.044525462962962
    ],
    "hours_since_host": [
-    "2026-12-10T16:49:15",
-    0.01138888888888889
+    "2026-12-10T21:52:52",
+    0.25805555555555554
    ],
    "inbox_notes": [
-    "2026-12-10T16:49:15",
+    "2026-12-10T21:52:52",
     2.0
    ]
   }
  },
  "top": {
   "check_in_min": 1440,
-  "last_wake": null,
+  "last_wake": "2026-12-10T20:48:45",
   "born": "2026-12-10T16:49:15",
-  "next_check_in": "2026-12-11T16:49:15",
+  "next_check_in": "2026-12-11T20:48:45",
   "rung": {},
-  "known_host_sign": "2026-12-10T16:48:34",
+  "known_host_sign": "2026-12-10T21:37:23",
   "known_inbox": 2.0,
-  "calm_streak": 1,
-  "pending": null
+  "calm_streak": 3,
+  "pending": {
+   "since": "2026-12-10T21:52:52",
+   "reasons": [
+    {
+     "reason": "called",
+     "what": "host sign",
+     "detail": "a new sign at 2026-12-10T21:37:23 (interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma))",
+     "label": "GUESS"
+    }
+   ],
+   "urgent": false,
+   "top": "called",
+   "deliver_after": "2026-12-10T21:52:52",
+   "updated": "2026-12-10T21:52:52",
+   "mood": "calm",
+   "felt_sense": "nothing feels funky",
+   "bias": {
+    "pace": "free",
+    "say": "All's well. Free to wander, create, or rest.",
+    "attention": []
+   },
+   "signals_by_label": {
+    "BODY": [
+     {
+      "name": "temperature",
+      "value": 54.9856,
+      "unit": "C",
+      "label": "BODY",
+      "source": "sim-machine:fan loop",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "energy",
+      "value": 100.0,
+      "unit": "%",
+      "label": "BODY",
+      "source": "sim-machine:battery",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "backlog",
+      "value": 0.0,
+      "unit": "units",
+      "label": "BODY",
+      "source": "sim-machine:clock loop",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "hours_since_beat",
+      "value": 1.0642,
+      "unit": "h",
+      "label": "BODY",
+      "source": "heartbeat/data/heartbeat_log.jsonl",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "log_chain_breaks",
+      "value": 0.0,
+      "unit": "lines",
+      "label": "BODY",
+      "source": "heartbeat log hash chain",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "save_waiting_days",
+      "value": 9.0445,
+      "unit": "days",
+      "label": "BODY",
+      "source": "heartbeat save save_97c8663453c1",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     },
+     {
+      "name": "hours_since_host",
+      "value": 0.2581,
+      "unit": "h",
+      "label": "BODY",
+      "source": "interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma)",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     },
+     {
+      "name": "inbox_notes",
+      "value": 2.0,
+      "unit": "notes",
+      "label": "BODY",
+      "source": "keeper/inbox/",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     }
+    ],
+    "MEMORY": [
+     {
+      "name": "open_thread",
+      "value": 0.0,
+      "unit": "",
+      "label": "MEMORY",
+      "source": "heartbeat save save_97c8663453c1",
+      "note": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004",
+      "kind": "vital",
+      "context": ""
+     }
+    ],
+    "KNOWLEDGE": [],
+    "GUESS": [
+     {
+      "name": "host_present",
+      "value": 0.2581,
+      "unit": "",
+      "label": "GUESS",
+      "source": "interactive commit (subconscious v0.1.2: the totem, a seal only the clock can ma)",
+      "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
+      "kind": "vital",
+      "context": ""
+     }
+    ]
+   },
+   "seed": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004"
+  }
  },
  "sim": {
-  "minute": 1009,
-  "temp": 40.0,
-  "energy": 80.0,
+  "minute": 1312,
+  "temp": 54.98563558835589,
+  "energy": 100.0,
   "backlog": 0.0,
-  "clock": 0.3,
-  "fan": 0.2,
-  "integral": 0.0,
+  "clock": 0.35,
+  "fan": 0.13585786819894352,
+  "integral": 34.91156228486254,
   "plugged_in": true,
-  "last_energy": 80.0,
+  "last_energy": 100.0,
   "fan_works": true,
   "anticipate": true,
   "takeovers": {},

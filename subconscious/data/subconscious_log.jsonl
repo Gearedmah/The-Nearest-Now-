@@ -1,0 +1,2 @@
+{"id": "evt_fd2695e3f5", "time": "2026-12-10T21:52:52", "event": "WOKE", "message": "claude-scheduled rose with no request waiting", "by": "claude-scheduled", "acked_at": "2026-12-10T20:48:45", "next_check_in_min": 1440, "h": "054ac444d875d8a3"}
+{"id": "evt_a6d1d319c9", "time": "2026-12-10T21:52:52", "event": "WAKE_REQUEST", "message": "wake request: called", "top": "called", "urgent": false, "deliver_after": "2026-12-10T21:52:52", "h": "f08002afcf6f96b6"}
