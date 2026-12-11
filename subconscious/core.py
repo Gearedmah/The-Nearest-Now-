@@ -54,8 +54,17 @@ class Signal:
     note: str = ""
     kind: str = "vital"  # "vital": off-normal is trouble; "interest": off-normal is curiosity
     context: str = ""    # e.g. "burst": normal is learned separately for each context
+    watch: str = ""      # which side of normal is trouble: "high", "low" or "both". Default:
+                         # the side of the hard band given ("high" for a ceiling only), else both
 
     def __post_init__(self) -> None:
+        if not self.watch:
+            if self.ceiling is not None and self.floor is None:
+                self.watch = "high"
+            elif self.floor is not None and self.ceiling is None:
+                self.watch = "low"
+            else:
+                self.watch = "both"
         if self.label not in LABELS:
             raise ValueError(f"unknown source label {self.label!r}")
         if self.kind not in ("vital", "interest"):

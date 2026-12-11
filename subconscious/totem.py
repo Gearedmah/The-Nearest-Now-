@@ -44,7 +44,7 @@ from typing import Any, Optional
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 SECRET_ENV = "SUBCONSCIOUS_TOTEM"
-SEALED = ("state.json", "wake_request.json", "subconscious_log.jsonl")
+SEALED = ("state.json", "wake_request.json", "subconscious_log.jsonl", "loops.jsonl")
 SEALS = "seals.jsonl"
 PUBKEY = "totem_public_key.txt"
 

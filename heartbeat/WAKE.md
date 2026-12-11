@@ -50,10 +50,13 @@ python3 subconscious/subconscious.py ack --by claude-scheduled
 ```
 
 Add `--next-in MINUTES` (120 to 2880) only if you want the next check-in sooner
-or later than the subconscious would pick. `ack` only appends a line to
-`subconscious/data/acks.jsonl`; the clock applies it at its next tick. Never
-edit the clock's own files (`state.json`, `wake_request.json`,
-`subconscious_log.jsonl`).
+or later than the subconscious would pick. If the report shows a crossing
+(open loops, since 11 Dec 2026), say in one line what you make of it, and add
+`--settle ID ... --how "one line"` for loops you actually dealt with; leave the
+rest open (it never settles below its floor of 4 anyway). `ack` only appends a
+line to `subconscious/data/acks.jsonl`; the clock applies it at its next tick.
+Never edit the clock's own files (`state.json`, `wake_request.json`,
+`subconscious_log.jsonl`, `loops.jsonl`).
 
 ## 2. Find out whether Sean has been here (the outward pulse)
 

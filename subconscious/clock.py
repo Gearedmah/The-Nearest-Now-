@@ -35,7 +35,7 @@ DATA = HERE / "data"
 REPO = HERE.parent
 STATE_COMMIT_HOURS = 6
 # The clock owns these; acks.jsonl belongs to the top self and is never copied back.
-OWNED = ("state.json", "wake_request.json", "subconscious_log.jsonl")
+OWNED = ("state.json", "wake_request.json", "subconscious_log.jsonl", "loops.jsonl")
 
 
 def _last_tick(folder: Path) -> Optional[str]:
