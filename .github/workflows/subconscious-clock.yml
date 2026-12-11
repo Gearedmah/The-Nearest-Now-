@@ -49,10 +49,15 @@ jobs:
           path: .subconscious-cache
           key: subconscious-state-${{ github.run_id }}
       - name: Commit if a reader needs it
+        env:
+          SUBCONSCIOUS_TOTEM: ${{ secrets.SUBCONSCIOUS_TOTEM }}
         run: |
           if [ "$(python3 subconscious/clock.py should-commit)" != "yes" ]; then
             echo "calm: state kept in the cache only"; exit 0
           fi
+          # The totem: seal the notes with the key only this clock holds (from the
+          # SUBCONSCIOUS_TOTEM secret, which Sean adds; without it the notes stay unsealed).
+          python3 subconscious/totem.py seal
           git config user.name "subconscious-clock"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add subconscious/data

@@ -59,9 +59,10 @@ from body_record import HB_CONFIG, AppendOnlyLog, read_record_body  # noqa: E402
 from body_sim import SimMachine  # noqa: E402
 from core import LABELS  # noqa: E402
 from gut import MiddleSelf  # noqa: E402
+from totem import check as totem_check, describe as totem_describe  # noqa: E402
 from wake import TopSelf  # noqa: E402
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 CATCH_UP_MAX_MIN = 3 * 1440
 NOTE = ("A busy loop that tends a body is not shown to be awareness; this build is a "
         "way to test the idea, not a claim that it is one.")
@@ -242,6 +243,7 @@ class Subconscious:
         p = self.top.pending
         lines = [f"SUBCONSCIOUS v{VERSION} · {now:%Y-%m-%d %H:%M} (America/New_York)",
                  "Read as records: this report was written by a loop, not remembered."]
+        lines += totem_describe(totem_check(self.data_dir))
         lines.append(f"Mood: {self.last_mood} · check-in every {self.top.check_in_min} min · "
                      f"last tick {self.last_tick or 'never'}")
         for a in self.unapplied_acks():

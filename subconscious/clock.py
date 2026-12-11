@@ -45,9 +45,27 @@ def _last_tick(folder: Path) -> Optional[str]:
         return None
 
 
-def merge(cache: Path, data: Path = DATA) -> str:
-    """Use the cached state if it is newer than the committed one."""
+def merge(cache: Path, data: Path = DATA, now: Optional[dt.datetime] = None) -> str:
+    """Use the cached state if it is newer than the committed one, or if the
+    committed notes no longer match the clock's seal (the totem)."""
+    from totem import check
     cached, committed = _last_tick(cache), _last_tick(data)
+    totem = check(data)
+    if totem["state"] == "broken":
+        print("::warning title=Totem::the committed notes don't match the clock's seal: "
+              + "; ".join(totem["why"]))
+        if cached is not None:
+            data.mkdir(parents=True, exist_ok=True)
+            for name in OWNED:
+                if (cache / name).exists():
+                    shutil.copy2(cache / name, data / name)
+        from subconscious import Subconscious, local_now
+        sc = Subconscious(data, repo=None, sim=False, console=None)
+        sc._say(now or local_now(), "TAMPER_SEEN",
+                "notes in the repo didn't match my seal; "
+                + ("I went on from my own copy" if cached is not None else "I had no copy of my own"),
+                why=totem["why"][:5])
+        return "cached state (the committed notes were not mine)" if cached else "committed state (not mine; no copy)"
     if cached is None or (committed is not None and committed >= cached):
         return f"committed state ({committed or 'none'})"
     data.mkdir(parents=True, exist_ok=True)

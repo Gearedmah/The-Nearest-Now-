@@ -92,3 +92,30 @@ python3 subconscious/subconscious.py ack --by "<who rose>" [--next-in MIN]
   for the next pulse or session to read it; an urgent one also shows as a
   warning on the Actions run. A real doorbell between pulses would need a
   scheduled check in the Heartbeat home session, which uses plan usage.
+
+## The totem (Dec 11 2026, on Sean's word: "Build the totem")
+
+Like the totem in Inception: only the owner can make it, anyone can check it.
+When the clock commits its notes it appends a seal to `data/seals.jsonl`: the
+SHA-256 of `state.json`, `wake_request.json` and `subconscious_log.jsonl`, the
+time, the hash of the seal before it, and an Ed25519 signature over all of it.
+The private key is made from the repository secret `SUBCONSCIOUS_TOTEM` and
+exists only inside the clock's run; the public key is in
+`data/totem_public_key.txt`. `report` checks the seal first and says whether
+the totem holds, is unsealed (no key yet), or is broken, naming the file that
+was "NOT WRITTEN BY ME". If the clock finds its committed notes broken, it goes
+on from its own cached copy and logs `TAMPER_SEEN`. The signature code is plain
+Python (RFC 8032), so checking needs no packages.
+
+**To switch it on, Sean adds one secret** (only he can; the key never passes
+through a chat): GitHub, this repository, Settings, Secrets and variables,
+Actions, New repository secret. Name `SUBCONSCIOUS_TOTEM`, value any long
+phrase that he doesn't use anywhere else and doesn't need to remember. The
+next clock commit publishes the public key and the first seal. Changing the
+phrase later makes the clock refuse to seal (a red run) until someone deletes
+nothing and adds the new public key as a new line, on purpose.
+
+Limits: anyone who can push here could write a workflow that reads the secret,
+or swap the key file; the seal can't stop that, but it shows in git history
+and the append-only check. A seal shows the clock wrote a note, not that the
+note is true.

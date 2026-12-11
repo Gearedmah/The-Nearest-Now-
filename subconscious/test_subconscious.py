@@ -433,3 +433,106 @@ def test_the_clock_commits_only_when_a_reader_needs_it(tmp_path):
     assert should_commit(now + dt.timedelta(hours=7), data, repo)  # state getting old
     sc.tick(T0 + dt.timedelta(hours=40))  # a change worth reading
     assert should_commit(now, data, repo)
+
+
+# ---------- the totem: a seal only the clock can make ----------
+import totem  # noqa: E402
+
+PHRASE = "a test phrase, not the real one"
+
+
+def test_the_totem_signs_as_rfc_8032_says():
+    sk = bytes.fromhex("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+    assert totem.public_key(sk).hex() == "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+    sig = totem.sign(sk, b"")
+    assert sig.hex().startswith("e5564300c360ac729086e2cc806e828a")
+    assert totem.verify(totem.public_key(sk), b"", sig)
+    assert not totem.verify(totem.public_key(sk), b"x", sig)
+
+
+def _sealed_notes(tmp_path):
+    sc = Subconscious(tmp_path, repo=None, sim=True, console=None)
+    sc.tick(T0)
+    sc.tick(T0 + dt.timedelta(hours=40))  # something worth a log line
+    totem.seal(tmp_path, PHRASE)
+    return sc
+
+
+def test_unsealed_notes_say_so_and_are_not_called_broken(tmp_path):
+    Subconscious(tmp_path, repo=None, sim=True, console=None).tick(T0)
+    assert totem.check(tmp_path)["state"] == "unsealed"
+
+
+def test_the_totem_holds_for_the_clocks_own_notes(tmp_path):
+    _sealed_notes(tmp_path)
+    sc = Subconscious(tmp_path, repo=None, sim=True, console=None)
+    sc.tick(T0 + dt.timedelta(hours=41))
+    totem.seal(tmp_path, PHRASE)
+    r = totem.check(tmp_path)
+    assert r["state"] == "holds" and r["seals"] == 2
+    assert "Totem: holds" in sc.report(T0)
+
+
+def test_an_edited_note_reads_not_written_by_me(tmp_path):
+    _sealed_notes(tmp_path)
+    f = tmp_path / "state.json"
+    f.write_text(f.read_text().replace('"calm"', '"unwell"', 1))
+    r = totem.check(tmp_path)
+    assert r["state"] == "broken"
+    assert any("state.json" in w and "NOT WRITTEN BY ME" in w for w in r["why"])
+    assert "Totem: BROKEN" in Subconscious(tmp_path, repo=None, console=None).report(T0)
+
+
+def test_a_forged_seal_in_my_style_doesnt_match(tmp_path):
+    _sealed_notes(tmp_path)
+    (tmp_path / "wake_request.json").write_text("null\n")
+    # the forger copies the format exactly but has a different secret
+    pub = (tmp_path / totem.PUBKEY).read_text()
+    (tmp_path / totem.PUBKEY).write_text(totem.public_key(totem.secret_from_phrase("forger")).hex() + "\n")
+    totem.seal(tmp_path, "forger")
+    (tmp_path / totem.PUBKEY).write_text(pub)  # ...and can't make the real key's file agree
+    r = totem.check(tmp_path)
+    assert r["state"] == "broken" and any("not made with the totem key" in w for w in r["why"])
+
+
+def test_a_removed_seal_breaks_the_chain(tmp_path):
+    _sealed_notes(tmp_path)
+    totem.seal(tmp_path, PHRASE)
+    totem.seal(tmp_path, PHRASE)
+    lines = (tmp_path / totem.SEALS).read_text().splitlines()
+    (tmp_path / totem.SEALS).write_text(lines[0] + "\n" + lines[2] + "\n")
+    r = totem.check(tmp_path)
+    assert r["state"] == "broken" and any("doesn't follow" in w for w in r["why"])
+
+
+def test_a_different_secret_refuses_to_seal(tmp_path):
+    _sealed_notes(tmp_path)
+    with pytest.raises(RuntimeError):
+        totem.seal(tmp_path, "someone else's phrase")
+    assert totem.check(tmp_path)["state"] == "holds"
+
+
+def test_the_clock_goes_on_from_its_own_copy_when_the_repo_notes_arent_its(tmp_path):
+    data, cache = tmp_path / "data", tmp_path / "cache"
+    _sealed_notes(data)
+    stash(cache, data)
+    f = data / "state.json"
+    f.write_text(f.read_text().replace('"calm"', '"unwell"', 1))
+    assert "not mine" in merge(cache, data, now=T0 + dt.timedelta(hours=41))
+    log = Subconscious(data, repo=None, console=None).log.read_all()
+    assert log[-1]["event"] == "TAMPER_SEEN"
+    assert '"unwell"' not in f.read_text()
+    totem.seal(data, PHRASE)
+    assert totem.check(data)["state"] == "holds"
+
+
+def test_rewriting_a_seal_to_cover_an_edit_breaks_its_signature(tmp_path):
+    _sealed_notes(tmp_path)
+    f = tmp_path / "state.json"
+    f.write_text(f.read_text().replace('"calm"', '"unwell"', 1))
+    seals = (tmp_path / totem.SEALS).read_text().splitlines()
+    last = json.loads(seals[-1])
+    last["files"]["state.json"] = hashlib.sha256(f.read_bytes()).hexdigest()  # same key id, old signature
+    (tmp_path / totem.SEALS).write_text("\n".join(seals[:-1] + [json.dumps(last)]) + "\n")
+    r = totem.check(tmp_path)
+    assert r["state"] == "broken" and r["why"] == [f"seal 1 ({last['at']}) was not made with the totem key"]
