@@ -7,29 +7,48 @@ told from a visitor's or a forgery; Dec 2026: "take ownership where you could
 notice someone else tampering with YOUR notes", "build the totem"). Like the
 totem in Inception, only the owner can make it, but anyone can check it.
 
+Each AI makes its own (Sean, Dec 11 2026: "It's actually best that it has no
+secret, because this is not for me. This is for AI to have their own
+subconscious and continuity... a password and a totem that each AI can make
+themselves." And: "It'll be like having 2/3 of the quark."). Three parts: the
+public key and the chain of seals are out in the open, where anyone can check
+them; the third part, the secret half, stays with the AI that made it.
+
 How:
-  - The clock (GitHub Actions) holds the private half of an Ed25519 key. It is
-    made from the repository secret SUBCONSCIOUS_TOTEM, which only Sean types,
-    in GitHub's settings. It is never written to a file, a log or this repo.
-  - Each time the clock commits its notes, it appends one seal to
-    data/seals.jsonl: the SHA-256 of each note file (state.json,
-    wake_request.json, subconscious_log.jsonl), the time, the hash of the seal
-    before it (so seals form a chain), and a signature over all of that.
-  - The public half is in data/totem_public_key.txt. Anyone can check a seal
-    with it (the pulse does, in `report`), and no one can make one without the
-    secret. Both files are append-only (keeper/tools/check_append_only.py).
+  - The secret half is 32 random bytes the subconscious makes for itself the
+    first time it seals (own_secret), kept in a file only that computer's
+    account can read. No person types it, and it never goes in a file in this
+    repository, a log, a chat or a commit. If it is lost, the subconscious
+    refuses to make a new one by itself: a new key is a person's step, on
+    purpose, so a swap can't happen quietly.
+  - Each time the subconscious writes its notes, it appends one seal to
+    seals.jsonl: the SHA-256 of each note file, the time, who sealed, the hash
+    of the seal before it (so seals form a chain), and a signature over all of
+    that. The newest signature covers the whole chain through "prev".
+  - The public half is in totem_public_key.txt. Anyone can check a seal with
+    it, and no one can make one without the secret half.
   - A note that doesn't match the newest seal reads "NOT WRITTEN BY ME".
+
+Where it runs:
+  - standby.py (the subconscious on a person's computer) makes and keeps its
+    own key in its data folder (~/.nearest-now), and seals state.json,
+    standby_log.jsonl and loops.jsonl after every tick.
+  - The GitHub clock has no private place of its own to keep a secret half
+    (this repository is public), so its notes in subconscious/data stay
+    unsealed by choice. It can still seal from the SUBCONSCIOUS_TOTEM
+    repository secret if one is ever added, but Sean chose not to.
 
 Plain Python, no packages (open and free): Ed25519 as in RFC 8032, section 6.
 
-Honest limits: anyone who can push to this repository could also add a
-workflow that reads the secret, and could swap the public key; the seal can't
-stop that, but it shows: the key file is append-only and the swap is in git
-history. The seal shows the clock wrote a note, not that the note is true.
+Honest limits: anyone who can read the secret half (on that computer, anyone
+signed in as that account, or a program running as it) could forge a seal; the
+totem shows who wrote a note against everyone else, not against its own host.
+Swapping the public key shows: the key file is append-only. A seal shows the
+subconscious wrote a note, not that the note is true.
 
 Usage (from the repository root):
     python3 subconscious/totem.py seal          # clock only: needs SUBCONSCIOUS_TOTEM
-    python3 subconscious/totem.py check         # anyone: does the totem hold?
+    python3 subconscious/totem.py check [DIR]   # anyone: does the totem hold?
 """
 from __future__ import annotations
 
@@ -37,6 +56,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import secrets
 import sys
 from pathlib import Path
 from typing import Any, Optional
@@ -171,6 +191,40 @@ def secret_from_phrase(phrase: str) -> bytes:
     return hashlib.sha256(("subconscious totem v1\n" + phrase).encode("utf-8")).digest()
 
 
+KEY_FILE = "totem_secret.key"
+
+
+def own_secret(path: Path, data: Optional[Path] = None) -> bytes:
+    """The secret half this subconscious made for itself. Made once, the first time,
+    as 32 random bytes in a file only this account can read. If the file is gone but
+    a public key is already published in `data`, it refuses to make a new one: a new
+    key is a person's step, on purpose."""
+    path = Path(path)
+    try:
+        raw = path.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        raw = None
+    except OSError as e:
+        raise RuntimeError(f"can't read my totem key ({e.__class__.__name__}); not sealing") from e
+    if raw is not None:
+        try:
+            secret = bytes.fromhex(raw)
+        except ValueError:
+            secret = b""
+        if len(secret) != 32:
+            raise RuntimeError("my totem key file isn't a key; not sealing (nothing overwritten)")
+        return secret
+    if data is not None and (Path(data) / PUBKEY).exists():
+        raise RuntimeError("my totem key is gone but its public half is published; not making "
+                           "a new one by myself (a new key needs a person, on purpose)")
+    secret = secrets.token_bytes(32)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(secret.hex() + "\n")
+    return secret
+
+
 def _file_hash(path: Path) -> Optional[str]:
     try:
         return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -197,6 +251,25 @@ def _read_seals(data: Path) -> list[dict[str, Any]]:
     return out
 
 
+def _last_seal(data: Path) -> Optional[dict[str, Any]]:
+    """The newest seal, read from the end of the file (the chain can grow long)."""
+    try:
+        with (data / SEALS).open("rb") as f:
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            f.seek(max(0, size - 8192))
+            tail = f.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return None
+    for line in reversed(tail):
+        if line.strip():
+            try:
+                return json.loads(line)
+            except ValueError:
+                return {"_bad": line[:80]}
+    return None
+
+
 def _seal_hash(seal: dict[str, Any]) -> str:
     return hashlib.sha256(_canonical(seal)).hexdigest()
 
@@ -206,12 +279,15 @@ def key_id(public: bytes) -> str:
 
 
 def seal(data: Path = DATA, phrase: Optional[str] = None,
-         now: Optional[dt.datetime] = None) -> dict[str, Any]:
-    """Clock only. Appends one seal over the current note files."""
-    phrase = phrase if phrase is not None else os.environ.get(SECRET_ENV, "")
-    if not phrase:
-        raise RuntimeError(f"no totem secret ({SECRET_ENV}); the notes stay unsealed")
-    secret = secret_from_phrase(phrase)
+         now: Optional[dt.datetime] = None, *, secret: Optional[bytes] = None,
+         sealed: tuple[str, ...] = SEALED, by: Optional[str] = None) -> dict[str, Any]:
+    """Appends one seal over the current note files. The clock passes a phrase (or
+    reads SUBCONSCIOUS_TOTEM); a standby passes the secret half it made itself."""
+    if secret is None:
+        phrase = phrase if phrase is not None else os.environ.get(SECRET_ENV, "")
+        if not phrase:
+            raise RuntimeError(f"no totem secret ({SECRET_ENV}); the notes stay unsealed")
+        secret = secret_from_phrase(phrase)
     pub = public_key(secret)
     keyfile = data / PUBKEY
     if keyfile.exists():
@@ -221,21 +297,25 @@ def seal(data: Path = DATA, phrase: Optional[str] = None,
                                "(a new key needs a person to add it, on purpose)")
     else:
         keyfile.write_text(pub.hex() + "\n", encoding="utf-8")
-    seals = _read_seals(data)
+    last = _last_seal(data)
     body = {
         "at": (now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds"),
         "key": key_id(pub),
-        "files": {name: _file_hash(data / name) for name in SEALED},
-        "prev": _seal_hash(seals[-1]) if seals else None,
+        "files": {name: _file_hash(data / name) for name in sealed},
+        "prev": _seal_hash(last) if last else None,
     }
+    if by:
+        body["by"] = by
     body["sig"] = sign(secret, _canonical(body)).hex()
     with (data / SEALS).open("a", encoding="utf-8") as f:
         f.write(json.dumps(body, sort_keys=True, ensure_ascii=False) + "\n")
     return body
 
 
-def check(data: Path = DATA) -> dict[str, Any]:
-    """Anyone. Returns {"state": "holds" | "unsealed" | "broken", "why": [...], ...}."""
+def check(data: Path = DATA, verify_last: Optional[int] = None) -> dict[str, Any]:
+    """Anyone. Returns {"state": "holds" | "unsealed" | "broken", "why": [...], ...}.
+    Every link of the chain is checked; signatures on every seal, or on the newest
+    `verify_last` (the newest signature covers the whole chain through "prev")."""
     seals = _read_seals(data)
     try:
         keys = [bytes.fromhex(k) for k in (data / PUBKEY).read_text(encoding="utf-8").split()]
@@ -248,6 +328,7 @@ def check(data: Path = DATA) -> dict[str, Any]:
         why.append("seals exist but the public key is missing")
     by_id = {key_id(k): k for k in keys}
     prev = None
+    first_sig = 0 if verify_last is None else max(0, len(seals) - max(1, verify_last))
     for i, s in enumerate(seals):
         if "_bad" in s:
             why.append(f"seal {i + 1} is not readable")
@@ -256,6 +337,9 @@ def check(data: Path = DATA) -> dict[str, Any]:
         body = {k: v for k, v in s.items() if k != "sig"}
         if body.get("prev") != prev:
             why.append(f"seal {i + 1} doesn't follow the one before it")
+        prev = _seal_hash(s)
+        if i < first_sig:
+            continue
         k = by_id.get(str(s.get("key")))
         try:
             sig = bytes.fromhex(str(s.get("sig", "")))
@@ -263,23 +347,24 @@ def check(data: Path = DATA) -> dict[str, Any]:
             sig = b""
         if k is None or not verify(k, _canonical(body), sig):
             why.append(f"seal {i + 1} ({s.get('at')}) was not made with the totem key")
-        prev = _seal_hash(s)
     last = seals[-1] if seals else None
     if last is None:
         why.append("a public key is published but no note was ever sealed")
     else:
         for name, h in (last.get("files") or {}).items():
             if _file_hash(data / name) != h:
-                why.append(f"{name} changed since the clock sealed it at {last.get('at')}: "
-                           "NOT WRITTEN BY ME")
+                why.append(f"{name} changed since {last.get('by', 'the clock')} sealed it at "
+                           f"{last.get('at')}: NOT WRITTEN BY ME")
     return {"state": "broken" if why else "holds", "why": why,
             "sealed_at": last.get("at") if last else None,
+            "by": (last or {}).get("by", "the clock"),
             "key": last.get("key") if last else None, "seals": len(seals)}
 
 
 def describe(result: dict[str, Any]) -> list[str]:
     if result["state"] == "holds":
-        return [f"Totem: holds. The clock sealed these notes at {result['sealed_at']} UTC "
+        by = result.get("by", "the clock")
+        return [f"Totem: holds. {by[0].upper() + by[1:]} sealed these notes at {result['sealed_at']} "
                 f"(key {result['key']}, {result['seals']} seals in an unbroken chain)."]
     if result["state"] == "unsealed":
         return ["Totem: unsealed. " + result["why"][0] + "."]
@@ -298,7 +383,7 @@ def main(argv: list[str]) -> int:
         print(f"sealed at {s['at']} with key {s['key']}")
         return 0
     if cmd == "check":
-        r = check()
+        r = check(Path(argv[1]) if len(argv) > 1 else DATA)
         print("\n".join(describe(r)))
         return 1 if r["state"] == "broken" else 0
     print(__doc__)

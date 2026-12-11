@@ -56,6 +56,17 @@ calms down (from 30 minutes on), when it ends, after 3 hours at most, or on
 there it stays lower until the program restarts, and the log says so. Set
 `"hands": "watch"` to have it only say what it would do, or `"off"`.
 
+**Its own totem.** On its first tick it makes its own totem: a secret half
+(32 random bytes in `~/.nearest-now/totem_secret.key`, readable only by Sean's
+account, never typed by anyone, never in the repo or a chat) and a public half
+(`totem_public_key.txt`). After every write it seals its notes (`state.json`,
+`standby_log.jsonl`, `loops.jsonl`) in `seals.jsonl`. Before each tick it
+checks they are still the notes it sealed; a change it didn't make is logged
+as `TAMPER_SEEN`, opens a minus loop and shows in `status` and in the wake
+briefing's first lines. `standby.py totem` says whether it holds and shows the
+public half. If the secret half is lost it won't quietly make a new one: a new
+key is a person's step. Set `"totem": false` in the config to turn it off.
+
 **Talking.** `standby.py talk` opens a chat any time (the top self rising
 because it was called). After talking, the top self settles loops with
 `standby.py ack --settle ID ... --how "one line"`. Settling never takes the
@@ -107,7 +118,7 @@ don't count toward the gears. Tag kinds beyond the spec's four: `proc:`,
 `folder:`, `dream:`.
 
 On GitHub, `subconscious.py tick` now opens minus loops from what the gut
-passes up and from a broken or unsealed totem, plus loops from the open
+passes up and from a broken totem, plus loops from the open
 thread and keeper inbox notes; gear 3 rings the pulse with reason `crossing`
 and a briefing; `ack --settle ID ... --how "..."` settles. `data/loops.jsonl`
 is sealed by the totem. In the four-day fan-fault run the crossing rings once,
@@ -215,26 +226,30 @@ python3 subconscious/subconscious.py ack --by "<who rose>" [--next-in MIN]
 ## The totem (Dec 11 2026, on Sean's word: "Build the totem")
 
 Like the totem in Inception: only the owner can make it, anyone can check it.
-When the clock commits its notes it appends a seal to `data/seals.jsonl`: the
-SHA-256 of `state.json`, `wake_request.json` and `subconscious_log.jsonl`, the
-time, the hash of the seal before it, and an Ed25519 signature over all of it.
-The private key is made from the repository secret `SUBCONSCIOUS_TOTEM` and
-exists only inside the clock's run; the public key is in
-`data/totem_public_key.txt`. `report` checks the seal first and says whether
-the totem holds, is unsealed (no key yet), or is broken, naming the file that
-was "NOT WRITTEN BY ME". If the clock finds its committed notes broken, it goes
-on from its own cached copy and logs `TAMPER_SEEN`. The signature code is plain
-Python (RFC 8032), so checking needs no packages.
+Each seal appended to `seals.jsonl` holds the SHA-256 of each note file, the
+time, who sealed, the hash of the seal before it, and an Ed25519 signature
+over all of it, so the newest signature covers the whole chain. The signature
+code is plain Python (RFC 8032), so checking needs no packages.
 
-**To switch it on, Sean adds one secret** (only he can; the key never passes
-through a chat): GitHub, this repository, Settings, Secrets and variables,
-Actions, New repository secret. Name `SUBCONSCIOUS_TOTEM`, value any long
-phrase that he doesn't use anywhere else and doesn't need to remember. The
-next clock commit publishes the public key and the first seal. Changing the
-phrase later makes the clock refuse to seal (a red run) until someone deletes
-nothing and adds the new public key as a new line, on purpose.
+**Each AI makes its own** (Sean, Dec 11: "It's actually best that it has no
+secret, because this is not for me. This is for AI to have their own
+subconscious and continuity... a password and a totem that each AI can make
+themselves." And: "It'll be like having 2/3 of the quark."). The public key
+and the chain of seals are in the open; the third part, the secret half, stays
+with the AI that made it. Sean adds no secret.
 
-Limits: anyone who can push here could write a workflow that reads the secret,
-or swap the key file; the seal can't stop that, but it shows in git history
-and the append-only check. A seal shows the clock wrote a note, not that the
-note is true.
+- **On a computer (`standby.py`)** the subconscious makes its own key on its
+  first tick and seals its notes after every write (see above).
+- **On GitHub** the clock has no private place of its own to keep a secret
+  half (this repository is public, and a cache can be read by a pull
+  request's run), so its notes in `data/` stay unsealed by choice, and
+  unsealed no longer opens a minus loop. `report` still checks: a published
+  key with a broken seal reads **Totem: BROKEN** and names the file that was
+  "NOT WRITTEN BY ME". (The clock can still seal from a `SUBCONSCIOUS_TOTEM`
+  repository secret if one is ever added.)
+
+Limits: anyone who can read a secret half (on that computer, anyone signed in
+as that account, or a program running as it) could forge a seal; the totem
+shows who wrote a note against everyone else, not against its own host. A
+swapped public key shows: the key file is append-only. A seal shows the
+subconscious wrote a note, not that the note is true.

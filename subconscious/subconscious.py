@@ -76,7 +76,7 @@ from loops import LoopPool, tag, tags_from_text  # noqa: E402
 from totem import check as totem_check, describe as totem_describe  # noqa: E402
 from wake import TopSelf  # noqa: E402
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 CATCH_UP_MAX_MIN = 3 * 1440
 NOTE = ("A busy loop that tends a body is not shown to be awareness; this build is a "
         "way to test the idea, not a claim that it is one.")
@@ -310,7 +310,10 @@ class Subconscious:
                                               default=tag("topic", f.stem[11:] or f.stem))
                                + ["person:sean"], MEMORY, key=f"inbox:{f.name}", stamp=stamp)
             t = totem_check(self.data_dir)
-            if t["state"] != "holds":
+            # Unsealed is Sean's choice for the GitHub clock (no secret from him; each AI
+            # makes its own totem, and the clock has no private place to keep one).
+            # Only a broken totem pulls.
+            if t["state"] == "broken":
                 bad = [w.split(" changed")[0] for w in t["why"] if "NOT WRITTEN BY ME" in w]
                 self.pool.open(now, -1, f"totem {t['state']}: {t['why'][0][:100]}",
                                ["signal:totem"] + [tag("file", b) for b in bad[:4]],

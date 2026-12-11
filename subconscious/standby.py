@@ -44,6 +44,11 @@ Data (not in the repository; it names Sean's programs): ~/.nearest-now/
     standby_log.jsonl    what happened, append-only, hash-chained
     loops.jsonl          every loop opened, crossed, settled, faded
     wake_briefing.md     the last briefing, as the top self will read it
+    totem_secret.key     its own totem's secret half: made by itself on the first
+                         tick, readable only by this account, never shared
+    totem_public_key.txt its totem's public half: anyone can check the seals
+    seals.jsonl          one seal after every write (totem.py): a note it
+                         didn't write shows as "NOT WRITTEN BY ME"
 
 Usage:
     python standby.py install          start at login, and start now
@@ -53,6 +58,7 @@ Usage:
     python standby.py note "text"      drop a note in the inbox (a plus loop)
     python standby.py undo             put back every priority it lowered
     python standby.py stop | uninstall
+    python standby.py totem            does its totem hold? (and its public half)
     python standby.py simulate         a made-up machine, start to finish
     python standby.py run | once       (what the login item runs)
 """
@@ -74,6 +80,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import doorbell  # noqa: E402
+import totem  # noqa: E402
 import weave  # noqa: E402
 from body_record import AppendOnlyLog  # noqa: E402
 from core import BODY, KNOWLEDGE, MEMORY  # noqa: E402
@@ -84,7 +91,7 @@ from loops import LoopPool, tag, tags_from_text  # noqa: E402
 from os_body import OSBody, Reading  # noqa: E402
 from wake import TopSelf  # noqa: E402
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 NOTE = ("A loop that tends a body is not shown to be awareness; this is a way to test "
         "the idea, not a claim that it is one.")
 DEFAULT_CONFIG: dict[str, Any] = {
@@ -100,6 +107,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "bands": {},                 # override hard bands, e.g. {"temperature": {"ceiling": 95}}
     "unanswered_hours": 24,      # a wake request unanswered this long opens a minus loop
 }
+# The notes only the running service writes, sealed by its own totem after each write.
+TOTEM_SEALED = ("state.json", "standby_log.jsonl", "loops.jsonl")
 NEW_PROGRAM_SHARE = 5.0
 NEW_PROGRAM_MB = 500.0
 
@@ -195,6 +204,10 @@ class Standby:
         self.last_body: dict[str, Any] = {}
         self.acks_applied = 0
         self.ticks = 0
+        self.totem_on = bool(self.cfg.get("totem", True))
+        self.my_last_seal: Optional[str] = None      # the seal this run made last (in memory only)
+        self.totem_error: Optional[str] = None
+        self.tamper_seen: Optional[dict[str, Any]] = None
         self._load()
 
     # ---------------------------------------------------------------- state
@@ -222,6 +235,74 @@ class Standby:
         self.last_body = d.get("last_body", {})
         self.acks_applied = int(d.get("acks_applied", 0))
         self.ticks = int(d.get("ticks", 0))
+        self.tamper_seen = d.get("tamper_seen")
+
+    # ---------------------------------------------------------------- the totem (its own)
+    def _seal(self) -> None:
+        """After every write: seal the notes with the key this subconscious made itself."""
+        if not self.totem_on:
+            return
+        try:
+            secret = totem.own_secret(self.data / totem.KEY_FILE, self.data)
+            s = totem.seal(self.data, secret=secret, sealed=TOTEM_SEALED,
+                           by="the standby on this computer",
+                           now=dt.datetime.now().astimezone().replace(microsecond=0))
+            self.my_last_seal = totem._seal_hash(s)
+            self.totem_error = None
+        except (RuntimeError, OSError) as e:
+            self.totem_error = str(e)[:200]
+
+    def _look_at_totem(self, now: dt.datetime) -> None:
+        """Before anything writes: are these still the notes I sealed? Cheap: the newest
+        seal's signature covers the whole chain; status checks every link."""
+        if not self.totem_on or not (self.data / totem.SEALS).exists():
+            return
+        why: list[str] = []
+        last = totem._last_seal(self.data)
+        if self.my_last_seal and (not last or totem._seal_hash(last) != self.my_last_seal):
+            why.append("seals.jsonl changed since I last sealed (a seal removed, rolled back or "
+                       "added by someone else): NOT WRITTEN BY ME")
+        if last and "_bad" not in last:
+            try:
+                keys = (self.data / totem.PUBKEY).read_text(encoding="utf-8").split()
+                pub = next((bytes.fromhex(k) for k in keys
+                            if totem.key_id(bytes.fromhex(k)) == last.get("key")), None)
+            except (OSError, ValueError):
+                pub = None
+            body = {k: v for k, v in last.items() if k != "sig"}
+            try:
+                sig = bytes.fromhex(str(last.get("sig", "")))
+            except ValueError:
+                sig = b""
+            if pub is None or not totem.verify(pub, totem._canonical(body), sig):
+                why.append(f"the newest seal ({last.get('at')}) was not made with my totem key")
+            for name, h in (last.get("files") or {}).items():
+                if totem._file_hash(self.data / name) != h:
+                    why.append(f"{name} changed since I sealed it at {last.get('at')}: "
+                               "NOT WRITTEN BY ME")
+        elif last:
+            why.append("the newest seal is not readable")
+        if not why:
+            return
+        self.tamper_seen = {"at": now.isoformat(timespec="seconds"), "why": why[:5]}
+        self._say(now, "TAMPER_SEEN", "my notes were changed by someone else: " + "; ".join(why)[:400],
+                  why=why[:5])
+        self.pool.open(now, -1, f"totem broken: {why[0][:100]}", ["signal:totem"], BODY,
+                       key="totem:broken", stamp=why[0][:100])
+
+    def totem_lines(self) -> list[str]:
+        if not self.totem_on:
+            return ["Totem: off on this computer (config \"totem\": false)."]
+        r = totem.check(self.data, verify_last=20)
+        lines = totem.describe(r)
+        if r["state"] == "holds" and r.get("key"):
+            lines[0] += " Its secret half was made here and never leaves this computer."
+        if self.totem_error:
+            lines.append(f"  - can't seal now: {self.totem_error}")
+        if self.tamper_seen:
+            lines.append(f"  - last saw someone else's change at {self.tamper_seen['at']}: "
+                         f"{self.tamper_seen['why'][0]}")
+        return lines
 
     def save(self) -> None:
         d = {"version": VERSION, "last_tick": self.last_tick, "last_mood": self.last_mood,
@@ -230,10 +311,12 @@ class Standby:
              "middle": self.middle.to_dict(), "top": self.top.to_dict(),
              "loops": self.pool.to_dict(), "gears": self.gears.to_dict(),
              "hands": self.hands.to_dict(), "known_programs": sorted(self.known_programs)[-3000:],
-             "watch_seen": self.watch_seen, "folder_new": self.folder_new}
+             "watch_seen": self.watch_seen, "folder_new": self.folder_new,
+             "tamper_seen": self.tamper_seen}
         tmp = self.state_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
         tmp.replace(self.state_path)
+        self._seal()
 
     def _say(self, now: dt.datetime, event: str, message: str, **fields: Any) -> None:
         self.log.record(now, event, message, **fields)
@@ -400,6 +483,7 @@ class Standby:
     # ---------------------------------------------------------------- one tick
     def tick(self, now: Optional[dt.datetime] = None) -> dict[str, Any]:
         now = now or local_now()
+        self._look_at_totem(now)
         self._apply_acks(now)
         r = self.body.read()
         seen = self.hands.look(now, r)
@@ -454,6 +538,7 @@ class Standby:
         if self.hands.done:
             b["assists"] = self.hands.done[-5:]
         b["machine"] = "Sean's computer"
+        b["totem"] = self.totem_lines()
         return b
 
     def settle_cmd(self) -> str:
@@ -531,6 +616,7 @@ class Standby:
             state = "READY" if self.top.ready(now) else f"waits until {p['deliver_after']}"
             lines.append(f"Wake request ({state}): {p['top']} since {p['since']}. "
                          "Run `talk` to open it with Claude.")
+        lines += self.totem_lines()
         lines.append(f"Data: {self.data}")
         lines.append(NOTE)
         return "\n".join(lines)
@@ -562,12 +648,17 @@ class Standby:
         _lighten_self()
         self._say(local_now(), "START", f"standby v{VERSION} started (pid {os.getpid()}, "
                                         f"body {self.body.backend_name}, hands {self.hands.mode})")
+        self.save()  # seal the START line too, so the first tick finds its notes whole
         try:
             while not stop.exists():
                 try:
                     self.tick()
                 except Exception as e:  # noqa: BLE001 - one bad tick never stops the body
                     self._say(local_now(), "ERROR", f"tick failed: {e!r}"[:300])
+                    try:
+                        self.save()
+                    except Exception:  # noqa: BLE001
+                        pass
                 secs = int((self.cfg.get("tick_seconds") or {}).get(str(self.gears.gear), 300))
                 b = self.last_body.get("battery")
                 if self.gears.gear == 1 and b and not b[1]:
@@ -797,6 +888,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     n = sub.add_parser("note", help="drop a note in the inbox (opens a plus loop)")
     n.add_argument("text", nargs="+")
     sub.add_parser("undo", help="put back every priority it lowered")
+    sub.add_parser("totem", help="does its totem hold? (and its public half)")
     sub.add_parser("stop", help="stop the running service")
     i = sub.add_parser("install", help="start at login, and start now")
     i.add_argument("--dry-run", action="store_true")
@@ -845,6 +937,14 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.cmd == "status":
         print(sb.status())
         return 0
+    if args.cmd == "totem":
+        print("\n".join(sb.totem_lines()))
+        try:
+            print("Public half (anyone may see it): "
+                  + (data / totem.PUBKEY).read_text(encoding="utf-8").split()[-1])
+        except (OSError, IndexError):
+            print("No public half yet: it makes its totem on its first tick.")
+        return 1 if totem.check(data, verify_last=20)["state"] == "broken" else 0
     if args.cmd == "talk":
         text = sb.talk_text()
         doorbell.write_briefing(data, sb.top.pending.get("briefing", {}) if sb.top.pending else {}, text)

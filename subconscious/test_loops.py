@@ -458,3 +458,136 @@ def test_the_real_priority_hand_lowers_a_program_on_this_system():
         assert os.getpriority(os.PRIO_PROCESS, child.pid) == 10
     finally:
         child.kill()
+
+
+# ---------------- each AI makes its own totem (Sean, Dec 11: no secret from him) ----------------
+def test_the_standby_makes_its_own_totem_on_the_first_tick_and_keeps_the_secret_half(tmp_path):
+    import totem
+    sb, m = quiet(tmp_path)
+    assert not (tmp_path / totem.KEY_FILE).exists()
+    run(sb, m, T0, 15)
+    key = (tmp_path / totem.KEY_FILE).read_text().strip()
+    pub = (tmp_path / totem.PUBKEY).read_text().split()
+    assert len(bytes.fromhex(key)) == 32 and len(pub) == 1
+    assert totem.public_key(bytes.fromhex(key)).hex() == pub[0]
+    if os.name == "posix":
+        assert (tmp_path / totem.KEY_FILE).stat().st_mode & 0o077 == 0  # only this account
+    r = totem.check(tmp_path)
+    assert r["state"] == "holds" and r["seals"] == 3 and r["by"] == "the standby on this computer"
+    assert set(totem._read_seals(tmp_path)[-1]["files"]) == set(sbm.TOTEM_SEALED)
+    # the secret half is never in a note, a log, the status or the briefing
+    for name in (*sbm.TOTEM_SEALED, totem.SEALS, totem.PUBKEY):
+        if (tmp_path / name).exists():
+            assert key not in (tmp_path / name).read_text()
+    s = sb.status(T0 + dt.timedelta(minutes=15))
+    assert "Totem: holds. The standby on this computer sealed these notes" in s and key not in s
+    assert "Totem: holds" in sb.talk_text(T0 + dt.timedelta(minutes=15)).split("\n\n")[1]
+    # a second standby somewhere else makes a different key of its own
+    sb2, m2 = quiet(tmp_path / "other")
+    run(sb2, m2, T0, 5)
+    assert (tmp_path / "other" / totem.PUBKEY).read_text() != (tmp_path / totem.PUBKEY).read_text()
+
+
+def test_a_note_changed_between_ticks_is_seen_as_not_mine(tmp_path):
+    import totem
+    sb, m = quiet(tmp_path)
+    now = run(sb, m, T0, 10)
+    st = json.loads((tmp_path / "state.json").read_text())
+    st["last_mood"] = "unwell"
+    (tmp_path / "state.json").write_text(json.dumps(st))
+    assert totem.check(tmp_path)["state"] == "broken"
+    run(sb, m, now, 5)
+    log = [json.loads(x) for x in (tmp_path / "standby_log.jsonl").read_text().splitlines()]
+    seen = [e for e in log if e["event"] == "TAMPER_SEEN"]
+    assert len(seen) == 1 and "state.json changed since I sealed it" in seen[0]["message"]
+    assert any(lp.key == "totem:broken" and lp.sign < 0 for lp in sb.pool.live())
+    # it seals again (the chain goes on, the break stays on record) and says so plainly
+    s = sb.status(now)
+    assert "Totem: holds" in s and "last saw someone else's change" in s
+
+
+def test_a_rolled_back_seal_is_seen_while_it_runs(tmp_path):
+    import totem
+    sb, m = quiet(tmp_path)
+    now = run(sb, m, T0, 10)
+    seals = (tmp_path / totem.SEALS).read_text().splitlines()
+    (tmp_path / totem.SEALS).write_text("\n".join(seals[:-1]) + "\n")  # drop my newest seal
+    run(sb, m, now, 5)
+    assert sb.tamper_seen and "seals.jsonl changed since I last sealed" in sb.tamper_seen["why"][0]
+
+
+def test_a_seal_made_with_another_key_is_caught(tmp_path):
+    import totem
+    sb, m = quiet(tmp_path)
+    now = run(sb, m, T0, 10)
+    forger = bytes(range(32))
+    pub = (tmp_path / totem.PUBKEY).read_text()
+    (tmp_path / totem.PUBKEY).write_text(totem.public_key(forger).hex() + "\n")
+    totem.seal(tmp_path, secret=forger, sealed=sbm.TOTEM_SEALED, by="the standby on this computer")
+    (tmp_path / totem.PUBKEY).write_text(pub)  # ...and can't make the real key's file agree
+    sb.my_last_seal = None  # as after a restart: only the key can tell
+    run(sb, m, now, 5)
+    assert sb.tamper_seen and any("not made with my totem key" in w for w in sb.tamper_seen["why"])
+    r = totem.check(tmp_path)
+    assert r["state"] == "broken" and any("not made with the totem key" in w for w in r["why"])
+
+
+def test_a_lost_secret_half_isnt_quietly_replaced(tmp_path):
+    import totem
+    sb, m = quiet(tmp_path)
+    now = run(sb, m, T0, 10)
+    (tmp_path / totem.KEY_FILE).unlink()
+    run(sb, m, now, 5)
+    assert not (tmp_path / totem.KEY_FILE).exists()
+    assert sb.totem_error and "needs a person" in sb.totem_error
+    assert "can't seal now" in sb.status(now)
+
+
+def test_an_old_seal_edited_breaks_the_newest_signature_even_when_only_it_is_checked(tmp_path):
+    import totem
+    sb, m = quiet(tmp_path)
+    run(sb, m, T0, 30)
+    seals = [json.loads(x) for x in (tmp_path / totem.SEALS).read_text().splitlines()]
+    assert totem.check(tmp_path, verify_last=1)["state"] == "holds"
+    # a forger edits seal 2 and fixes every "prev" after it so the links agree
+    seals[1]["files"]["state.json"] = "0" * 64
+    for i in range(2, len(seals)):
+        seals[i]["prev"] = totem._seal_hash(seals[i - 1])
+    (tmp_path / totem.SEALS).write_text("".join(json.dumps(s) + "\n" for s in seals))
+    r = totem.check(tmp_path, verify_last=1)
+    assert r["state"] == "broken" and any("was not made with the totem key" in w for w in r["why"])
+
+
+def test_the_totem_can_be_turned_off_on_a_computer(tmp_path):
+    import totem
+    sb, m = quiet(tmp_path, totem=False)
+    run(sb, m, T0, 10)
+    assert not (tmp_path / totem.KEY_FILE).exists() and not (tmp_path / totem.SEALS).exists()
+    assert "Totem: off" in sb.status(T0)
+
+
+def test_the_totem_command_shows_the_public_half_only(tmp_path, capsys):
+    import totem
+    sb, m = quiet(tmp_path)
+    run(sb, m, T0, 5)
+    assert sbm.main(["--data", str(tmp_path), "totem"]) == 0
+    out = capsys.readouterr().out
+    assert (tmp_path / totem.PUBKEY).read_text().strip() in out
+    assert (tmp_path / totem.KEY_FILE).read_text().strip() not in out
+
+
+def test_an_edit_covered_by_rewriting_my_newest_seal_is_caught_by_its_signature(tmp_path):
+    import hashlib
+    import totem
+    sb, m = quiet(tmp_path)
+    now = run(sb, m, T0, 10)
+    f = tmp_path / "state.json"
+    f.write_text(f.read_text().replace('"calm"', '"unwell"', 1))
+    seals = (tmp_path / totem.SEALS).read_text().splitlines()
+    last = json.loads(seals[-1])
+    last["files"]["state.json"] = hashlib.sha256(f.read_bytes()).hexdigest()  # same key id, old sig
+    (tmp_path / totem.SEALS).write_text("\n".join(seals[:-1] + [json.dumps(last)]) + "\n")
+    sb.my_last_seal = None  # as after a restart: only the signature can tell
+    run(sb, m, now, 5)
+    assert sb.tamper_seen and sb.tamper_seen["why"] == [
+        f"the newest seal ({last['at']}) was not made with my totem key"]

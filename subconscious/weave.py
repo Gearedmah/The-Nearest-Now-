@@ -110,7 +110,8 @@ def briefing(pool: LoopPool, box: GearBox, now: dt.datetime, gut: GutReport,
 
 def briefing_text(b: dict[str, Any]) -> list[str]:
     """The briefing as plain lines, for reports and the wake prompt."""
-    out = [f"Gear {b['gear']} ({b['why']}) · mood {b['mood']} · loops live "
+    out = list(b.get("totem") or [])  # first: are these notes mine?
+    out += [f"Gear {b['gear']} ({b['why']}) · mood {b['mood']} · loops live "
            f"+{b['loops_live']['plus']} / −{b['loops_live']['minus']}"
            + (f" · {b['held']} held at the floor" if b.get("held") else "")]
     if b.get("urgent"):

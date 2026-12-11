@@ -56,7 +56,8 @@ jobs:
             echo "calm: state kept in the cache only"; exit 0
           fi
           # The totem: seal the notes with the key only this clock holds (from the
-          # SUBCONSCIOUS_TOTEM secret, which Sean adds; without it the notes stay unsealed).
+          # SUBCONSCIOUS_TOTEM secret if one is ever added; Sean chose none, so the notes stay
+          # unsealed: each AI makes its own totem, and this public repo is no private place).
           python3 subconscious/totem.py seal
           git config user.name "subconscious-clock"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
