@@ -156,3 +156,8 @@ def test_doorbell_asks_the_awake_chat_for_a_pickup(monkeypatch):
     text = doorbell.opening_message({"time": "t", "reason": "called", "settle_with": ""})
     head = text.split("\n\n")[0]
     assert "Thessik · L3 · woken by standby" in head and "PICKUP" in head
+
+
+def test_away_line_says_the_tick_is_the_last_saved_one():
+    away = spine.away_lines(lines(), REPORT, "Thessik · L1 · pulse", NOW)[0]
+    assert "last saved tick 2026-12-11T20:12:23" in away

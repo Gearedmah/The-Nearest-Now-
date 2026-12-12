@@ -224,7 +224,7 @@ def away_lines(lines: list[Line], report: str, who: str, now: dt.datetime,
     parts = [f"mood {c.get('mood', '?')}", c.get("gear", "gear ?"), c.get("loops", "loops ?"), wake,
              f"totem {c.get('totem', '?')}"]
     if c.get("last_tick"):
-        parts.append(f"last tick {c['last_tick']}")
+        parts.append(f"last saved tick {c['last_tick']} (calm ticks stay in the clock's cache)")
     away = (f"AWAY | {stamp} | {who} | saw: {saw} | the clock, which can't write here: "
             + "; ".join(parts) + f" | next: {nxt or 'the next layer that wakes reads this first'}")
     away += f" {CHAIN} {mark_of(prev)}" if prev else ""

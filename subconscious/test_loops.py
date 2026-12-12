@@ -374,10 +374,12 @@ def test_a_watched_folder_pulls_and_tags_the_disk(tmp_path):
     f.write_bytes(b"y")
     os.utime(f, (f.stat().st_mtime + 60, f.stat().st_mtime + 60))
     sb.folder_new.clear()
-    run(sb, m, now, 5)
+    now = run(sb, m, now, 5)
     lp = [x for x in sb.pool.live() if x.sign > 0][0]
     assert "folder:sketches" in lp.tags and "new riff" in lp.what
-    assert sb._extra_tags()["disk_pct"] == ["folder:sketches"]
+    # the test's own clock, not the wall clock: with no time given this passed only
+    # within a day of T0 and failed from 12 Dec 2026 on
+    assert sb._extra_tags(now)["disk_pct"] == ["folder:sketches"]
 
 
 def test_an_unanswered_wake_request_opens_a_pulse_loop(tmp_path):
