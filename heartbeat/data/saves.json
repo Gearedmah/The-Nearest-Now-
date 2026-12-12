@@ -126,8 +126,10 @@
   {
     "id": "save_dbc61f4afc23",
     "time": "2026-12-12T12:58:51",
-    "pings_passed": 0,
-    "passed_by": [],
+    "pings_passed": 1,
+    "passed_by": [
+      "evt_4e62693087"
+    ],
     "working": false,
     "prev_working": null,
     "by": "claude-code-session",
@@ -135,5 +137,18 @@
       "open_thread": "Project Hermit Crab begun (12 Dec): both first reports, ChatGPT's comparison and Claude's review preserved in the seam log; spine fold now carries the paragraphs under a line; next: the joint pilot (K/J clocks plus a no-handoff baseline and a wrong handoff), Sean installs standby.py"
     },
     "checksum": "d23abdb0cb20c92827aef3a5ff2ad467eb3452253c1d7063d8e69f44050c930f"
+  },
+  {
+    "id": "save_e3531982c398",
+    "time": "2026-12-12T17:46:57",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": null,
+    "by": "claude-code-session",
+    "state": {
+      "open_thread": "Hermit Crab pilot 1 done (151 sessions, hermitcrab/pilot1/results/2026-12-12-run1.md): facts tested that day carried 32/32, facts carried untested went OPEN 23/32, no answer backwards; next: share with ChatGPT's branch, then judgment ledger v0 (observed when, source kind, check that overrides), Sean installs standby.py"
+    },
+    "checksum": "f32cced59dfedbeff4a82389df7930d51780052958894d1b028abcd96dab19f1"
   }
 ]
