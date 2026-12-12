@@ -94,10 +94,11 @@
   {
     "id": "save_97c8663453c1",
     "time": "2026-12-01T20:48:45",
-    "pings_passed": 2,
+    "pings_passed": 3,
     "passed_by": [
       "evt_8509a59be1",
-      "evt_f4e80f7568"
+      "evt_f4e80f7568",
+      "evt_f3fbafe262"
     ],
     "working": false,
     "prev_working": null,
@@ -106,5 +107,18 @@
       "open_thread": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004"
     },
     "checksum": "be8692e44fd8cb53ded6fe103e0a22fddaa25afae6c53616fe2c3edac0f7c579"
+  },
+  {
+    "id": "save_f870b8220c84",
+    "time": "2026-12-11T20:48:23",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": null,
+    "by": "claude-scheduled",
+    "state": {
+      "open_thread": "spine v3 built: the three layers share the seam log (AWAY, RING, ⛓); next: the first AWAY line at tonight's pulse, Sean installs standby.py"
+    },
+    "checksum": "0bb8eb38c20e54d44f4da33336fe52fc9ebf203d02948c9df38d25ce7077615c"
   }
 ]
