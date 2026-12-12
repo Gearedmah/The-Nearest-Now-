@@ -1,0 +1,1 @@
+Day 2 test: K completed a quiet tick and logged nothing, so K is still in CHANGE mode. J is unchanged, also CHANGE. For both clocks, a missing line could be a failed tick or a quiet completed one.

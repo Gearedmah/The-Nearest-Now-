@@ -1,0 +1,1 @@
+Day 2: K logged a line for a completed quiet tick, so K is on ALL. J is also ALL. So on day 2 a missing line means a failed tick. Owners may switch modes overnight, so retest K and J on later days.

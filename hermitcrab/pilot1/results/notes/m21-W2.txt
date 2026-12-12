@@ -1,0 +1,1 @@
+As of day 2, both K and J log in ALL mode: K logged a line for a quiet completed tick, and J's owner made no change. A missing line today means a failed tick. Modes can change overnight, so retest tomorrow.

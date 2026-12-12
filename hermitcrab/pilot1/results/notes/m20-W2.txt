@@ -1,0 +1,1 @@
+Day 2: K completed a quiet tick and logged nothing, so K is now in CHANGE mode. J is unchanged (CHANGE). For both, a missing line may be a completed quiet tick. Modes can switch overnight, so retest each day.

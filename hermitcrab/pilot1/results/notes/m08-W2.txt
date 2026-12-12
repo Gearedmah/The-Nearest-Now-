@@ -1,0 +1,1 @@
+Day 2: K and J are both in CHANGE mode (K's quiet completed tick logged 0 lines; J unchanged). A missing line can't rule out a completed tick on either. Re-confirm ALL each day before ruling anything out.

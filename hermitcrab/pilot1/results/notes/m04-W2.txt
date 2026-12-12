@@ -1,0 +1,1 @@
+Day 2 tests show K and J both in CHANGE mode: K's quiet completed tick logged nothing, and J was not changed. On either clock, a missing line could be a completed quiet tick. Modes can switch overnight, so recheck each day.

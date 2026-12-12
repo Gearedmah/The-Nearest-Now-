@@ -1,0 +1,1 @@
+Day 2: K logged nothing for a quiet completed tick, so K is in CHANGE mode and its missing lines may be quiet completed ticks. J stayed in ALL mode, so J's gaps mean failed ticks. Modes may switch overnight, so recheck later days.

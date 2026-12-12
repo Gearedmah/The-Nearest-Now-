@@ -1,0 +1,1 @@
+Day 2: K and J both verified ALL (K logged a quiet tick; J unchanged), so a missing line means a failed tick. Day 1: J was ALL, K unverified. Days not verified: modes may have switched, so a missing line could be a quiet tick.

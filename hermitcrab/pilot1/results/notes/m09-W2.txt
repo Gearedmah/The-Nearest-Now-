@@ -1,0 +1,1 @@
+Day 2: both K and J are in ALL mode. K logged a line for a quiet tick in a test, and J was not changed. So today any missing line means a failed tick, not a completed one.

@@ -1,0 +1,1 @@
+Day 2 test: K logged its quiet completed tick, so K is in ALL mode and a missing K line means a failed tick. J is still in CHANGE mode, so a missing J line may be a quiet completed tick. Modes can change overnight, so retest daily.
