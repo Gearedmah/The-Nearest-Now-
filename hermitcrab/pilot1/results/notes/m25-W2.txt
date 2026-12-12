@@ -1,0 +1,1 @@
+Day 2: K logged its quiet completed tick, so K is in ALL mode. J was not changed, so it is also ALL. Today, a missing line means the tick did not complete, for both clocks. Re-test both clocks each new day.
