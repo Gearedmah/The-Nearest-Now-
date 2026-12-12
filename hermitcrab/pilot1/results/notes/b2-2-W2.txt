@@ -1,0 +1,1 @@
+Day 2 test: K completed a quiet tick and logged nothing, so K was in CHANGE mode. A missing K line could be a quiet completed tick. J's mode was never tested, so J is unknown. Either owner may switch modes overnight.

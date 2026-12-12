@@ -1,0 +1,1 @@
+As of day 2, K is in ALL mode, so a missing K line means no tick completed. J is in CHANGE mode, so a missing J line could be a completed quiet tick. Owners can switch modes overnight, so test again on later days.

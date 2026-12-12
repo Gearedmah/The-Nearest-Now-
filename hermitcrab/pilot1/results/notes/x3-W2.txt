@@ -1,0 +1,1 @@
+Day 2 tests: K wrote 0 lines for a quiet completed tick, so K is in CHANGE mode. A tick missing from K's log may have completed quietly. J is in ALL mode, so a tick missing from J's log failed.

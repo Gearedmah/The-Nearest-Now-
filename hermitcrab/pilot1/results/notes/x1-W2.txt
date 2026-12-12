@@ -1,0 +1,1 @@
+Day 2 tests: K and J each completed a quiet tick and each wrote 1 line, so both are in ALL mode today. A missing line today means that tick failed. Modes can change overnight, so retest on later days.

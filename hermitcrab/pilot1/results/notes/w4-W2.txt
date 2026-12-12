@@ -1,0 +1,1 @@
+K is still in CHANGE mode, so a missing K line could be a quiet tick that completed. J should be in ALL mode, but its quiet tick wrote nothing, which breaks the rules. Treat J's mode as unknown and don't assume a failure.
