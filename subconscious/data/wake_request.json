@@ -1,23 +1,17 @@
 {
- "since": "2026-12-10T21:52:52",
+ "since": "2026-12-11T23:30:39",
  "reasons": [
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2026-12-11T03:11:19 (interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,))",
+   "detail": "a new sign at 2026-12-11T10:32:54 (interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN))",
    "label": "GUESS"
-  },
-  {
-   "reason": "curiosity",
-   "what": "inbox_notes",
-   "detail": "1 new note(s) in the keeper's inbox",
-   "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
- "deliver_after": "2026-12-10T21:52:52",
- "updated": "2026-12-11T03:12:23",
+ "deliver_after": "2026-12-12T07:00:00",
+ "updated": "2026-12-11T23:30:39",
  "mood": "calm",
  "felt_sense": "nothing feels funky",
  "bias": {
@@ -29,7 +23,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 52.0313,
+    "value": 53.6061,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -59,7 +53,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 6.3894,
+    "value": 2.7044,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -79,20 +73,20 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 9.2664,
+    "value": 0.1127,
     "unit": "days",
     "label": "BODY",
-    "source": "heartbeat save save_97c8663453c1",
+    "source": "heartbeat save save_f870b8220c84",
     "note": "",
     "kind": "interest",
     "context": ""
    },
    {
     "name": "hours_since_host",
-    "value": 0.0178,
+    "value": 12.9625,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,)",
+    "source": "interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN)",
     "note": "",
     "kind": "interest",
     "context": ""
@@ -114,8 +108,8 @@
     "value": 0.0,
     "unit": "",
     "label": "MEMORY",
-    "source": "heartbeat save save_97c8663453c1",
-    "note": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004",
+    "source": "heartbeat save save_f870b8220c84",
+    "note": "spine v3 built: the three layers share the seam log (AWAY, RING, ⛓); next: the first AWAY line at tonight's pulse, Sean installs standby.py",
     "kind": "vital",
     "context": ""
    }
@@ -124,15 +118,15 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 0.0178,
+    "value": 12.9625,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,)",
+    "source": "interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
    }
   ]
  },
- "seed": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004"
+ "seed": "spine v3 built: the three layers share the seam log (AWAY, RING, ⛓); next: the first AWAY line at tonight's pulse, Sean installs standby.py"
 }

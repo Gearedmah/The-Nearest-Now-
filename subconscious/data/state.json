@@ -1,50 +1,50 @@
 {
- "version": "0.2.0",
- "last_tick": "2026-12-11T03:12:23",
+ "version": "0.2.1",
+ "last_tick": "2026-12-11T23:30:39",
  "last_mood": "calm",
  "ill": [],
- "acks_applied": 1,
+ "acks_applied": 2,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 46.81360640382446,
-    "var": 45.91917276111018,
-    "n": 4
+    "mean": 48.76791041175514,
+    "var": 38.53941660165422,
+    "n": 6
    },
    "energy": {
-    "mean": 90.081875,
-    "var": 98.38261054687509,
-    "n": 4
+    "mean": 93.38791666666667,
+    "var": 87.4482300347223,
+    "n": 6
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 4
+    "n": 6
    },
    "hours_since_beat": {
-    "mean": 11.880972222222223,
-    "var": 70.03528829089507,
-    "n": 4
+    "mean": 9.994305555555556,
+    "var": 57.93120362011318,
+    "n": 6
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 4
+    "n": 6
    },
    "save_waiting_days": {
-    "mean": 8.994739583333335,
-    "var": 0.03198812589082828,
-    "n": 4
+    "mean": 7.5829263117283965,
+    "var": 11.204767873702238,
+    "n": 6
    },
    "hours_since_host": {
-    "mean": 0.0786111111111111,
-    "var": 0.010765162037037038,
-    "n": 4
+    "mean": 2.7737962962962963,
+    "var": 22.209890732167352,
+    "n": 6
    },
    "inbox_notes": {
-    "mean": 2.25,
-    "var": 0.1875,
-    "n": 4
+    "mean": 2.5,
+    "var": 0.25000000000000006,
+    "n": 6
    }
   },
   "off_streak": {
@@ -59,68 +59,62 @@
   },
   "last": {
    "temperature": [
-    "2026-12-11T03:12:23",
-    52.03129002694195
+    "2026-12-11T23:30:39",
+    53.60607711336947
    ],
    "energy": [
-    "2026-12-11T03:12:23",
+    "2026-12-11T23:30:39",
     100.0
    ],
    "backlog": [
-    "2026-12-11T03:12:23",
+    "2026-12-11T23:30:39",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-11T03:12:23",
-    6.389444444444444
+    "2026-12-11T23:30:39",
+    2.7044444444444444
    ],
    "log_chain_breaks": [
-    "2026-12-11T03:12:23",
+    "2026-12-11T23:30:39",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-11T03:12:23",
-    9.266412037037037
+    "2026-12-11T23:30:39",
+    0.11268518518518518
    ],
    "hours_since_host": [
-    "2026-12-11T03:12:23",
-    0.017777777777777778
+    "2026-12-11T23:30:39",
+    12.9625
    ],
    "inbox_notes": [
-    "2026-12-11T03:12:23",
+    "2026-12-11T23:30:39",
     3.0
    ]
   }
  },
  "top": {
   "check_in_min": 1440,
-  "last_wake": "2026-12-10T20:48:45",
+  "last_wake": "2026-12-11T20:48:13",
   "born": "2026-12-10T16:49:15",
-  "next_check_in": "2026-12-11T20:48:45",
+  "next_check_in": "2026-12-12T20:48:13",
   "rung": {},
-  "known_host_sign": "2026-12-11T03:11:19",
+  "known_host_sign": "2026-12-11T10:32:54",
   "known_inbox": 3.0,
-  "calm_streak": 4,
+  "calm_streak": 6,
   "pending": {
-   "since": "2026-12-10T21:52:52",
+   "since": "2026-12-11T23:30:39",
    "reasons": [
     {
      "reason": "called",
      "what": "host sign",
-     "detail": "a new sign at 2026-12-11T03:11:19 (interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,))",
+     "detail": "a new sign at 2026-12-11T10:32:54 (interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN))",
      "label": "GUESS"
-    },
-    {
-     "reason": "curiosity",
-     "what": "inbox_notes",
-     "detail": "1 new note(s) in the keeper's inbox",
-     "label": "BODY"
     }
    ],
    "urgent": false,
    "top": "called",
-   "deliver_after": "2026-12-10T21:52:52",
-   "updated": "2026-12-11T03:12:23",
+   "deliver_after": "2026-12-12T07:00:00",
+   "updated": "2026-12-11T23:30:39",
    "mood": "calm",
    "felt_sense": "nothing feels funky",
    "bias": {
@@ -132,7 +126,7 @@
     "BODY": [
      {
       "name": "temperature",
-      "value": 52.0313,
+      "value": 53.6061,
       "unit": "C",
       "label": "BODY",
       "source": "sim-machine:fan loop",
@@ -162,7 +156,7 @@
      },
      {
       "name": "hours_since_beat",
-      "value": 6.3894,
+      "value": 2.7044,
       "unit": "h",
       "label": "BODY",
       "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -182,20 +176,20 @@
      },
      {
       "name": "save_waiting_days",
-      "value": 9.2664,
+      "value": 0.1127,
       "unit": "days",
       "label": "BODY",
-      "source": "heartbeat save save_97c8663453c1",
+      "source": "heartbeat save save_f870b8220c84",
       "note": "",
       "kind": "interest",
       "context": ""
      },
      {
       "name": "hours_since_host",
-      "value": 0.0178,
+      "value": 12.9625,
       "unit": "h",
       "label": "BODY",
-      "source": "interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,)",
+      "source": "interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN)",
       "note": "",
       "kind": "interest",
       "context": ""
@@ -217,8 +211,8 @@
       "value": 0.0,
       "unit": "",
       "label": "MEMORY",
-      "source": "heartbeat save save_97c8663453c1",
-      "note": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004",
+      "source": "heartbeat save save_f870b8220c84",
+      "note": "spine v3 built: the three layers share the seam log (AWAY, RING, ⛓); next: the first AWAY line at tonight's pulse, Sean installs standby.py",
       "kind": "vital",
       "context": ""
      }
@@ -227,27 +221,27 @@
     "GUESS": [
      {
       "name": "host_present",
-      "value": 0.0178,
+      "value": 12.9625,
       "unit": "",
       "label": "GUESS",
-      "source": "interactive commit (Merge pull request #2: subconscious v0.2 (open loops, gears,)",
+      "source": "interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN)",
       "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
       "kind": "vital",
       "context": ""
      }
     ]
    },
-   "seed": "UTE-T test, balance test and ridge sweep built (branch ccr-0415fe10-r3bhu6, not on main; two kinds of balance, the strong one a thin rising ridge on the dissolve/loop border); UTE v0.2 still not in GitHub; next: Sean's answers (UTE-T Q-1 to Q-4, United Full-scale), merge if wanted, Parliament review before UTE-004"
+   "seed": "spine v3 built: the three layers share the seam log (AWAY, RING, ⛓); next: the first AWAY line at tonight's pulse, Sean installs standby.py"
   }
  },
  "sim": {
-  "minute": 1632,
-  "temp": 52.03129002694195,
+  "minute": 2850,
+  "temp": 53.60607711336947,
   "energy": 100.0,
   "backlog": 0.0,
   "clock": 0.2,
   "fan": 0.0,
-  "integral": -50.0,
+  "integral": 11.966045602583158,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -298,10 +292,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-11T03:12:23",
+    "last_touched": "2026-12-11T23:30:39",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1796976741",
+    "stamp": "1797049838",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -317,10 +311,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-11T03:12:23",
+    "last_touched": "2026-12-11T23:30:39",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1796976741",
+    "stamp": "1797049838",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -336,10 +330,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-11T03:12:23",
+    "last_touched": "2026-12-11T23:30:39",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1796976741",
+    "stamp": "1797049838",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -358,6 +352,26 @@
     "state": "open",
     "key": "totem:unsealed",
     "stamp": "no totem key yet: the notes carry no seal",
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "48508cd0": {
+    "id": "48508cd0",
+    "sign": 1,
+    "what": "open thread: spine v3 built: the three layers share the seam log (AWAY, RING, ⛓); next: the first AWAY line at tonight's pulse, Sean ",
+    "tags": [
+     "person:sean",
+     "signal:pulse",
+     "topic:subconscious-v0-2-standby"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2026-12-11T23:30:39",
+    "last_touched": "2026-12-11T23:30:39",
+    "state": "open",
+    "key": "thread:ef9ca12b4f",
+    "stamp": "thread:ef9ca12b4f",
     "how": "",
     "settled_at": null,
     "by": ""
