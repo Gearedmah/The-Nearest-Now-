@@ -51,7 +51,7 @@ import hashlib
 import re
 import sys
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
@@ -94,6 +94,9 @@ class Line:
     who: str
     layer: int        # 1, 2, 3, or 0 for unmarked
     chain: Optional[str]
+    # paragraphs under the line that aren't spine lines themselves (an
+    # ADDENDUM's text, a ✎ correction); they belong to it and fold with it
+    body: list[str] = field(default_factory=list)
 
     def short(self, width: int = 110) -> str:
         t = self.text if len(self.text) <= width else self.text[: width - 1] + "\u2026"
@@ -110,7 +113,9 @@ def layer_of(who: str) -> int:
 
 
 def spine_lines(raw: str) -> list[Line]:
-    """Every KIND | date | who | line above the end mark, in page order."""
+    """Every KIND | date | who | line above the end mark, in page order. Other
+    non-empty paragraphs after the first spine line go into the body of the line
+    above them; text before the first spine line (the handshake) belongs to none."""
     text = page_text(raw)
     text = _ESC.sub(r"\1", text)
     cut = text.find(END_MARK)
@@ -121,6 +126,8 @@ def spine_lines(raw: str) -> list[Line]:
         norm = normalize(para)
         m = _LINE.match(norm)
         if not m:
+            if out and norm:
+                out[-1].body.append(norm)
             continue
         cm = _MARK.search(norm)
         out.append(Line(len(out), norm, m["kind"], m["date"], m["time"].strip(),
@@ -240,21 +247,44 @@ def away_lines(lines: list[Line], report: str, who: str, now: dt.datetime,
 
 # --- the monthly fold ---------------------------------------------------------
 
+def _paras(raw: str) -> list[str]:
+    return [normalize(p) for p in page_text(_ESC.sub(r"\1", raw)).replace("\\n", "\n").split("\n")]
+
+
 def fold(lines: list[Line], month: str, archive_raw: Optional[str], who: str,
-         now: dt.datetime, archive_name: str) -> dict:
+         now: dt.datetime, archive_name: str, page_raw: Optional[str] = None) -> dict:
+    """Last month's lines, each with the paragraphs under it.
+
+    `missing`: moved lines with any part not yet in the archive.
+    `shared`: paragraphs that also appear elsewhere on the page. Removing those by
+    their text (replaceAllText) would remove the other copies too, so they must be
+    removed by position or left in place."""
     moving = [ln for ln in lines if ln.date.startswith(month + "-")]
     missing = None
     if archive_raw is not None:
-        have = {normalize(p) for p in page_text(_ESC.sub(r"\1", archive_raw)).replace("\\n", "\n").split("\n")}
-        missing = [ln for ln in moving if ln.text not in have]
+        have = set(_paras(archive_raw))
+        missing = [ln for ln in moving if any(p not in have for p in [ln.text, *ln.body])]
+    shared: list[str] = []
+    if page_raw is not None:
+        on_page: dict[str, int] = {}
+        for p in _paras(page_raw):
+            if p:
+                on_page[p] = on_page.get(p, 0) + 1
+        in_moving: dict[str, int] = {}
+        for ln in moving:
+            for p in [ln.text, *ln.body]:
+                in_moving[p] = in_moving.get(p, 0) + 1
+        shared = [p for p, c in in_moving.items() if on_page.get(p, 0) > c]
     kinds: dict[str, int] = {}
     for ln in moving:
         kinds[ln.kind] = kinds.get(ln.kind, 0) + 1
     counts = ", ".join(f"{k} {v}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1]))
-    folded = (f"FOLDED | {now:%Y-%m-%d %H:%M} | {who} | \u27e6\u03a3\u27e7 {month}: {len(moving)} lines "
+    nbody = sum(len(ln.body) for ln in moving)
+    under = f" and {nbody} paragraphs under them" if nbody else ""
+    folded = (f"FOLDED | {now:%Y-%m-%d %H:%M} | {who} | \u27e6\u03a3\u27e7 {month}: {len(moving)} lines{under} "
               f"({counts or 'none'}) moved to {archive_name}, word for word; nothing erased | "
               f"next: read the archive for anything older than this line")
-    return {"moving": moving, "missing": missing, "folded": folded}
+    return {"moving": moving, "missing": missing, "shared": shared, "folded": folded}
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -278,7 +308,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             p.add_argument("--archive", help="the archive doc, saved to a file, to check the copy")
             p.add_argument("--archive-name", default="ZERO NODE \u00b7 seam log archive")
     a = ap.parse_args(argv)
-    lines = spine_lines(Path(a.page).read_text(encoding="utf-8"))
+    page_raw = Path(a.page).read_text(encoding="utf-8")
+    lines = spine_lines(page_raw)
     now = None
     if getattr(a, "now", None):
         now = dt.datetime.strptime(a.now, "%Y-%m-%d %H:%M")
@@ -305,15 +336,24 @@ def main(argv: Optional[list[str]] = None) -> int:
             print(line)
     elif a.cmd == "fold":
         arch = Path(a.archive).read_text(encoding="utf-8") if a.archive else None
-        r = fold(lines, a.month, arch, a.who, now, a.archive_name)
-        print(f"{len(r['moving'])} lines of {a.month} to move:")
+        r = fold(lines, a.month, arch, a.who, now, a.archive_name, page_raw)
+        nbody = sum(len(ln.body) for ln in r["moving"])
+        print(f"{len(r['moving'])} lines of {a.month} to move"
+              + (f", with {nbody} paragraphs under them" if nbody else "") + ", in page order:")
         for ln in r["moving"]:
             print(ln.text)
+            for p in ln.body:
+                print(p)
         if r["missing"] is not None:
             print(f"Missing from the archive: {len(r['missing'])}"
                   + (". Copy them before removing anything." if r["missing"] else ". Safe to remove from the page."))
             for ln in r["missing"]:
                 print("  " + ln.short())
+        if r["shared"]:
+            print(f"Also elsewhere on the page, so don't remove these by their text (that would remove "
+                  f"the other copies too); remove them by position, or leave them: {len(r['shared'])}")
+            for p in r["shared"]:
+                print("  " + (p if len(p) <= 110 else p[:109] + "…"))
         print("FOLDED line:")
         print(r["folded"])
         return 1 if r["missing"] else 0

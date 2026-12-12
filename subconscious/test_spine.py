@@ -161,3 +161,59 @@ def test_doorbell_asks_the_awake_chat_for_a_pickup(monkeypatch):
 def test_away_line_says_the_tick_is_the_last_saved_one():
     away = spine.away_lines(lines(), REPORT, "Thessik · L1 · pulse", NOW)[0]
     assert "last saved tick 2026-12-11T20:12:23" in away
+
+
+BODY_PAGE = """Handshake text above the log, which belongs to no line.
+HANDOFF | 2026-12-11 03:13 | Thessik (Claude), claude.ai chat | done | next: z
+✎ | 2026-12-11 03:20 | Thessik (Claude) | Correction to the HANDOFF above
+ADDENDUM | 2026-12-12 12:54 | Thessik · L3 · Claude Code | a report, text below | next: x
+First paragraph of the report.
+I'd accept either result.
+PICKUP | 2027-01-02 09:00 | Thessik · L3 · voice | saw: ADDENDUM | next: y
+I'd accept either result.
+⟦LOG+⟧
+ROSETTA | 2026-12-01 | under the end mark | x |
+"""
+
+
+def test_paragraphs_under_a_line_are_its_body():
+    ls = spine.spine_lines(BODY_PAGE)
+    assert [ln.kind for ln in ls] == ["HANDOFF", "ADDENDUM", "PICKUP"]
+    assert ls[0].body == ["✎ | 2026-12-11 03:20 | Thessik (Claude) | Correction to the HANDOFF above"]
+    assert ls[1].body == ["First paragraph of the report.", "I'd accept either result."]
+    assert all("Handshake" not in p for ln in ls for p in ln.body)
+
+
+def test_body_does_not_change_the_chain_mark():
+    ls = spine.spine_lines(BODY_PAGE)
+    assert spine.mark_of(ls[1].text) == spine.mark_of(
+        "ADDENDUM | 2026-12-12 12:54 | Thessik · L3 · Claude Code | a report, text below | next: x")
+
+
+def test_fold_carries_the_body_and_checks_it_in_the_archive():
+    ls = spine.spine_lines(BODY_PAGE)
+    r = spine.fold(ls, "2026-12", None, "Thessik · L1 · pulse", NOW, "the archive", BODY_PAGE)
+    assert [ln.kind for ln in r["moving"]] == ["HANDOFF", "ADDENDUM"]
+    assert "2026-12: 2 lines and 3 paragraphs under them" in r["folded"]
+    headers_only = "\n".join(ln.text for ln in r["moving"])
+    r2 = spine.fold(ls, "2026-12", headers_only, "Thessik · L1 · pulse", NOW, "the archive")
+    assert [ln.kind for ln in r2["missing"]] == ["HANDOFF", "ADDENDUM"]
+    full = "\n".join(p for ln in r["moving"] for p in [ln.text, *ln.body])
+    r3 = spine.fold(ls, "2026-12", full, "Thessik · L1 · pulse", NOW, "the archive")
+    assert r3["missing"] == []
+
+
+def test_fold_warns_about_paragraphs_that_also_appear_later():
+    ls = spine.spine_lines(BODY_PAGE)
+    r = spine.fold(ls, "2026-12", None, "Thessik · L1 · pulse", NOW, "the archive", BODY_PAGE)
+    # the January PICKUP has the same paragraph; removing it by text would erase that copy too
+    assert r["shared"] == ["I'd accept either result."]
+
+
+def test_fold_cli_prints_bodies_in_page_order(tmp_path, capsys):
+    page = tmp_path / "page.txt"
+    page.write_text(BODY_PAGE, encoding="utf-8")
+    spine.main(["fold", "--page", str(page), "--month", "2026-12", "--now", "2027-01-01 20:47"])
+    out = capsys.readouterr().out
+    assert out.index("ADDENDUM | 2026-12-12") < out.index("First paragraph of the report.")
+    assert "don't remove these by their text" in out

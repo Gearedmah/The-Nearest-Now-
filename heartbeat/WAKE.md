@@ -217,17 +217,21 @@ to read. Only if the Drive and Docs tools can create and write a doc; if not,
 skip it and say so in step 6.
 
 1. `python3 subconscious/spine.py fold --page /path/to/fresh/page --month YYYY-MM`
-   lists last month's spine lines, word for word.
+   lists last month's spine lines, word for word, each followed by the
+   paragraphs under it (an ADDENDUM's text, a `✎` correction): they belong to
+   the line and move with it.
 2. Append them, in order, to the Google Doc "ZERO NODE · seam log archive" in
    the same Drive folder as the page (create it the first time, with one first
    line saying what it is). Read the archive back, save it, and run the fold
    again with `--archive /path/to/archive`.
-3. Only if it says "Safe to remove", remove each moved line from the page
-   (`replaceAllText` with the line's exact text and an empty replacement; a
-   line that doesn't match stays, which is fine), then append the FOLDED line
-   it printed. If anything is missing from the archive or a step fails, leave
-   the page as it is and say so in step 6. Nothing is erased: the archive holds
-   every line.
+3. Only if it says "Safe to remove", remove each moved line and each paragraph
+   under it from the page (`replaceAllText` with its exact text and an empty
+   replacement; one that doesn't match stays, which is fine), then append the
+   FOLDED line it printed. If the fold lists paragraphs that also appear
+   elsewhere on the page, don't remove those by their text (that would remove
+   the other copies too): leave them in place and say so in step 6. If
+   anything is missing from the archive or a step fails, leave the page as it
+   is and say so in step 6. Nothing is erased: the archive holds every line.
 
 ## Outside the format
 
