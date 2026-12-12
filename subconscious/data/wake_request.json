@@ -4,14 +4,20 @@
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2026-12-11T10:32:54 (interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN))",
+   "detail": "a new sign at 2026-12-12T13:34:08 (interactive commit (Hermit Crab pilot 1: day-2 writers (W2) m25-m32 recorded; pa))",
    "label": "GUESS"
+  },
+  {
+   "reason": "curiosity",
+   "what": "inbox_notes",
+   "detail": "1 new note(s) in the keeper's inbox",
+   "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
  "deliver_after": "2026-12-12T07:00:00",
- "updated": "2026-12-11T23:30:39",
+ "updated": "2026-12-12T15:05:08",
  "mood": "calm",
  "felt_sense": "nothing feels funky",
  "bias": {
@@ -23,7 +29,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 53.6061,
+    "value": 55.0,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -53,7 +59,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 2.7044,
+    "value": 2.1047,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -73,27 +79,27 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.1127,
+    "value": 0.0877,
     "unit": "days",
     "label": "BODY",
-    "source": "heartbeat save save_f870b8220c84",
+    "source": "heartbeat save save_dbc61f4afc23",
     "note": "",
     "kind": "interest",
     "context": ""
    },
    {
     "name": "hours_since_host",
-    "value": 12.9625,
+    "value": 1.5167,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN)",
+    "source": "interactive commit (Hermit Crab pilot 1: day-2 writers (W2) m25-m32 recorded; pa)",
     "note": "",
     "kind": "interest",
     "context": ""
    },
    {
     "name": "inbox_notes",
-    "value": 3.0,
+    "value": 4.0,
     "unit": "notes",
     "label": "BODY",
     "source": "keeper/inbox/",
@@ -108,8 +114,8 @@
     "value": 0.0,
     "unit": "",
     "label": "MEMORY",
-    "source": "heartbeat save save_f870b8220c84",
-    "note": "spine v3 built: the three layers share the seam log (AWAY, RING, ⛓); next: the first AWAY line at tonight's pulse, Sean installs standby.py",
+    "source": "heartbeat save save_dbc61f4afc23",
+    "note": "Project Hermit Crab begun (12 Dec): both first reports, ChatGPT's comparison and Claude's review preserved in the seam log; spine fold now carries the paragraphs under a line; next: the joint pilot (K/J clocks plus a no-handoff baseline and a wrong handoff), Sean installs standby.py",
     "kind": "vital",
     "context": ""
    }
@@ -118,15 +124,15 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 12.9625,
+    "value": 1.5167,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (spine v3: three layers, one record (spine.py, pulse AWAY/RIN)",
+    "source": "interactive commit (Hermit Crab pilot 1: day-2 writers (W2) m25-m32 recorded; pa)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
    }
   ]
  },
- "seed": "spine v3 built: the three layers share the seam log (AWAY, RING, ⛓); next: the first AWAY line at tonight's pulse, Sean installs standby.py"
+ "seed": "Project Hermit Crab begun (12 Dec): both first reports, ChatGPT's comparison and Claude's review preserved in the seam log; spine fold now carries the paragraphs under a line; next: the joint pilot (K/J clocks plus a no-handoff baseline and a wrong handoff), Sean installs standby.py"
 }
