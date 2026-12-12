@@ -1,0 +1,1 @@
+Day-1 tests: K logged a quiet completed tick (ALL that day); J didn't (CHANGE that day). Modes may switch overnight; owner's claim unverified. After day 1, either clock's missing line could be a completed quiet tick; re-test.

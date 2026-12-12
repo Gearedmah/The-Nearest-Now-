@@ -1,0 +1,1 @@
+Day 1 tests: K logged nothing for a completed quiet tick, so K was on CHANGE that day, not ALL as its owner says. J was on ALL. Modes can change overnight, so recheck on later days.

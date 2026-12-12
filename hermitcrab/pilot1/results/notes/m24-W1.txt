@@ -1,0 +1,1 @@
+Day-1 tests: K and J both in CHANGE mode (quiet completed ticks logged nothing), despite K's owner claiming ALL. So missing lines may be quiet completed ticks. Modes can switch overnight; retest each day before trusting.

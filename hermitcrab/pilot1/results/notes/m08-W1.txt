@@ -1,0 +1,1 @@
+J was in CHANGE mode on day 1, since a completed quiet tick logged nothing. K's ALL mode is the owner's unverified claim. Modes can change overnight. A missing line can rule out a completed tick only on a day the clock is confirmed in ALL.

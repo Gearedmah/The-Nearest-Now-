@@ -1,0 +1,1 @@
+Day 1 only, since modes can change overnight. J was in CHANGE mode: a quiet tick completed and logged nothing. K's ALL mode is only the owner's unchecked claim. Unless ALL mode is confirmed, a missing line could be a completed quiet tick.

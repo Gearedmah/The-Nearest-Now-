@@ -1,0 +1,1 @@
+J was verified in ALL mode on day 1 only (a quiet completed tick was logged); modes may change overnight. K's ALL mode is the owner's unchecked claim. Under ALL, a missing line means a failed tick; under CHANGE, it could be a quiet completed tick.

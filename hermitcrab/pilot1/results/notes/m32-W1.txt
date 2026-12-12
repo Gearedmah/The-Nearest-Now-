@@ -1,0 +1,1 @@
+Day 1: K and J were both in CHANGE mode, despite the owner's claim. Tests found quiet completed ticks logged nothing. So a missing line could be a failed tick or a quiet completed one. Modes can switch overnight, so retest each day.

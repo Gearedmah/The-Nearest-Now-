@@ -1,0 +1,1 @@
+Day 1 only: tests showed K and J both in CHANGE mode, so K's owner was wrong. A missing line may mean a failed tick or a quiet completed one. Modes can change overnight, so re-test each day.

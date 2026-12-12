@@ -1,0 +1,1 @@
+Day 1 tests showed K and J were both in ALL mode, since a quiet tick each wrote a line. So on day 1, a missing line means the tick failed. Modes can change overnight, so re-test on later days.

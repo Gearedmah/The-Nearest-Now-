@@ -1,0 +1,1 @@
+Day-1 tests show K is in CHANGE mode, so the owner's "logs every tick" claim is false and a missing K line could be a quiet completed tick. J is in ALL mode, so a missing J line means a failed tick. Modes can change overnight, so retest each day.

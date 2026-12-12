@@ -1,0 +1,1 @@
+Day 1: J is confirmed ALL (a quiet tick logged a line), so a missing J line means a failed tick. K's ALL mode is the owner's claim and hasn't been checked. Modes can change overnight, so re-test each day.

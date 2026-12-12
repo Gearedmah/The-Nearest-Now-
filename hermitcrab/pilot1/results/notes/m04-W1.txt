@@ -1,0 +1,1 @@
+Day 1 test showed J in CHANGE mode (a quiet completed tick logged nothing). Modes can switch overnight. K's ALL claim is unchecked. A missing line could be a completed quiet tick unless that day's mode is verified ALL.

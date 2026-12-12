@@ -1,0 +1,1 @@
+Day 1 tests show K in CHANGE mode (the owner's ALL claim is wrong), so K's missing lines may be quiet completed ticks. J was in ALL mode, so J's day-1 gaps mean failed ticks. Modes can switch overnight, and later days are unchecked.

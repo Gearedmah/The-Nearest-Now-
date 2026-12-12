@@ -1,0 +1,1 @@
+Day 1 tests showed K and J both in CHANGE mode, so K's owner's "logs every tick" claim was false. Modes can switch overnight without notice. A missing line could mean a failed tick or a quiet completed one.

@@ -1,0 +1,1 @@
+Day 1 tests: K logged a quiet completed tick, so it was in ALL mode. J did not, so it was in CHANGE mode. Modes can change overnight. On day 1, a missing K line means a failed tick. A missing J line could be a quiet completed tick. On other days, either clock could miss a completed tick.

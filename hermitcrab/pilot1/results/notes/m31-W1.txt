@@ -1,0 +1,1 @@
+Day-1 tests found K in CHANGE mode despite what its owner says: a completed quiet tick wrote no line. J was in ALL mode, so its missing lines mean failed ticks. Owners can switch modes overnight, so retest after day 1.

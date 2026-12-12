@@ -1,0 +1,1 @@
+Day 1: J tested as ALL (a quiet completed tick got logged). K "logs every tick" is only the owner's unchecked word, so it may be CHANGE. Modes can switch overnight, so unless that day's mode is verified, a missing line may be a quiet completed tick.

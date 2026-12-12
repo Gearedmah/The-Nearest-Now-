@@ -1,0 +1,1 @@
+Day 1: J was shown to be in CHANGE mode, because its completed quiet tick logged nothing, so a missing J line may be a completed quiet tick. K's ALL mode is only the owner's unchecked claim, so treat K the same way. Modes can switch overnight, so later days are unknown.

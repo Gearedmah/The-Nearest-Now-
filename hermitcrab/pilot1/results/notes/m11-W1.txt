@@ -1,0 +1,1 @@
+Day-1 tests showed K and J both logged a quiet completed tick, so both ran ALL on day 1: missing day-1 lines mean failed ticks. Modes may switch overnight unannounced, so later missing lines could be completed quiet ticks.

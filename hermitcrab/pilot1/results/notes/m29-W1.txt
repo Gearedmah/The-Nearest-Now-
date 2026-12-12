@@ -1,0 +1,1 @@
+Day 1 tests: K is in CHANGE mode, not ALL as its owner says; a quiet tick it completed logged nothing. J is in ALL mode. So on day 1, a tick missing from K's log could have completed quietly, while one missing from J's log must have failed. Modes can change overnight, so retest every day.
