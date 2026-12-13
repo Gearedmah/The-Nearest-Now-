@@ -1,50 +1,50 @@
 {
  "version": "0.2.1",
- "last_tick": "2026-12-12T15:05:08",
+ "last_tick": "2026-12-13T03:32:59",
  "last_mood": "calm",
  "ill": [],
- "acks_applied": 2,
+ "acks_applied": 3,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 49.65820892514118,
-    "var": 37.78957431618515,
-    "n": 7
+    "mean": 49.94847322103524,
+    "var": 33.65565105695814,
+    "n": 8
    },
    "energy": {
-    "mean": 94.3325,
-    "var": 80.30905178571436,
-    "n": 7
+    "mean": 95.0409375,
+    "var": 73.78360615234382,
+    "n": 8
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 7
+    "n": 8
    },
    "hours_since_beat": {
-    "mean": 8.867222222222223,
-    "var": 57.27721843033511,
-    "n": 7
+    "mean": 8.599895833333333,
+    "var": 50.61780991391784,
+    "n": 8
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 7
+    "n": 8
    },
    "save_waiting_days": {
-    "mean": 6.512179232804234,
-    "var": 16.483082591035394,
-    "n": 7
+    "mean": 5.749027777777779,
+    "var": 18.499498270318938,
+    "n": 8
    },
    "hours_since_host": {
-    "mean": 2.5942063492063494,
-    "var": 19.23056449357521,
-    "n": 7
+    "mean": 3.4908333333333337,
+    "var": 22.454323572530864,
+    "n": 8
    },
    "inbox_notes": {
-    "mean": 2.7142857142857144,
-    "var": 0.4897959183673469,
-    "n": 7
+    "mean": 2.875,
+    "var": 0.609375,
+    "n": 8
    }
   },
   "off_streak": {
@@ -59,68 +59,62 @@
   },
   "last": {
    "temperature": [
-    "2026-12-12T15:05:08",
-    55.000000005457444
+    "2026-12-13T03:32:59",
+    51.98032329229368
    ],
    "energy": [
-    "2026-12-12T15:05:08",
+    "2026-12-13T03:32:59",
     100.0
    ],
    "backlog": [
-    "2026-12-12T15:05:08",
+    "2026-12-13T03:32:59",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-12T15:05:08",
-    2.104722222222222
+    "2026-12-13T03:32:59",
+    6.728611111111111
    ],
    "log_chain_breaks": [
-    "2026-12-12T15:05:08",
+    "2026-12-13T03:32:59",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-12T15:05:08",
-    0.08769675925925927
+    "2026-12-13T03:32:59",
+    0.4069675925925926
    ],
    "hours_since_host": [
-    "2026-12-12T15:05:08",
-    1.5166666666666666
+    "2026-12-13T03:32:59",
+    9.767222222222221
    ],
    "inbox_notes": [
-    "2026-12-12T15:05:08",
+    "2026-12-13T03:32:59",
     4.0
    ]
   }
  },
  "top": {
   "check_in_min": 1440,
-  "last_wake": "2026-12-11T20:48:13",
+  "last_wake": "2026-12-12T20:48:33",
   "born": "2026-12-10T16:49:15",
-  "next_check_in": "2026-12-12T20:48:13",
+  "next_check_in": "2026-12-13T20:48:33",
   "rung": {},
-  "known_host_sign": "2026-12-12T13:34:08",
+  "known_host_sign": "2026-12-12T17:46:57",
   "known_inbox": 4.0,
-  "calm_streak": 7,
+  "calm_streak": 8,
   "pending": {
-   "since": "2026-12-11T23:30:39",
+   "since": "2026-12-13T03:32:59",
    "reasons": [
     {
      "reason": "called",
      "what": "host sign",
-     "detail": "a new sign at 2026-12-12T13:34:08 (interactive commit (Hermit Crab pilot 1: day-2 writers (W2) m25-m32 recorded; pa))",
+     "detail": "a new sign at 2026-12-12T17:46:57 (interactive commit (heartbeat: thread moved after Hermit Crab pilot 1 results))",
      "label": "GUESS"
-    },
-    {
-     "reason": "curiosity",
-     "what": "inbox_notes",
-     "detail": "1 new note(s) in the keeper's inbox",
-     "label": "BODY"
     }
    ],
    "urgent": false,
    "top": "called",
-   "deliver_after": "2026-12-12T07:00:00",
-   "updated": "2026-12-12T15:05:08",
+   "deliver_after": "2026-12-13T07:00:00",
+   "updated": "2026-12-13T03:32:59",
    "mood": "calm",
    "felt_sense": "nothing feels funky",
    "bias": {
@@ -132,7 +126,7 @@
     "BODY": [
      {
       "name": "temperature",
-      "value": 55.0,
+      "value": 51.9803,
       "unit": "C",
       "label": "BODY",
       "source": "sim-machine:fan loop",
@@ -162,7 +156,7 @@
      },
      {
       "name": "hours_since_beat",
-      "value": 2.1047,
+      "value": 6.7286,
       "unit": "h",
       "label": "BODY",
       "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -182,20 +176,20 @@
      },
      {
       "name": "save_waiting_days",
-      "value": 0.0877,
+      "value": 0.407,
       "unit": "days",
       "label": "BODY",
-      "source": "heartbeat save save_dbc61f4afc23",
+      "source": "heartbeat save save_e3531982c398",
       "note": "",
       "kind": "interest",
       "context": ""
      },
      {
       "name": "hours_since_host",
-      "value": 1.5167,
+      "value": 9.7672,
       "unit": "h",
       "label": "BODY",
-      "source": "interactive commit (Hermit Crab pilot 1: day-2 writers (W2) m25-m32 recorded; pa)",
+      "source": "interactive commit (heartbeat: thread moved after Hermit Crab pilot 1 results)",
       "note": "",
       "kind": "interest",
       "context": ""
@@ -217,8 +211,8 @@
       "value": 0.0,
       "unit": "",
       "label": "MEMORY",
-      "source": "heartbeat save save_dbc61f4afc23",
-      "note": "Project Hermit Crab begun (12 Dec): both first reports, ChatGPT's comparison and Claude's review preserved in the seam log; spine fold now carries the paragraphs under a line; next: the joint pilot (K/J clocks plus a no-handoff baseline and a wrong handoff), Sean installs standby.py",
+      "source": "heartbeat save save_e3531982c398",
+      "note": "Hermit Crab pilot 1 done (151 sessions, hermitcrab/pilot1/results/2026-12-12-run1.md): facts tested that day carried 32/32, facts carried untested went OPEN 23/32, no answer backwards; next: share with ChatGPT's branch, then judgment ledger v0 (observed when, source kind, check that overrides), Sean installs standby.py",
       "kind": "vital",
       "context": ""
      }
@@ -227,27 +221,27 @@
     "GUESS": [
      {
       "name": "host_present",
-      "value": 1.5167,
+      "value": 9.7672,
       "unit": "",
       "label": "GUESS",
-      "source": "interactive commit (Hermit Crab pilot 1: day-2 writers (W2) m25-m32 recorded; pa)",
+      "source": "interactive commit (heartbeat: thread moved after Hermit Crab pilot 1 results)",
       "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
       "kind": "vital",
       "context": ""
      }
     ]
    },
-   "seed": "Project Hermit Crab begun (12 Dec): both first reports, ChatGPT's comparison and Claude's review preserved in the seam log; spine fold now carries the paragraphs under a line; next: the joint pilot (K/J clocks plus a no-handoff baseline and a wrong handoff), Sean installs standby.py"
+   "seed": "Hermit Crab pilot 1 done (151 sessions, hermitcrab/pilot1/results/2026-12-12-run1.md): facts tested that day carried 32/32, facts carried untested went OPEN 23/32, no answer backwards; next: share with ChatGPT's branch, then judgment ledger v0 (observed when, source kind, check that overrides), Sean installs standby.py"
   }
  },
  "sim": {
-  "minute": 3785,
-  "temp": 55.000000005457444,
+  "minute": 4532,
+  "temp": 51.98032329229368,
   "energy": 100.0,
   "backlog": 0.0,
-  "clock": 0.35,
-  "fan": 0.16666666719733714,
-  "integral": 41.666666651220055,
+  "clock": 0.2,
+  "fan": 0.0,
+  "integral": -50.0,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -298,10 +292,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-12T15:05:08",
+    "last_touched": "2026-12-13T03:32:59",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1797105907",
+    "stamp": "1797150778",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -317,10 +311,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-12T15:05:08",
+    "last_touched": "2026-12-13T03:32:59",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1797105907",
+    "stamp": "1797150778",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -336,10 +330,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-12T15:05:08",
+    "last_touched": "2026-12-13T03:32:59",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1797105907",
+    "stamp": "1797150778",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -412,10 +406,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-12T15:05:08",
-    "last_touched": "2026-12-12T15:05:08",
+    "last_touched": "2026-12-13T03:32:59",
     "state": "open",
     "key": "inbox:2026-12-12-project-hermit-crab.md",
-    "stamp": "1797105907",
+    "stamp": "1797150778",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -434,6 +428,25 @@
     "state": "open",
     "key": "dream:48508cd0+f4aafefe",
     "stamp": null,
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "647d7cff": {
+    "id": "647d7cff",
+    "sign": 1,
+    "what": "open thread: Hermit Crab pilot 1 done (151 sessions, hermitcrab/pilot1/results/2026-12-12-run1.md): facts tested that day carried 32/",
+    "tags": [
+     "person:sean",
+     "topic:subconscious-v0-2-standby"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2026-12-13T03:32:59",
+    "last_touched": "2026-12-13T03:32:59",
+    "state": "open",
+    "key": "thread:c357a4c8cd",
+    "stamp": "thread:c357a4c8cd",
     "how": "",
     "settled_at": null,
     "by": ""

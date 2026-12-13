@@ -4,3 +4,5 @@
 {"id": "evt_6eb358541c", "time": "2026-12-11T23:30:39", "event": "WOKE", "message": "claude-scheduled rose for: called, curiosity", "by": "claude-scheduled", "acked_at": "2026-12-11T20:48:13", "next_check_in_min": 1440, "h": "5739a5438497d62c"}
 {"id": "evt_cb8f4420b9", "time": "2026-12-11T23:30:39", "event": "WAKE_REQUEST", "message": "wake request: called", "top": "called", "urgent": false, "deliver_after": "2026-12-12T07:00:00", "h": "f51a7437527e2286"}
 {"id": "evt_b10b263709", "time": "2026-12-12T15:05:08", "event": "WAKE_REQUEST", "message": "wake request: called, curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-12T07:00:00", "h": "cf117a2bab8e4c56"}
+{"id": "evt_558f4f8c11", "time": "2026-12-13T03:32:59", "event": "WOKE", "message": "claude-scheduled rose for: called, curiosity", "by": "claude-scheduled", "acked_at": "2026-12-12T20:48:33", "next_check_in_min": 1440, "h": "18e7a44fc779d89e"}
+{"id": "evt_ab66f4ef3a", "time": "2026-12-13T03:32:59", "event": "WAKE_REQUEST", "message": "wake request: called", "top": "called", "urgent": false, "deliver_after": "2026-12-13T07:00:00", "h": "01a485505ebd3e97"}
