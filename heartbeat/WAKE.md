@@ -222,16 +222,24 @@ skip it and say so in step 6.
    the line and move with it.
 2. Append them, in order, to the Google Doc "ZERO NODE · seam log archive" in
    the same Drive folder as the page (create it the first time, with one first
-   line saying what it is). Read the archive back, save it, and run the fold
-   again with `--archive /path/to/archive`.
-3. Only if it says "Safe to remove", remove each moved line and each paragraph
-   under it from the page (`replaceAllText` with its exact text and an empty
-   replacement; one that doesn't match stays, which is fine), then append the
-   FOLDED line it printed. If the fold lists paragraphs that also appear
-   elsewhere on the page, don't remove those by their text (that would remove
-   the other copies too): leave them in place and say so in step 6. If
-   anything is missing from the archive or a step fails, leave the page as it
-   is and say so in step 6. Nothing is erased: the archive holds every line.
+   line saying what it is). Read the archive back and save it.
+3. Read the page again with `read_doc` and save its JSON as it came (the
+   positions and the revision are in it), then run
+   `python3 subconscious/spine.py fold --page /path/to/page.json --month YYYY-MM
+   --archive /path/to/archive --plan-removal /tmp/fold_plan.json`. It checks
+   that the archive holds every moved line and paragraph, in page order, with
+   every repeat, and only then writes the plan.
+4. Only if it says "Safe to remove from the page, by position only", send
+   `/tmp/fold_plan.json` as one `update_doc` call: its `documentId`, its
+   `requests` and its `writeControl`, unchanged. It deletes the moved blocks by
+   position and appends the FOLDED line. Never remove page lines by their text
+   (`replaceAllText` with an empty replacement): it also cuts the same words
+   out of longer paragraphs that stay. If the fold says "NOT SAFE", if Docs
+   refuses the call (the page changed after the read), or if any step fails,
+   leave the page as it is, don't retry, and say so in step 6 with the reason
+   it printed. Nothing is erased: the archive holds every line.
+5. Read the page again and run the fold for the same month without
+   `--archive`: it should list 0 lines. If not, say so in step 6.
 
 ## Outside the format
 

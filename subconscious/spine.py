@@ -32,7 +32,10 @@ Commands (the page can be plain text, a Drive export or read_doc's JSON):
     spine.py mark --page FILE                                the ⛓ mark for a new line
     spine.py check --page FILE                               check every ⛓ mark
     spine.py away-line --page FILE --report FILE --who ...   the pulse's AWAY (and RING) lines
-    spine.py fold --page FILE --month YYYY-MM [--archive F]  lines to move, and the FOLDED line
+    spine.py fold --page FILE --month YYYY-MM [--archive F]  lines to move, and the FOLDED line;
+        with --archive, checks the archive holds them exactly (in order, every repeat);
+        with --plan-removal OUT too (page as read_doc's JSON), writes the Docs
+        batchUpdate that removes them by position, or refuses and writes nothing
 
 Limits, said plainly: this makes the layers act as one (each starts from the
 same record and leaves its mark in it). It can't make a felt, continuous self,
@@ -48,6 +51,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import json
 import re
 import sys
 import unicodedata
@@ -246,24 +250,271 @@ def away_lines(lines: list[Line], report: str, who: str, now: dt.datetime,
 
 
 # --- the monthly fold ---------------------------------------------------------
+#
+# The fold moves last month's lines (each with the paragraphs under it) to the
+# archive doc, then takes them off the page. Two guards keep that from losing
+# anything (archive review, 13 Dec 2026):
+#
+# 1. The copy check is ordered. The archive must hold the moved lines and their
+#    paragraphs as one unbroken run, in page order, every repeat included. A
+#    set of paragraphs (the first check) passed swapped, reordered and
+#    once-copied repeats.
+# 2. Removal is by position, never by text. replaceAllText removes every match,
+#    including the same words inside longer paragraphs that stay. The removal
+#    plan is a Docs batchUpdate built from read_doc's JSON: deleteContentRange
+#    for each verified block, pinned to the revision that was read
+#    (requiredRevisionId), so if anyone changed the page since, Docs refuses
+#    the whole batch and the page stays as it is.
+
+
+class FoldRefused(Exception):
+    """Removal refused: nothing is to be taken off the page."""
+
 
 def _paras(raw: str) -> list[str]:
     return [normalize(p) for p in page_text(_ESC.sub(r"\1", raw)).replace("\\n", "\n").split("\n")]
+
+
+def _clip(s: str, w: int = 80) -> str:
+    return s if len(s) <= w else s[: w - 1] + "…"
+
+
+def block_paragraphs(moving: list[Line]) -> list[str]:
+    """What the archive must hold: each moved line, then its paragraphs, in page order."""
+    return [p for ln in moving for p in (ln.text, *ln.body)]
+
+
+def source_sha(moving: list[Line]) -> str:
+    """A fingerprint of the moved blocks, as read."""
+    return hashlib.sha256("\n".join(block_paragraphs(moving)).encode("utf-8")).hexdigest()
+
+
+def verify_copy(moving: list[Line], archive_raw: str) -> list[str]:
+    """Why the archive is not an exact copy of the moved blocks; [] when it is.
+
+    Exact means the archive's non-empty paragraphs contain the moved lines and
+    their paragraphs as one unbroken run, in page order, with every repeat."""
+    want = block_paragraphs(moving)
+    if not want:
+        return []
+    have = [p for p in _paras(archive_raw) if p]
+    n = len(want)
+    first = want[0]
+    for i in range(len(have) - n, -1, -1):
+        if have[i] == first and have[i:i + n] == want:
+            return []
+    problems = ["the archive has no unbroken run of the moved lines and their paragraphs, "
+                "in page order with every repeat"]
+    need: dict[str, int] = {}
+    for p in want:
+        need[p] = need.get(p, 0) + 1
+    got: dict[str, int] = {}
+    for p in have:
+        if p in need:
+            got[p] = got.get(p, 0) + 1
+    absent = [p for p in need if p not in got]
+    fewer = [p for p in need if 0 < got.get(p, 0) < need[p]]
+    if absent:
+        problems.append(f"{len(absent)} paragraph(s) not in the archive at all (first: {_clip(absent[0])})")
+    if fewer:
+        problems.append(f"{len(fewer)} paragraph(s) copied fewer times than they occur (first: {_clip(fewer[0])})")
+    starts = [i for i, p in enumerate(have) if p == first]
+    if starts:
+        # where the newest attempt at the run first goes wrong
+        i = starts[-1]
+        for k in range(n):
+            if i + k >= len(have):
+                problems.append(f"the newest copy ends after {k} of {n} paragraphs")
+                break
+            if have[i + k] != want[k]:
+                problems.append(f"the newest copy differs at paragraph {k + 1} of {n}: "
+                                f"expected {_clip(want[k], 60)!r}, found {_clip(have[i + k], 60)!r}")
+                break
+    elif not absent:
+        problems.append("the first moved line is not in the archive")
+    return problems
+
+
+def _doc_bodies(data: dict) -> tuple[Optional[str], Optional[str], list[tuple[Optional[str], list]]]:
+    """(documentId, revisionId, [(tabId, body content)]) from read_doc's JSON, in
+    the order page_text reads them."""
+    doc = data.get("content", data) if isinstance(data, dict) else {}
+    if not isinstance(doc, dict):
+        return None, None, []
+    bodies: list[tuple[Optional[str], list]] = []
+    if doc.get("tabs"):
+        def walk(ts) -> None:
+            for t in ts or []:
+                tid = (t.get("tabProperties") or {}).get("tabId")
+                bodies.append((tid, ((t.get("documentTab") or {}).get("body") or {}).get("content") or []))
+                walk(t.get("childTabs"))
+        walk(doc["tabs"])
+    elif isinstance(doc.get("body"), dict):
+        bodies.append((None, doc["body"].get("content") or []))
+    return doc.get("documentId"), doc.get("revisionId"), bodies
+
+
+@dataclass
+class _Piece:
+    """One paragraph as spine_lines sees it, and the Docs element it sits in."""
+    text: str          # normalized; may be ""
+    elem: int          # index into the flat element list
+    first: bool        # the first piece of its element
+
+
+def removal_plan(page_raw: str, moving: list[Line], folded: str) -> dict:
+    """The Docs batchUpdate that takes the moved blocks off the page by position
+    and appends the FOLDED line, or FoldRefused saying why not.
+
+    page_raw must be read_doc's JSON of the page (it carries the positions and
+    the revision). Every block must sit in whole top-level paragraphs of one
+    tab, with nothing else inside its range, and must read back exactly as the
+    block that was verified."""
+    try:
+        data = json.loads(page_raw.lstrip())
+    except ValueError:
+        raise FoldRefused("removal needs the page as read_doc's JSON (positions and revision); "
+                          "a text export has neither")
+    doc_id, rev, bodies = _doc_bodies(data)
+    if not bodies:
+        raise FoldRefused("no document body found in the JSON")
+    if not rev:
+        raise FoldRefused("the JSON has no revisionId, so the removal can't be pinned to what was read")
+
+    # Every element in page_text's order, flattened, with what spine_lines would read from it.
+    elems: list[dict] = []
+    pieces: list[_Piece] = []
+    seen_end: list[int] = []
+
+    def add(tab: Optional[str], content: list, in_table: bool) -> None:
+        for e in content:
+            if not isinstance(e, dict):
+                continue
+            k = len(elems)
+            if "paragraph" in e:
+                text = "".join(r.get("textRun", {}).get("content", "")
+                               for r in e["paragraph"].get("elements", []))
+                elems.append({"tab": tab, "kind": "table-paragraph" if in_table else "paragraph",
+                              "start": e.get("startIndex"), "end": e.get("endIndex"), "text": text})
+                if seen_end:
+                    continue                    # below the end mark: not part of the log
+                read = text
+                if END_MARK in read:            # spine_lines reads up to the mark
+                    read = read[: read.find(END_MARK)]
+                    seen_end.append(k)
+                elif read.endswith("\n"):
+                    read = read[:-1]            # the paragraph's own newline
+                parts = _ESC.sub(r"\1", read).replace("\\n", "\n").split("\n")
+                for j, part in enumerate(parts):
+                    pieces.append(_Piece(normalize(part), k, j == 0))
+            elif "table" in e:
+                elems.append({"tab": tab, "kind": "table", "start": e.get("startIndex"), "end": e.get("endIndex")})
+                for row in e["table"].get("tableRows", []):
+                    for cell in row.get("tableCells", []):
+                        add(tab, cell.get("content", []), True)
+            else:
+                elems.append({"tab": tab, "kind": next(iter(e.keys() - {"startIndex", "endIndex"}), "other"),
+                              "start": e.get("startIndex"), "end": e.get("endIndex")})
+
+    for tab, content in bodies:
+        add(tab, content, False)
+
+    marks = [i for i, el in enumerate(elems) if END_MARK in el.get("text", "")]
+    total_marks = sum(el.get("text", "").count(END_MARK) for el in elems)
+    if total_marks != 1:
+        raise FoldRefused(f"the end mark appears {total_marks} times; it must appear exactly once")
+    end_elem = marks[0]
+
+    # Read the blocks again, keeping which elements each one covers.
+    blocks: list[dict] = []
+    for pc in pieces:
+        if _LINE.match(pc.text):
+            blocks.append({"paras": [pc.text], "elems": [pc.elem], "first_ok": pc.first})
+        elif blocks and pc.text:
+            blocks[-1]["paras"].append(pc.text)
+            blocks[-1]["elems"].append(pc.elem)
+    if [b["paras"] for b in blocks] != [[ln.text, *ln.body] for ln in spine_lines(page_raw)]:
+        raise FoldRefused("reading the JSON by position doesn't agree with the spine reader; "
+                          "nothing is removed")
+
+    owner: dict[int, set] = {}
+    for bi, b in enumerate(blocks):
+        for k in b["elems"]:
+            owner.setdefault(k, set()).add(bi)
+
+    ranges: list[dict] = []
+    for ln in moving:
+        if not (0 <= ln.n < len(blocks)) or blocks[ln.n]["paras"] != [ln.text, *ln.body]:
+            raise FoldRefused(f"the page no longer has this block as verified: {_clip(ln.text)}")
+        b = blocks[ln.n]
+        lo, hi = b["elems"][0], b["elems"][-1]
+        if not b["first_ok"]:
+            raise FoldRefused(f"the line starts partway through a paragraph: {_clip(ln.text)}")
+        span = elems[lo:hi + 1]
+        if any(el["kind"] != "paragraph" for el in span):
+            raise FoldRefused(f"a table or other element sits inside the block: {_clip(ln.text)}")
+        if len({el["tab"] for el in span}) != 1:
+            raise FoldRefused(f"the block runs across tabs: {_clip(ln.text)}")
+        for k in range(lo, hi + 1):
+            if owner.get(k, {ln.n}) != {ln.n}:
+                raise FoldRefused(f"a paragraph of the block also holds another line's text: {_clip(ln.text)}")
+            if k >= end_elem:
+                raise FoldRefused(f"the block reaches the end mark: {_clip(ln.text)}")
+        nxt = elems[hi + 1] if hi + 1 < len(elems) else None
+        if nxt is None or nxt["kind"] != "paragraph" or nxt["tab"] != span[0]["tab"]:
+            raise FoldRefused(f"the block isn't followed by a paragraph, so Docs can't delete it cleanly: "
+                              f"{_clip(ln.text)}")
+        start, end = span[0]["start"], span[-1]["end"]
+        if not isinstance(start, int) or not isinstance(end, int) or not start < end:
+            raise FoldRefused(f"the JSON has no positions for the block: {_clip(ln.text)}")
+        if any(not (isinstance(el["start"], int) and isinstance(el["end"], int)) for el in span) or \
+                any(span[i]["end"] != span[i + 1]["start"] for i in range(len(span) - 1)):
+            raise FoldRefused(f"the block's paragraphs aren't one unbroken range: {_clip(ln.text)}")
+        ranges.append({"start": start, "end": end, "tab": span[0]["tab"], "line": ln.text,
+                       "paragraphs": len(b["paras"])})
+
+    ranges.sort(key=lambda r: (r["tab"] or "", r["start"]))
+    for a, b in zip(ranges, ranges[1:]):
+        if a["tab"] == b["tab"] and b["start"] < a["end"]:
+            raise FoldRefused("two blocks overlap")
+
+    def rng(r: dict) -> dict:
+        out = {"startIndex": r["start"], "endIndex": r["end"]}
+        if r["tab"]:
+            out["tabId"] = r["tab"]
+        return out
+
+    requests: list[dict] = [{"deleteContentRange": {"range": rng(r)}}
+                            for r in sorted(ranges, key=lambda r: r["start"], reverse=True)]
+    end_tab = elems[end_elem]["tab"]
+    rep: dict = {"containsText": {"text": END_MARK, "matchCase": True},
+                 "replaceText": folded + "\n" + END_MARK}
+    if end_tab:
+        rep["tabsCriteria"] = {"tabIds": [end_tab]}
+    requests.append({"replaceAllText": rep})
+    return {"documentId": doc_id, "requests": requests,
+            "writeControl": {"requiredRevisionId": rev}, "ranges": ranges}
 
 
 def fold(lines: list[Line], month: str, archive_raw: Optional[str], who: str,
          now: dt.datetime, archive_name: str, page_raw: Optional[str] = None) -> dict:
     """Last month's lines, each with the paragraphs under it.
 
-    `missing`: moved lines with any part not yet in the archive.
-    `shared`: paragraphs that also appear elsewhere on the page. Removing those by
-    their text (replaceAllText) would remove the other copies too, so they must be
-    removed by position or left in place."""
+    `verified`: with an archive, True only if it holds the moved blocks exactly
+    (verify_copy); `problems` says why not.
+    `missing`: moved lines with any part not in the archive at all (a looser view,
+    kept for the report; it is not what decides safety).
+    `shared`: paragraphs that also appear elsewhere on the page. They show why
+    removal goes by position: replaceAllText would remove the other copies too."""
     moving = [ln for ln in lines if ln.date.startswith(month + "-")]
     missing = None
+    verified = None
+    problems: list[str] = []
     if archive_raw is not None:
         have = set(_paras(archive_raw))
         missing = [ln for ln in moving if any(p not in have for p in [ln.text, *ln.body])]
+        problems = verify_copy(moving, archive_raw)
+        verified = not problems
     shared: list[str] = []
     if page_raw is not None:
         on_page: dict[str, int] = {}
@@ -281,10 +532,11 @@ def fold(lines: list[Line], month: str, archive_raw: Optional[str], who: str,
     counts = ", ".join(f"{k} {v}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1]))
     nbody = sum(len(ln.body) for ln in moving)
     under = f" and {nbody} paragraphs under them" if nbody else ""
-    folded = (f"FOLDED | {now:%Y-%m-%d %H:%M} | {who} | \u27e6\u03a3\u27e7 {month}: {len(moving)} lines{under} "
+    folded = (f"FOLDED | {now:%Y-%m-%d %H:%M} | {who} | ⟦Σ⟧ {month}: {len(moving)} lines{under} "
               f"({counts or 'none'}) moved to {archive_name}, word for word; nothing erased | "
               f"next: read the archive for anything older than this line")
-    return {"moving": moving, "missing": missing, "shared": shared, "folded": folded}
+    return {"moving": moving, "missing": missing, "shared": shared, "folded": folded,
+            "verified": verified, "problems": problems, "source_sha": source_sha(moving)}
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -307,6 +559,10 @@ def main(argv: Optional[list[str]] = None) -> int:
             p.add_argument("--month", required=True, help="YYYY-MM")
             p.add_argument("--archive", help="the archive doc, saved to a file, to check the copy")
             p.add_argument("--archive-name", default="ZERO NODE \u00b7 seam log archive")
+            p.add_argument("--plan-removal", metavar="OUT",
+                           help="with --archive and the page as read_doc's JSON: write the Docs batchUpdate "
+                                "(requests and writeControl) that removes the verified blocks by position "
+                                "and appends the FOLDED line; written only when every check passes")
     a = ap.parse_args(argv)
     page_raw = Path(a.page).read_text(encoding="utf-8")
     lines = spine_lines(page_raw)
@@ -344,19 +600,40 @@ def main(argv: Optional[list[str]] = None) -> int:
             print(ln.text)
             for p in ln.body:
                 print(p)
-        if r["missing"] is not None:
-            print(f"Missing from the archive: {len(r['missing'])}"
-                  + (". Copy them before removing anything." if r["missing"] else ". Safe to remove from the page."))
-            for ln in r["missing"]:
-                print("  " + ln.short())
         if r["shared"]:
-            print(f"Also elsewhere on the page, so don't remove these by their text (that would remove "
-                  f"the other copies too); remove them by position, or leave them: {len(r['shared'])}")
+            print(f"Also elsewhere on the page, so don't remove these by their text (the removal plan "
+                  f"goes by position): {len(r['shared'])}")
             for p in r["shared"]:
-                print("  " + (p if len(p) <= 110 else p[:109] + "…"))
+                print("  " + _clip(p, 110))
         print("FOLDED line:")
         print(r["folded"])
-        return 1 if r["missing"] else 0
+        if a.plan_removal and arch is None:
+            print("NOT SAFE to remove: --plan-removal needs --archive. Remove nothing.")
+            return 1
+        if arch is None:
+            return 0
+        if not r["verified"]:
+            print("NOT SAFE to remove from the page: the archive is not an exact copy. Remove nothing.")
+            for prob in r["problems"]:
+                print("  - " + prob)
+            return 1
+        print(f"Archive copy verified: {len(r['moving'])} lines and {nbody} paragraphs, in page order, "
+              f"every repeat. Source sha256 {r['source_sha'][:16]}")
+        if not a.plan_removal:
+            print("To remove them, run again with the page as read_doc's JSON and --plan-removal OUT. "
+                  "Never remove by text.")
+            return 0
+        try:
+            plan = removal_plan(page_raw, r["moving"], r["folded"])
+        except FoldRefused as e:
+            print(f"NOT SAFE to remove from the page: {e}. Remove nothing.")
+            return 1
+        out = {k: plan[k] for k in ("documentId", "requests", "writeControl")}
+        Path(a.plan_removal).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Safe to remove from the page, by position only: send {a.plan_removal} as one update_doc "
+              f"call (its requests and writeControl, unchanged). {len(plan['ranges'])} block(s), then the "
+              f"FOLDED line. If Docs refuses it, the page changed since it was read: leave it.")
+        return 0
     return 0
 
 
