@@ -141,9 +141,10 @@
   {
     "id": "save_e3531982c398",
     "time": "2026-12-12T17:46:57",
-    "pings_passed": 1,
+    "pings_passed": 2,
     "passed_by": [
-      "evt_95185e03a9"
+      "evt_95185e03a9",
+      "evt_e997216085"
     ],
     "working": false,
     "prev_working": null,
