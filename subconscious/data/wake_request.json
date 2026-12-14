@@ -4,14 +4,20 @@
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2026-12-12T17:46:57 (interactive commit (heartbeat: thread moved after Hermit Crab pilot 1 results))",
+   "detail": "a new sign at 2026-12-13T10:11:14 (interactive commit (spine: the fold's archive check is ordered, and removal goes))",
    "label": "GUESS"
+  },
+  {
+   "reason": "curiosity",
+   "what": "inbox_notes",
+   "detail": "1 new note(s) in the keeper's inbox",
+   "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
  "deliver_after": "2026-12-13T07:00:00",
- "updated": "2026-12-13T03:32:59",
+ "updated": "2026-12-13T19:07:42",
  "mood": "calm",
  "felt_sense": "nothing feels funky",
  "bias": {
@@ -23,7 +29,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 51.9803,
+    "value": 55.0,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -53,7 +59,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 6.7286,
+    "value": 22.3072,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -73,7 +79,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.407,
+    "value": 1.0561,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_e3531982c398",
@@ -83,17 +89,17 @@
    },
    {
     "name": "hours_since_host",
-    "value": 9.7672,
+    "value": 8.9411,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (heartbeat: thread moved after Hermit Crab pilot 1 results)",
+    "source": "interactive commit (spine: the fold's archive check is ordered, and removal goes)",
     "note": "",
     "kind": "interest",
     "context": ""
    },
    {
     "name": "inbox_notes",
-    "value": 4.0,
+    "value": 5.0,
     "unit": "notes",
     "label": "BODY",
     "source": "keeper/inbox/",
@@ -118,10 +124,10 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 9.7672,
+    "value": 8.9411,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (heartbeat: thread moved after Hermit Crab pilot 1 results)",
+    "source": "interactive commit (spine: the fold's archive check is ordered, and removal goes)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
