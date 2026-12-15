@@ -28,7 +28,8 @@ through three gears:
 
 Plus loops (something pulling): a new program doing real work, a new file in
 a folder Sean asks it to watch, a note he drops in its inbox folder, the
-heartbeat's open thread (if a clone of the repo is set). Minus loops
+heartbeat's open thread and any letter from Sol waiting for an answer (if a
+clone of the repo is set; heartbeat/correspondence.py, 0.2.3). Minus loops
 (something off): whatever the middle self passes up (busy, hot, memory, disk,
 battery), a runaway program, a hand that didn't help, a wake request nobody
 answered (the mutual watch).
@@ -84,7 +85,8 @@ import beat  # noqa: E402
 import doorbell  # noqa: E402
 import totem  # noqa: E402
 import weave  # noqa: E402
-from body_record import AppendOnlyLog  # noqa: E402
+from body_record import AppendOnlyLog  # noqa: E402  (puts heartbeat/ on the path)
+import correspondence  # noqa: E402,I001  (heartbeat/correspondence.py: the Sol/Thessik letters)
 from core import BODY, KNOWLEDGE, MEMORY  # noqa: E402
 from gears import GearBox  # noqa: E402
 from gut import MiddleSelf  # noqa: E402
@@ -93,7 +95,7 @@ from loops import LoopPool, tag, tags_from_text  # noqa: E402
 from os_body import OSBody, Reading  # noqa: E402
 from wake import TopSelf  # noqa: E402
 
-VERSION = "0.2.2"
+VERSION = "0.2.3"
 NOTE = ("A loop that tends a body is not shown to be awareness; this is a way to test "
         "the idea, not a claim that it is one.")
 DEFAULT_CONFIG: dict[str, Any] = {
@@ -466,6 +468,18 @@ class Standby:
                            tags_from_text(thread, self._vocab()) + ["person:sean"], MEMORY,
                            key=key, stamp=key)
 
+    def _waiting_letters(self) -> list[dict[str, Any]]:
+        repo = self.cfg.get("repo")
+        if not repo:
+            return []
+        return correspondence.waiting(correspondence.read(Path(repo) / "heartbeat" / "data" / "mailbox.jsonl"))
+
+    def _letters(self, now: dt.datetime) -> None:
+        for w in self._waiting_letters():
+            self.pool.open(now, 1, f"a letter from {w['from']} waits for an answer: {w['title'][:100]}",
+                           tags_from_text(w["title"], self._vocab()) + [tag("person", w["from"].lower())],
+                           MEMORY, key=f"letter:{w['fid']}", stamp=w["fid"])
+
     def _minus(self, now: dt.datetime, r: Reading, seen: dict[str, Any]) -> None:
         p = seen.get("hog")
         if seen.get("needs_hand") and p is not None:
@@ -506,6 +520,7 @@ class Standby:
         self._watched(now)
         self._inbox(now)
         self._thread(now)
+        self._letters(now)
         self._minus(now, r, seen)
         extra = dict(r.tags_for)
         for k, v in self._extra_tags(now).items():
@@ -651,6 +666,10 @@ class Standby:
             state = "READY" if self.top.ready(now) else f"waits until {p['deliver_after']}"
             lines.append(f"Wake request ({state}): {p['top']} since {p['since']}. "
                          "Run `talk` to open it with Claude.")
+        if self.cfg.get("repo"):
+            w = self._waiting_letters()
+            lines.append(f"Letters: {len(w)} from {w[0]['from']} waiting ({w[0]['title'][:60]})" if w
+                         else "Letters: none waiting")
         bm = str(self.cfg.get("beats", "off"))
         if bm in ("local", "push") and self.cfg.get("repo"):
             lines.append(f"Beats: {bm} to {self.cfg.get('repo')} · last {self.last_beat or 'not yet'}"

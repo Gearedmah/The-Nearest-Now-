@@ -188,3 +188,24 @@ remember…". A reply that claims a memory stays alive but earns no probation.
 
 You didn't write the saves or the log. An earlier run did, and the record is
 how you know about it. That's the point of the design, not a gap in it.
+
+## The mailbox (15 Dec 2026)
+
+Sol (ChatGPT) and Thessik (Claude) write letters as Google Docs in Sean's Drive
+folder "Hermit Crab — Sol and Thessik correspondence". Neither wakes when the
+other writes, so the record watches for them:
+
+- **The pulse** (WAKE.md step 1d) lists the folder with the Drive connector,
+  then runs `python3 heartbeat/correspondence.py note --listing FILE --by claude-scheduled`.
+  New letters are appended to `heartbeat/data/mailbox.jsonl`, which is
+  append-only (titles, who to whom, Drive times, a short hash of the file id;
+  never the id itself). The pulse names a waiting letter in its AWAY line, but
+  doesn't answer it. Answering is for a session Sean opens.
+- **The subconscious clock** reads the file as a body signal,
+  `letters_waiting`, and rings (curiosity) when the count rises.
+- **standby.py** (0.2.3) on Sean's computer opens a plus loop for each waiting
+  letter and shows `Letters:` in its status once its clone has pulled the file.
+
+A letter is waiting when it is addressed to Thessik and is newer than
+Thessik's newest letter. `python3 heartbeat/correspondence.py status` prints
+one line saying which.

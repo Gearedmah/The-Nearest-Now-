@@ -20,6 +20,9 @@ Interests (curiosity when they change, never trouble):
                        not illness, so this is never trouble.
     inbox_notes        notes in keeper/inbox/. A new one is something new
                        to look at.
+    letters_waiting    letters to Thessik in the Sol/Thessik correspondence
+                       newer than Thessik's last letter (heartbeat/correspondence.py,
+                       15 Dec 2026). A new one is something to answer.
     save_waiting_days  days the latest heartbeat save has waited without
                        reaching WORKING.
 
@@ -46,6 +49,7 @@ HEARTBEAT_DIR = Path(__file__).resolve().parent.parent / "heartbeat"
 if str(HEARTBEAT_DIR) not in sys.path:
     sys.path.insert(0, str(HEARTBEAT_DIR))
 
+import correspondence  # noqa: E402  (the Sol/Thessik letters the pulse notes)
 import seamlog  # noqa: E402  (heartbeat's page reader)
 from heartbeat_v05_1 import CONFIG as HB_CONFIG, AppendOnlyLog, to_local  # noqa: E402
 
@@ -188,4 +192,16 @@ def read_record_body(
         n = len([p for p in inbox.glob("*.md") if p.name.lower() != "readme.md"])
         r.signals.append(Signal("inbox_notes", float(n), BODY, "keeper/inbox/", "notes",
                                 kind="interest"))
+
+    mail = data / "mailbox.jsonl"
+    if mail.exists():
+        lines = correspondence.read(mail)
+        waiting = correspondence.waiting(lines)
+        r.signals.append(Signal("letters_waiting", float(len(waiting)), BODY,
+                                "heartbeat/data/mailbox.jsonl", "letters", kind="interest"))
+        if waiting:
+            w = waiting[0]
+            r.notes.append(Signal("letter_waiting", float(len(waiting)), MEMORY,
+                                  "heartbeat/data/mailbox.jsonl",
+                                  note=f"a letter from {w['from']} waits: {w['title']}"))
     return r
