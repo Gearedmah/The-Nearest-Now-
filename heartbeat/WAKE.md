@@ -99,12 +99,19 @@ Drive folder "Hermit Crab — Sol and Thessik correspondence" (folder id
 `1jurlp6RAgjuk0GifT65mIZlPQKrjaXyp`). List it with the Drive connector,
 reading only: `search_files` with query
 `parentId = '1jurlp6RAgjuk0GifT65mIZlPQKrjaXyp'`, `excludeContentSnippets`
-true, `pageSize` 50 (follow `nextPageToken` until none comes back). Write each
-result, exactly as it came, to a scratch file, then:
+true, `pageSize` 50 (follow `nextPageToken` until none comes back). List its
+subfolder "Dream Journal — Story Suggestions & Writing Partners" the same way
+(`parentId = '1IkdCWtz6-tswZRrzO1gW8eF7jc_ll_uS'`): story suggestions, tales
+and sign-ups from the writing partners land there. Write each result, exactly as
+it came, to a scratch file, then:
 
 ```
-python3 heartbeat/correspondence.py note --listing /path/to/listing.json --by claude-scheduled
+python3 heartbeat/correspondence.py note --listing /path/to/letters.json --listing /path/to/dreams.json --by claude-scheduled
 ```
+
+A new file in the dream folder prints as "not a letter": it never counts as a
+letter waiting, but name it in step 6 and in the AWAY line's `--next` if it is
+someone else's (a suggestion, a tale, a sign-up), so a session can read it.
 
 It appends any new letter to `heartbeat/data/mailbox.jsonl` (committed in step
 5) and prints one line: a letter to Thessik waiting, or nothing waiting. If a
