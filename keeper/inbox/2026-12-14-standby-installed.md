@@ -41,3 +41,14 @@ wake request; totem holds (291 seals in an unbroken chain, sealed on his
 computer). This supersedes the correction above: standby.py is running from
 the clone. Seen as text he pasted, not read by a session on that computer.
 Open: the disk is at 95% of its 99% hard limit; told Sean.
+
+## Its own beat (15 Dec 2026, 14:08 and 14:12 ET)
+
+Step 2 built (commit 6cb2cda, standby v0.2.2, beat.py). Sean turned beats on
+from the clone. Two beats are now in the record, written and pushed by the
+standby on his computer itself (author "Nearest Now standby"): 9a42e7e (a test
+beat, "now") and 1651b61 (the restarted service's first, pid 2064). `beat.py
+report` checks both signatures against key c85115f30cb1, the same key his
+status shows for its totem. This is the first line in the record that came
+from his computer rather than from his word. It shows the computer was on and
+the standby ran, not that Sean was there.
