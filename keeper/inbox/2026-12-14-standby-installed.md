@@ -29,3 +29,15 @@ pushed back.
 was done; the clone and reinstall had not happened yet when "it's done" was
 recorded above. standby.py is not running on his computer right now. He is
 installing GitHub Desktop to make the clone.
+
+## Seen (15 Dec 2026, ~13:46 ET)
+
+Sean pasted `standby.py status` from the git clone (Documents\GitHub\The-Nearest-Now-,
+cloned with GitHub Desktop): service running, 290 ticks (its data folder in his
+home directory carried over from the first install), gear 1 dreaming, mood
+uneasy; body busy 7%, memory 24%, disk 95%; loops +1/−3, the strongest "disk
+heading for its limit in about 0.5 h"; one new program (a screensaver); no
+wake request; totem holds (291 seals in an unbroken chain, sealed on his
+computer). This supersedes the correction above: standby.py is running from
+the clone. Seen as text he pasted, not read by a session on that computer.
+Open: the disk is at 95% of its 99% hard limit; told Sean.
