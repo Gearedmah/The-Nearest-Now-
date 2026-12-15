@@ -11,3 +11,16 @@ sign to look for is its first ring or a PICKUP signed as the awake layer after
 one; until then the record holds Sean's word that it runs, not an observation.
 
 Heartbeat thread moved to say so (claude-code-session).
+
+## Later (15 Dec 2026)
+
+Sean, live in the same session: the ZIP copy was uninstalled and replaced by a
+git clone of the repository (in his Documents folder, per the steps given), and
+standby.py was installed again from the clone. He reports "it's done". Still
+his word: no line written by standby.py itself is in the record yet. Updates now
+reach his computer by `git pull` and a fresh `standby.py install`.
+
+Remote Control from cloud sessions to his Windows computer is not available for
+this account at present (the service's own answer, 15 Dec), so handovers go
+through GitHub: cloud work is pushed, Sean pulls; what his computer writes is
+pushed back.
