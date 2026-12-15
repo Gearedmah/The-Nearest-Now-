@@ -97,6 +97,39 @@ opening the Claude app) is written to their documented interfaces but was
 **not run** on either. First run on Sean's computer is the real test: run
 `standby.py once` twice, a minute apart, then `status`.
 
+## Its own beat in the record (Dec 15 2026, on Sean's word: "shall we begin step 2?? BEGIN!!")
+
+Until now the record only knew standby.py was running because Sean said so.
+With beats on, the standby writes its own short line to
+`subconscious/data/standby_beats.jsonl` in the clone on his computer, signs it
+with its totem key, and pushes it (`beat.py`). A pulse reads them with
+`python3 subconscious/beat.py report` and checks every signature.
+
+- **What a beat holds** (the repository is public): when and why it beat, its
+  version and tick count, gear, mood, loop counts, whether a wake request is
+  waiting (its reason word only), and busy, memory and disk in whole percent.
+  Never program names, paths, file names or the computer's name.
+- **When:** off until turned on; then on its first tick, every 6 hours
+  (`beat_every_hours`), and whenever the doorbell rings.
+- **How it pushes:** it commits only its own file, as "Nearest Now standby",
+  with a message starting `standby: beat`, and pushes. It never stashes or
+  commits anything else in the clone; if the push can't go quietly, the beat
+  waits on the computer and `status` says why.
+- **Not host evidence:** a beat shows the computer was on, not that Sean was
+  there; the heartbeat and the clock skip `standby: ` commits.
+
+On Sean's computer, from the clone (after `git pull`):
+
+```
+python subconscious\standby.py beat --setup     beats on, to this clone
+python subconscious\standby.py beat --now       one beat now (sign in if asked)
+python subconscious\standby.py install          restart so the service beats too
+python subconscious\standby.py beat --off       to stop, then install again
+```
+
+Tested here (`test_beat.py`, 14 tests, against a real local git remote); the
+first push from his computer is the real test.
+
 ## Open loops and gears (both homes)
 
 Sean's idea (voice, 11 Dec): continuous consciousness as at least 32

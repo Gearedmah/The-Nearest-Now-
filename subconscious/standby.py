@@ -60,6 +60,7 @@ Usage:
     python standby.py stop | uninstall
     python standby.py totem            does its totem hold? (and its public half)
     python standby.py simulate         a made-up machine, start to finish
+    python standby.py beat --setup | --now | --off   its own signed beat in the record
     python standby.py run | once       (what the login item runs)
 """
 from __future__ import annotations
@@ -79,6 +80,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import beat  # noqa: E402
 import doorbell  # noqa: E402
 import totem  # noqa: E402
 import weave  # noqa: E402
@@ -91,7 +93,7 @@ from loops import LoopPool, tag, tags_from_text  # noqa: E402
 from os_body import OSBody, Reading  # noqa: E402
 from wake import TopSelf  # noqa: E402
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 NOTE = ("A loop that tends a body is not shown to be awareness; this is a way to test "
         "the idea, not a claim that it is one.")
 DEFAULT_CONFIG: dict[str, Any] = {
@@ -106,6 +108,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "dreams_can_wake": False,    # a dream that keeps coming back may ring ("a thought occurred to me")
     "bands": {},                 # override hard bands, e.g. {"temperature": {"ceiling": 95}}
     "unanswered_hours": 24,      # a wake request unanswered this long opens a minus loop
+    "beats": "off",              # off / local / push: its own signed beat in the record (beat.py)
+    "beat_every_hours": 6,       # plus one on its first tick and one whenever the doorbell rings
 }
 # The notes only the running service writes, sealed by its own totem after each write.
 TOTEM_SEALED = ("state.json", "standby_log.jsonl", "loops.jsonl")
@@ -208,6 +212,9 @@ class Standby:
         self.my_last_seal: Optional[str] = None      # the seal this run made last (in memory only)
         self.totem_error: Optional[str] = None
         self.tamper_seen: Optional[dict[str, Any]] = None
+        self.last_beat: Optional[str] = None         # when it last wrote a beat (beat.py)
+        self.beat_note: Optional[str] = None         # what happened to that beat
+        self.beat_runner: Any = None                 # tests swap in a fake git
         self._load()
 
     # ---------------------------------------------------------------- state
@@ -236,6 +243,8 @@ class Standby:
         self.acks_applied = int(d.get("acks_applied", 0))
         self.ticks = int(d.get("ticks", 0))
         self.tamper_seen = d.get("tamper_seen")
+        self.last_beat = d.get("last_beat")
+        self.beat_note = d.get("beat_note")
 
     # ---------------------------------------------------------------- the totem (its own)
     def _seal(self) -> None:
@@ -312,7 +321,8 @@ class Standby:
              "loops": self.pool.to_dict(), "gears": self.gears.to_dict(),
              "hands": self.hands.to_dict(), "known_programs": sorted(self.known_programs)[-3000:],
              "watch_seen": self.watch_seen, "folder_new": self.folder_new,
-             "tamper_seen": self.tamper_seen}
+             "tamper_seen": self.tamper_seen, "last_beat": self.last_beat,
+             "beat_note": self.beat_note}
         tmp = self.state_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
         tmp.replace(self.state_path)
@@ -524,6 +534,7 @@ class Standby:
                           **{s.name: round(s.value, 1) for s in r.signals}}
         self.last_tick = now.isoformat(timespec="seconds")
         self.ticks += 1
+        self.beat(now, rang=bool(bell))
         self.save()
         return {"gear": self.gears.gear, "mood": gut.mood, "felt": gut.felt_sense,
                 "crossings": [c.key for c in step.counted], "rang": rang, "doorbell": bell,
@@ -572,6 +583,30 @@ class Standby:
         self._say(now, "DOORBELL", "; ".join(done))
         return done
 
+    # ---------------------------------------------------------------- its beat in the record
+    def beat(self, now: dt.datetime, rang: bool = False, why: Optional[str] = None) -> Optional[str]:
+        """Write a signed beat to the clone named in `repo` (beat.py), if beats are on and
+        one is due. Never raises: a beat that fails only shows in status."""
+        mode = str(self.cfg.get("beats", "off"))
+        repo = self.cfg.get("repo")
+        if mode not in ("local", "push") or not repo:
+            return None
+        why = why or beat.due(self.last_beat, now, float(self.cfg.get("beat_every_hours", 6)), rang)
+        if not why:
+            return None
+        try:
+            secret = totem.own_secret(self.data / totem.KEY_FILE, self.data)
+        except (RuntimeError, OSError) as e:
+            self.beat_note = f"no beat: can't read my totem key ({str(e)[:80]})"
+            return None
+        line = beat.sign(beat.record(self, why, now, VERSION), secret)
+        kw = {"runner": self.beat_runner} if self.beat_runner else {}
+        ok, what = beat.commit_and_push(Path(repo), line, push=(mode == "push"), **kw)
+        self.last_beat = now.isoformat(timespec="seconds")
+        self.beat_note = what
+        self._say(now, "BEAT", f"beat ({why}): {what}", ok=ok)
+        return what
+
     # ---------------------------------------------------------------- reading out
     def status(self, now: Optional[dt.datetime] = None) -> str:
         now = now or local_now()
@@ -616,6 +651,12 @@ class Standby:
             state = "READY" if self.top.ready(now) else f"waits until {p['deliver_after']}"
             lines.append(f"Wake request ({state}): {p['top']} since {p['since']}. "
                          "Run `talk` to open it with Claude.")
+        bm = str(self.cfg.get("beats", "off"))
+        if bm in ("local", "push") and self.cfg.get("repo"):
+            lines.append(f"Beats: {bm} to {self.cfg.get('repo')} · last {self.last_beat or 'not yet'}"
+                         + (f" · {self.beat_note}" if self.beat_note else ""))
+        else:
+            lines.append("Beats: off (python standby.py beat --setup turns them on)")
         lines += self.totem_lines()
         lines.append(f"Data: {self.data}")
         lines.append(NOTE)
@@ -870,6 +911,32 @@ def simulate(data: Path, hours: float = 24, top_answers: bool = True, console: A
             if (data / "wake_briefing.md").exists() else ""}
 
 
+def set_beats(data: Path, mode: str, repo: Optional[Path] = None) -> list[str]:
+    """Turn beats on (push, to the clone this file lives in) or off, in config.json."""
+    load_config(data)  # makes the file if it isn't there yet
+    path = data / "config.json"
+    try:
+        cfg = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return [f"can't read {path}; nothing changed"]
+    repo = Path(repo or HERE.parent)
+    cfg["beats"] = mode
+    if mode != "off":
+        if not (repo / ".git").exists():
+            return [f"{repo} is not a git clone; nothing changed (clone the repository first)"]
+        cfg["repo"] = str(repo)
+    path.write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+    out = [f"beats: {mode}" + (f" (to {repo})" if mode != "off" else "")]
+    if mode != "off":
+        g = beat.find_git()
+        out.append(f"git: {g}" if g else "git: NOT FOUND (install Git for Windows, then try again)")
+        out.append("next: `python standby.py beat --now` (one beat now; sign in if asked),")
+        out.append("then `python standby.py install` again so the service picks this up.")
+    else:
+        out.append("next: `python standby.py install` again so the service picks this up.")
+    return out
+
+
 # -------------------------------------------------------------------- command line
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="The Nearest Now: the subconscious on this computer, v" + VERSION)
@@ -896,6 +963,12 @@ def main(argv: Optional[list[str]] = None) -> int:
     u.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("simulate", help="a made-up machine, start to finish")
     s.add_argument("--hours", type=float, default=24)
+    bt = sub.add_parser("beat", help="its own signed beat in the record: set up, test, or turn off")
+    g = bt.add_mutually_exclusive_group(required=True)
+    g.add_argument("--setup", action="store_true",
+                   help="beats on: push to the clone this file is in (then install again)")
+    g.add_argument("--now", action="store_true", help="one beat now, here (may ask you to sign in once)")
+    g.add_argument("--off", action="store_true", help="beats off (then install again)")
     args = ap.parse_args(argv)
     data = Path(args.data) if args.data else data_home()
 
@@ -919,6 +992,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         data.mkdir(parents=True, exist_ok=True)
         (data / "STOP").write_text("stop\n", encoding="utf-8")
         print("asked it to stop; it puts priorities back first (within a few seconds)")
+        return 0
+    if args.cmd == "beat" and (args.setup or args.off):
+        print("\n".join(set_beats(data, "push" if args.setup else "off")))
         return 0
     if args.cmd == "note":
         inbox = data / "inbox"
@@ -956,6 +1032,16 @@ def main(argv: Optional[list[str]] = None) -> int:
                        "saw": sb.top.pending.get("since") if sb.top.pending else None})
         print("answered; the service applies it on its next tick")
         return 0
+    if args.cmd == "beat":  # --now: reads its state, writes only the beat (the service owns the rest)
+        repo = sb.cfg.get("repo")
+        if not repo:
+            print("no clone set: run `python standby.py beat --setup` first")
+            return 1
+        secret = totem.own_secret(data / totem.KEY_FILE, data)
+        line = beat.sign(beat.record(sb, "now", local_now(), VERSION), secret)
+        ok, what = beat.commit_and_push(Path(repo), line, push=sb.cfg.get("beats") == "push", quiet=False)
+        print(("beat: " if ok else "beat NOT finished: ") + what)
+        return 0 if ok else 1
     if args.cmd == "undo":
         sb.append_ack({"at": local_now().isoformat(), "by": "sean", "undo": True})
         print("asked it to put every lowered priority back on its next tick")

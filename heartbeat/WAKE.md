@@ -43,7 +43,20 @@ chain, a vital sign near its limit), look at that first and say so in step 6.
 Let the mood set the pace of the run: calm means free, uneasy means look at
 the odd thing first, unwell means keep it short and tend the body.
 
-Then answer it, whatever it said (the pulse is its daily check-in):
+Then read the standby on Sean's computer, if it has left beats (since 15 Dec
+2026; its own signed lines, pushed from there):
+
+```
+python3 subconscious/beat.py report
+```
+
+It says how many beats are in the record, whether each one's signature checks,
+and what the newest says (when, gear, mood, loops, three body numbers). A beat
+shows his computer was on and its standby ran, not that Sean was there, so it
+is never host evidence. Mention the newest beat in step 6; if a beat doesn't
+check, or a second key signed one, say so.
+
+Then answer the clock, whatever it said (the pulse is its daily check-in):
 
 ```
 python3 subconscious/subconscious.py ack --by claude-scheduled
@@ -99,7 +112,7 @@ Check all of these, every pulse:
 - **Commits from interactive sessions.** Sessions he works in leave commits;
   scheduled runs leave only pulse, keeper-entry and subconscious-clock commits.
   This prints the newest commit that isn't from a scheduled run, on any branch:
-  `git fetch -q origin && git log --all -1 --format='%cI %s' --invert-grep --grep='^heartbeat: pulse' --grep='^keeper: fallback entry' --grep='^keeper: patterns 20' --grep='^subconscious: '`
+  `git fetch -q origin && git log --all -1 --format='%cI %s' --invert-grep --grep='^heartbeat: pulse' --grep='^keeper: fallback entry' --grep='^keeper: patterns 20' --grep='^subconscious: ' --grep='^standby: '`
 - **A new note in `keeper/inbox/`** (its commit time counts).
 - If your run has them: `list_sessions` with `mine: true`, the newest
   `updated_at` of a session he worked in. Skip the session you are running in
