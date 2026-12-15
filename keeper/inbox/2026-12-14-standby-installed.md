@@ -24,3 +24,8 @@ Remote Control from cloud sessions to his Windows computer is not available for
 this account at present (the service's own answer, 15 Dec), so handovers go
 through GitHub: cloud work is pushed, Sean pulls; what his computer writes is
 pushed back.
+
+✎ Correction (15 Dec, a few minutes later, Sean's word): only the uninstall
+was done; the clone and reinstall had not happened yet when "it's done" was
+recorded above. standby.py is not running on his computer right now. He is
+installing GitHub Desktop to make the clone.
