@@ -189,9 +189,10 @@
   {
     "id": "save_d3adaaf81e6c",
     "time": "2026-12-15T17:14:52",
-    "pings_passed": 1,
+    "pings_passed": 2,
     "passed_by": [
-      "evt_3798af42e1"
+      "evt_3798af42e1",
+      "evt_c88cf14d6e"
     ],
     "working": false,
     "prev_working": null,
@@ -200,5 +201,18 @@
       "open_thread": "Sol and Thessik write letters in Sean's Drive (06/07, 15 Dec), and the pulse, clock and standby 0.2.3 now notice a waiting letter (heartbeat/correspondence.py); next: settle condition A with Sol, restart standby to load 0.2.3, then judgment ledger v0"
     },
     "checksum": "4e72d771ded45fe43a8321cb166053024c3abcf7daa27ac8bb7a76c2ed30d504"
+  },
+  {
+    "id": "save_faf328a09851",
+    "time": "2026-12-15T20:49:32",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": null,
+    "by": "claude-scheduled",
+    "state": {
+      "open_thread": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
+    },
+    "checksum": "183b23f3a7982f2a8c5124109cde4b3a28033d97e187fa19114f61069ad479ae"
   }
 ]
