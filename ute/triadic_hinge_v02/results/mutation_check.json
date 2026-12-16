@@ -1,0 +1,86 @@
+[
+ {
+  "mutation": "carrier turns the wrong way",
+  "file": "rotations.py",
+  "applied": true,
+  "caught": true,
+  "summary": "10 failed, 62 passed in 21.40s"
+ },
+ {
+  "mutation": "kicked tangent drops the shear term",
+  "file": "models.py",
+  "applied": true,
+  "caught": true,
+  "summary": "10 failed, 62 passed in 21.28s"
+ },
+ {
+  "mutation": "LZ76 count starts at 0",
+  "file": "novelty.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 21.25s"
+ },
+ {
+  "mutation": "geometric total off by 1e-6",
+  "file": "descent.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 21.17s"
+ },
+ {
+  "mutation": "history stops checking the chain link",
+  "file": "history.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 21.61s"
+ },
+ {
+  "mutation": "quantizer off-centre",
+  "file": "models.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 22.31s"
+ },
+ {
+  "mutation": "tilt flow twists backwards",
+  "file": "models.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 21.53s"
+ },
+ {
+  "mutation": "seed collision restored (L-v2-005)",
+  "file": "novelty.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 23.32s"
+ },
+ {
+  "mutation": "FM receiver threshold flipped",
+  "file": "carrier.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 24.48s"
+ },
+ {
+  "mutation": "memory relaxes a full step per half step",
+  "file": "models.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 22.00s"
+ },
+ {
+  "mutation": "decision rule tests the period backwards",
+  "file": "run_v02.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 23.27s"
+ },
+ {
+  "mutation": "exact Rodrigues matrix wrong",
+  "file": "exact_checks.py",
+  "applied": true,
+  "caught": true,
+  "summary": "1 failed, 71 passed in 22.86s"
+ }
+]

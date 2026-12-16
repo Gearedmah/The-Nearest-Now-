@@ -1,0 +1,15 @@
+{
+ "E-1 Rodrigues rotation exactly orthogonal, det 1": true,
+ "E-2 x.(n x x) = 0": true,
+ "E-3 sum rate = x.((1,1,1) x n); zero for n || (1,1,1); nonzero once n tilts": true,
+ "E-4 det(I + a g^T) = 1 + g.a": true,
+ "E-5 kicked-shear Jacobian has det 1 (area kept)": true,
+ "E-6 same-axis rotations commute; different axes do not": true,
+ "E-7 geometric partial sums exact; total 1/(1-q) (= 137 at q = 136/137)": true,
+ "E-8 floored ticks >= f; sums >= N f (no Zeno point)": true,
+ "E-9 v0.1 generator skew, M (1,1,1) = 0": true,
+ "E-10 rate-modulated carrier keeps a+h+b and a^2+h^2+b^2": true,
+ "E-11 memory feedback keeps |x|^2 for any memory": true,
+ "E-12 twist about the carrier axis commutes with the carrier": true,
+ "all_pass": true
+}

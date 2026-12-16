@@ -1,0 +1,12 @@
+CAUGHT  carrier turns the wrong way: 10 failed, 62 passed in 21.40s
+CAUGHT  kicked tangent drops the shear term: 10 failed, 62 passed in 21.28s
+CAUGHT  LZ76 count starts at 0: 1 failed, 71 passed in 21.25s
+CAUGHT  geometric total off by 1e-6: 1 failed, 71 passed in 21.17s
+CAUGHT  history stops checking the chain link: 1 failed, 71 passed in 21.61s
+CAUGHT  quantizer off-centre: 1 failed, 71 passed in 22.31s
+CAUGHT  tilt flow twists backwards: 1 failed, 71 passed in 21.53s
+CAUGHT  seed collision restored (L-v2-005): 1 failed, 71 passed in 23.32s
+CAUGHT  FM receiver threshold flipped: 1 failed, 71 passed in 24.48s
+CAUGHT  memory relaxes a full step per half step: 1 failed, 71 passed in 22.00s
+CAUGHT  decision rule tests the period backwards: 1 failed, 71 passed in 23.27s
+CAUGHT  exact Rodrigues matrix wrong: 1 failed, 71 passed in 22.86s

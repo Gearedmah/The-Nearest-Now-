@@ -1,0 +1,21 @@
+{
+ "h": 0.010076663134634543,
+ "euler": {
+  "period": null,
+  "radius_ratio_end": 2.2290998055534792e+24,
+  "closest_return": 2.469014423259055e-25
+ },
+ "exact_step": {
+  "period": 4,
+  "radius_ratio_end": 0.9999999999939052,
+  "closest_return": 3.026376123944916e-15
+ },
+ "rk4": {
+  "period": null,
+  "radius_ratio_end": 0.9999999377073909,
+  "closest_return": 4.507971840507437e-09
+ },
+ "euler_twin_abs_per_tau": 0.014613048757497887,
+ "euler_twin_rel_per_tau": -0.00012893590601033227,
+ "predicted_abs_per_tau": 0.015112693024017838
+}

@@ -1,0 +1,18 @@
+[flows]
+  O2s_rate: RHYME  max|lam| 0.0016  lz 0.002  (222s)
+  O2c_tilt: RHYME  max|lam| 0.0033  lz 0.024  (426s)
+[flows] done in 657s
+[memory]
+  O5m k=0.5 mu=0.5: not generated  var [-0.2893 -0.2892 -0.2891 -0.289 ]  twin max -0.2890
+  O5m k=0.5 mu=2.0: not generated  var [-0.1096 -0.1097 -0.1096 -0.1096]  twin max -0.1096
+  O5m k=0.5 mu=8.0: not generated  var [-0.0276 -0.0278 -0.0278 -0.0277]  twin max -0.0274
+  O5m k=1.0 mu=0.5: not generated  var [-0.6339 -0.6341 -0.6339 -0.6339]  twin max -0.6339
+  O5m k=1.0 mu=2.0: not generated  var [-0.182  -0.1822 -0.182  -0.1822]  twin max -0.1819
+  O5m k=1.0 mu=8.0: not generated  var [-0.0456 -0.0457 -0.0456 -0.0456]  twin max -0.0456
+  O5m k=2.0 mu=0.5: not generated  var [-0.9151 -0.9154 -0.9153 -0.9151]  twin max -0.9150
+  O5m k=2.0 mu=2.0: not generated  var [-0.2319 -0.232  -0.2321 -0.232 ]  twin max -0.2319
+  O5m k=2.0 mu=8.0: not generated  var [-0.058  -0.058  -0.0582 -0.058 ]  twin max -0.0580
+  O5m k=4.0 mu=0.5: not generated  var [-0.5828 -0.5829 -0.5828 -0.583 ]  twin max -0.5828
+  O5m k=4.0 mu=2.0: not generated  var [-0.1507 -0.1508 -0.1508 -0.1509]  twin max -0.1508
+  O5m k=4.0 mu=8.0: not generated  var [-0.0379 -0.0382 -0.0379 -0.0378]  twin max -0.0377
+[memory] done in 122s

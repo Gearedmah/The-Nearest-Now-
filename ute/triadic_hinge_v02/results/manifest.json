@@ -1,0 +1,171 @@
+{
+ "generated_utc": "2026-11-29T16:22:55+00:00",
+ "base_commit_v01": "af266300b0a2c4d4e8c311374509986d2449f355",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "preregistration_sha256": "59c2bab4c6d29b0cb6b8617dd1502fdcbf0c2233206f16167b193db0f460e373",
+ "config": {
+  "seed": 20261129,
+  "theta": 1.5707963267948966,
+  "ensemble": 64,
+  "lyap_steps": 20000,
+  "lyap_transient": 500,
+  "twin_states": 8,
+  "record_len": 32768,
+  "period_samples": 4096,
+  "kappa": 6.0,
+  "quant_levels": 8,
+  "verifier_L": 6,
+  "rigid_kick": 1.0,
+  "flow": {
+   "omega": 1.0,
+   "h": 0.01,
+   "tau": 5000.0,
+   "variational_states": 4,
+   "beta": 0.5,
+   "kappa": 6.0,
+   "record_len": 16384,
+   "record_substeps": 45
+  },
+  "memory": {
+   "kappa": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "mu": [
+    0.5,
+    2.0,
+    8.0
+   ],
+   "twin_states": 8
+  },
+  "drift": {
+   "omega": 1.0,
+   "substeps": 90
+  },
+  "clocks": {
+   "ticks": 2000,
+   "window": 200,
+   "theta0": 1.5707963267948966,
+   "kappa": 6.0,
+   "laws": [
+    [
+     "constant",
+     {}
+    ],
+    [
+     "geometric",
+     {
+      "q": 0.9
+     }
+    ],
+    [
+     "geometric",
+     {
+      "q": 0.99
+     }
+    ],
+    [
+     "geometric",
+     {
+      "q": 0.9927007299270073
+     }
+    ],
+    [
+     "power",
+     {
+      "p": 2.0
+     }
+    ],
+    [
+     "power",
+     {
+      "p": 1.0
+     }
+    ],
+    [
+     "power",
+     {
+      "p": 0.5
+     }
+    ],
+    [
+     "floored",
+     {
+      "f": 0.25,
+      "q": 0.99
+     }
+    ],
+    [
+     "stretched",
+     {
+      "lam": 0.1,
+      "beta": 0.5
+     }
+    ],
+    [
+     "ascending",
+     {
+      "q": 1.001
+     }
+    ]
+   ],
+   "frozen_thetas": [
+    0.001,
+    0.003,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3926990817,
+    0.5,
+    0.7853981634,
+    1.0,
+    1.25,
+    1.5707963268,
+    2.0,
+    2.5,
+    3.1415926536
+   ]
+  },
+  "thresholds": {
+   "chaotic": 0.02,
+   "chaotic_fraction": 0.1,
+   "lyap_zero": 0.005,
+   "lz_rhyme": 0.05,
+   "lzma_rhyme": 0.05,
+   "lz_imported": 0.2,
+   "twin_decades": 1.0,
+   "twin_agree_rel": 0.15,
+   "twin_agree_abs": 0.01
+  }
+ },
+ "files": {
+  "results/carrier.json": "4901c0d7e93098bd90e8d3421c51ec70448de7583077c2eb21775115c0bf658d",
+  "results/clocks.json": "5fa99554ffc8f8d20542e19a59f91d582f978f8ce81ad170f03d2bb9d69bc3da",
+  "results/control.json": "95b5ecdd7b64139000c5dc9f6cb091b65bd1d095f4234b5ed359f1e3e69b967d",
+  "results/drift.json": "441e414a9470b724a240c33213ba2c6cd121dbc2e986fd59dbabf5d73438d335",
+  "results/exact.json": "b7dbe76ae380eda515258567346b0395416d3a91fc4b32bb9c1720d4dfb53b95",
+  "results/figures/v02_accumulation.png": "3dd9fd1433ac6d6c2c187b64a2cc908761c122bdc0fcd276fc3944d73c57cc52",
+  "results/figures/v02_carrier_information.png": "9793376bdd79950bb3aa9e86e2331f15a3698f5181b9f8a6a47244418944d841",
+  "results/figures/v02_clocks.png": "10885751859d0db7f63cc8721d9cb6241b91159d97694963d243df909d9f21a9",
+  "results/figures/v02_novelty_classes.png": "3ce7b9edc4aa7de0ac2975ade5b2bda913c11dd35143b83305864c1549611818",
+  "results/figures/v02_portraits.png": "28141ccfe818be384d8c341385493c42dad942f7b249217dc227f7f6313f29d2",
+  "results/flows.json": "42d18a42e9f804382f68ce0ff3ccc0e370d85ba598f4dd2e7de754f185103a70",
+  "results/flows_run1_before_L-v2-010.json": "74b9d4c8efdf4e91c00385dbdd586ffcfc1f97954928ad92ca56f07050d46f71",
+  "results/log_flows_memory.txt": "611e55979e2396386d8d2c39177046a5fbf35f1117f34b28f3e421d25af378ef",
+  "results/log_flows_memory_run2.txt": "355835c8bf5ae2500f483e7053d43f58813099acbc5a6f9072b17897264479d2",
+  "results/log_mutation.txt": "eb54cfd25d093c3bc26f91d6df2c44d6c7077e19e0fee1bacf25e70bf490ad86",
+  "results/maps.json": "d7cee2deac5a95d32007b40dc671b8c328d4fe434c17b20c375ae66f4b59fd33",
+  "results/memory.json": "544fd6d5fa3856a21b674c8164d02e88b436c1eb5ea5f9896c963d06a7077ceb",
+  "results/memory_run1_before_L-v2-010.json": "1de589944549500a3fd4c6c1d02836a02acaa963864ae80c7598827bd65f2f4b",
+  "results/mutation_check.json": "4b51cb6ef12c52f3fdf6ada3bb6650c3fc532893c1a74e8330f9578715545240",
+  "results/pytest.txt": "46fb35d5437758daf4174e5adc4fed18f0f22a7d9f8275309a907b701daccd66",
+  "results/references.json": "2e021a806aacf60773c9344a7d5d9777ff3c07254141a64997f2b3a108d0524d",
+  "results/v01_control_hashes.txt": "197863a77072a7fbfe84f4b2eb97fd0ae678e0f3fbb390d226234dc3c099213a"
+ }
+}
