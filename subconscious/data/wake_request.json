@@ -4,14 +4,14 @@
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2026-12-15T20:43:20 (interactive commit (ledger: disk 96% (standby 0.2.4 status, 20:42)))",
+   "detail": "a new sign at 2026-12-16T02:09:00 (interactive commit (UTE v0.2: rerun check of 2026-12-16))",
    "label": "GUESS"
   }
  ],
  "urgent": false,
  "top": "called",
  "deliver_after": "2026-12-16T07:00:00",
- "updated": "2026-12-16T00:13:30",
+ "updated": "2026-12-16T10:58:07",
  "mood": "calm",
  "felt_sense": "nothing feels funky",
  "bias": {
@@ -23,7 +23,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 53.0697,
+    "value": 55.0003,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -53,7 +53,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 3.3994,
+    "value": 14.1431,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -73,7 +73,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.1416,
+    "value": 0.5893,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_faf328a09851",
@@ -83,10 +83,10 @@
    },
    {
     "name": "hours_since_host",
-    "value": 3.5028,
+    "value": 8.8186,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (ledger: disk 96% (standby 0.2.4 status, 20:42))",
+    "source": "interactive commit (UTE v0.2: rerun check of 2026-12-16)",
     "note": "",
     "kind": "interest",
     "context": ""
@@ -138,10 +138,10 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 3.5028,
+    "value": 8.8186,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (ledger: disk 96% (standby 0.2.4 status, 20:42))",
+    "source": "interactive commit (UTE v0.2: rerun check of 2026-12-16)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
