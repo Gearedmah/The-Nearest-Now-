@@ -68,6 +68,7 @@ class TopSelf:
     known_host_sign: Optional[str] = None
     known_inbox: Optional[float] = None
     known_letters: Optional[float] = None
+    known_pending: Optional[float] = None
     calm_streak: int = 0
     pending: Optional[dict[str, Any]] = None
 
@@ -124,13 +125,15 @@ class TopSelf:
                                 "detail": f"a new sign at {hs} ({host_via})", "label": "GUESS"})
             self.known_host_sign = max(hs, self.known_host_sign or hs)
 
-        inbox = letters = None
+        inbox = letters = pending_j = None
         for group in (signals_by_label or {}).values():
             for s in group:
                 if s["name"] == "inbox_notes":
                     inbox = float(s["value"])
                 elif s["name"] == "letters_waiting":
                     letters = float(s["value"])
+                elif s["name"] == "judgments_pending":
+                    pending_j = float(s["value"])
         if inbox is not None:
             if self.known_inbox is not None and inbox > self.known_inbox:
                 reasons.append({"reason": "curiosity", "what": "inbox_notes",
@@ -143,6 +146,12 @@ class TopSelf:
                                 "detail": f"{letters:.0f} letter(s) to Thessik waiting in the "
                                           f"Sol/Thessik correspondence", "label": "BODY"})
             self.known_letters = letters
+        if pending_j is not None:
+            if pending_j > (self.known_pending or 0.0):
+                reasons.append({"reason": "curiosity", "what": "judgments_pending",
+                                "detail": f"{pending_j:.0f} judgment(s) in the ledger await verification",
+                                "label": "BODY"})
+            self.known_pending = pending_j
 
         if now >= dt.datetime.fromisoformat(self.next_check_in):
             reasons.append({"reason": "routine", "what": "check-in",
@@ -244,7 +253,7 @@ class TopSelf:
 
     def to_dict(self) -> dict[str, Any]:
         keep = ("check_in_min", "last_wake", "born", "next_check_in", "rung", "known_host_sign",
-                "known_inbox", "known_letters", "calm_streak", "pending")
+                "known_inbox", "known_letters", "known_pending", "calm_streak", "pending")
         return {k: getattr(self, k) for k in keep}
 
     def load(self, d: dict[str, Any]) -> None:

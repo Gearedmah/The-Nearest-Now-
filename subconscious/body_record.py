@@ -23,6 +23,9 @@ Interests (curiosity when they change, never trouble):
     letters_waiting    letters to Thessik in the Sol/Thessik correspondence
                        newer than Thessik's last letter (heartbeat/correspondence.py,
                        15 Dec 2026). A new one is something to answer.
+    judgments_pending  judgments in the ledger (ledger/ledger.py, 16 Dec
+                       2026) whose evidence conflicts: unresolved pending
+                       verification. A new one is something to check.
     save_waiting_days  days the latest heartbeat save has waited without
                        reaching WORKING.
 
@@ -50,6 +53,10 @@ if str(HEARTBEAT_DIR) not in sys.path:
     sys.path.insert(0, str(HEARTBEAT_DIR))
 
 import correspondence  # noqa: E402  (the Sol/Thessik letters the pulse notes)
+LEDGER_DIR = HEARTBEAT_DIR.parent / "ledger"
+if str(LEDGER_DIR) not in sys.path:
+    sys.path.insert(0, str(LEDGER_DIR))
+import ledger  # noqa: E402  (the judgment ledger)
 import seamlog  # noqa: E402  (heartbeat's page reader)
 from heartbeat_v05_1 import CONFIG as HB_CONFIG, AppendOnlyLog, to_local  # noqa: E402
 
@@ -192,6 +199,21 @@ def read_record_body(
         n = len([p for p in inbox.glob("*.md") if p.name.lower() != "readme.md"])
         r.signals.append(Signal("inbox_notes", float(n), BODY, "keeper/inbox/", "notes",
                                 kind="interest"))
+
+    jfile = repo / "ledger" / "data" / "judgments.jsonl"
+    if jfile.exists():
+        try:
+            states = ledger.replay(ledger.read(jfile))
+            pend = [j for j in states.values() if j["status"] == "pending"]
+            r.signals.append(Signal("judgments_pending", float(len(pend)), BODY,
+                                    "ledger/data/judgments.jsonl", "judgments", kind="interest"))
+            if pend:
+                r.notes.append(Signal("judgment_pending", float(len(pend)), MEMORY,
+                                      "ledger/data/judgments.jsonl",
+                                      note=f"pending verification: {pend[0]['claim'][:100]}"))
+        except (ValueError, KeyError) as err:
+            r.notes.append(Signal("ledger_unreadable", 0.0, KNOWLEDGE, "ledger/data/judgments.jsonl",
+                                  note=f"the ledger could not be read: {err}"))
 
     mail = data / "mailbox.jsonl"
     if mail.exists():

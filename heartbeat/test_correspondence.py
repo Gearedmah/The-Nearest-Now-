@@ -143,3 +143,28 @@ def test_standby_opens_a_loop_and_shows_the_letter(tmp_path):
     assert "Letters: 1 from Sol waiting" in sb.status()
     correspondence.note([SOL6, TH7], "t", NOW, clone / "heartbeat" / "data" / "mailbox.jsonl")
     assert "Letters: none waiting" in sb.status()
+
+
+def test_ledger_pending_rings_and_shows_in_standby(tmp_path):
+    import body_record
+    import ledger as L
+    import standby as sbm
+    from hands import Hands
+    from os_body import OSBody
+    jf = tmp_path / "ledger" / "data" / "judgments.jsonl"
+    t = dt.datetime(2026, 12, 15, 12, 0, tzinfo=dt.timezone.utc)
+    j = L.add("J is on", L.iso(t), "direct_test", "persistent", ["contradictory direct test"], "none",
+              "day 1", "t", now=t, path=jf)["id"]
+    (tmp_path / "heartbeat" / "data").mkdir(parents=True)
+    r = body_record.read_record_body(tmp_path, NOW.replace(tzinfo=None), use_git=False)
+    assert {s.name: s.value for s in r.signals}["judgments_pending"] == 0.0
+    L.evidence(j, "contradicts", "direct_test", L.iso(t), "OFF", "t", now=t, path=jf)
+    r = body_record.read_record_body(tmp_path, NOW.replace(tzinfo=None), use_git=False)
+    assert {s.name: s.value for s in r.signals}["judgments_pending"] == 1.0
+    assert any(n.name == "judgment_pending" for n in r.notes)
+    m = sbm.FakeMachine()
+    sb = sbm.Standby(tmp_path / "home", cfg=dict(sbm.DEFAULT_CONFIG, repo=str(tmp_path)),
+                     body=OSBody(backend=m, name="made-up", ncpu=m.ncpu),
+                     hands=Hands(mode="nudge", priority=sbm.FakePriority(m), self_pid=-1),
+                     alive=lambda pid: True, console=None, dry_doorbell=True)
+    assert "Ledger: 0 hold · 0 historical · 1 pending" in sb.status()

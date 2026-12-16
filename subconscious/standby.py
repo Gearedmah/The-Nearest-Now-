@@ -87,6 +87,7 @@ import totem  # noqa: E402
 import weave  # noqa: E402
 from body_record import AppendOnlyLog  # noqa: E402  (puts heartbeat/ on the path)
 import correspondence  # noqa: E402,I001  (heartbeat/correspondence.py: the Sol/Thessik letters)
+import ledger  # noqa: E402,I001  (ledger/ledger.py, on the path via body_record)
 from core import BODY, KNOWLEDGE, MEMORY  # noqa: E402
 from gears import GearBox  # noqa: E402
 from gut import MiddleSelf  # noqa: E402
@@ -95,7 +96,7 @@ from loops import LoopPool, tag, tags_from_text  # noqa: E402
 from os_body import OSBody, Reading  # noqa: E402
 from wake import TopSelf  # noqa: E402
 
-VERSION = "0.2.3"
+VERSION = "0.2.4"
 NOTE = ("A loop that tends a body is not shown to be awareness; this is a way to test "
         "the idea, not a claim that it is one.")
 DEFAULT_CONFIG: dict[str, Any] = {
@@ -474,6 +475,16 @@ class Standby:
             return []
         return correspondence.waiting(correspondence.read(Path(repo) / "heartbeat" / "data" / "mailbox.jsonl"))
 
+    def _ledger_line(self) -> str:
+        try:
+            states = ledger.replay(ledger.read(Path(self.cfg["repo"]) / "ledger" / "data" / "judgments.jsonl"))
+        except (ValueError, KeyError, OSError):
+            return "Ledger: can't be read"
+        if not states:
+            return "Ledger: no judgments yet"
+        n = {k: sum(1 for j in states.values() if j["status"] == k) for k in ("pending", "historical", "holds")}
+        return f"Ledger: {n['holds']} hold · {n['historical']} historical · {n['pending']} pending"
+
     def _letters(self, now: dt.datetime) -> None:
         for w in self._waiting_letters():
             self.pool.open(now, 1, f"a letter from {w['from']} waits for an answer: {w['title'][:100]}",
@@ -667,6 +678,7 @@ class Standby:
             lines.append(f"Wake request ({state}): {p['top']} since {p['since']}. "
                          "Run `talk` to open it with Claude.")
         if self.cfg.get("repo"):
+            lines.append(self._ledger_line())
             w = self._waiting_letters()
             lines.append(f"Letters: {len(w)} from {w[0]['from']} waiting ({w[0]['title'][:60]})" if w
                          else "Letters: none waiting")

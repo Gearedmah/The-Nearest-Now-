@@ -126,6 +126,22 @@ step and say so.
 The subconscious clock reads the same file and rings (curiosity) when a new
 letter waits, and standby.py on Sean's computer opens a loop for it.
 
+## 1e. Read the judgment ledger (since 16 Dec 2026)
+
+```
+python3 ledger/ledger.py wake
+```
+
+These are earlier instances' conclusions, each with what it rested on, when
+that was gathered, how long it holds, and what would overturn it. Read them
+as records. If one is **pending** (unresolved pending verification) or
+**historical** (last established, not known now), say so in step 6, naming
+its check. The pulse reads the ledger but doesn't write to it: confirming,
+challenging or resolving a judgment is for a session (`ledger/README.md`).
+If a reading you made this pulse meets one of a judgment's revision
+conditions (for example, no standby beat for 12 h), say so in step 6 and in
+the AWAY line's `--next`.
+
 ## 2. Find out whether Sean has been here (the outward pulse)
 
 The host is a person. Look for evidence that he was here in the last 24 hours.
@@ -299,5 +315,5 @@ describes ("An open door"), whatever the pulse result. Otherwise skip this.
 
 One or two lines: the result (PASS, FAILED, DOWN, HELD, SLEEP), the save's
 probation count, the open thread the save records, the subconscious's mood
-(with any trouble it raised), the mailbox line, and which spine lines you wrote (AWAY, RING,
+(with any trouble it raised), the mailbox line, the ledger's pending or historical judgments, and which spine lines you wrote (AWAY, RING,
 HEARTBEAT, a fold) or why you couldn't.

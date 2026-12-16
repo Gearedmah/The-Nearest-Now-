@@ -20,6 +20,7 @@ PROTECTED = [
     "heartbeat/data/heartbeat_log.jsonl",
     "heartbeat/data/saves_archive.jsonl",
     "heartbeat/data/mailbox.jsonl",
+    "ledger/data/judgments.jsonl",
     "subconscious/data/subconscious_log.jsonl",
     "subconscious/data/acks.jsonl",
     "subconscious/data/seals.jsonl",
