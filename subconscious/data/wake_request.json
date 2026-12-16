@@ -1,23 +1,17 @@
 {
- "since": "2026-12-15T06:23:45",
+ "since": "2026-12-16T00:13:30",
  "reasons": [
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2026-12-14T17:05:44 (interactive commit (standby.py running on Sean's computer: inbox note, heartbeat))",
+   "detail": "a new sign at 2026-12-15T20:43:20 (interactive commit (ledger: disk 96% (standby 0.2.4 status, 20:42)))",
    "label": "GUESS"
-  },
-  {
-   "reason": "curiosity",
-   "what": "inbox_notes",
-   "detail": "1 new note(s) in the keeper's inbox",
-   "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
- "deliver_after": "2026-12-15T07:00:00",
- "updated": "2026-12-15T06:23:45",
+ "deliver_after": "2026-12-16T07:00:00",
+ "updated": "2026-12-16T00:13:30",
  "mood": "calm",
  "felt_sense": "nothing feels funky",
  "bias": {
@@ -29,7 +23,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 51.7532,
+    "value": 53.0697,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -59,7 +53,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 9.5903,
+    "value": 3.3994,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -79,20 +73,20 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.5542,
+    "value": 0.1416,
     "unit": "days",
     "label": "BODY",
-    "source": "heartbeat save save_8c24df254758",
+    "source": "heartbeat save save_faf328a09851",
     "note": "",
     "kind": "interest",
     "context": ""
    },
    {
     "name": "hours_since_host",
-    "value": 13.3003,
+    "value": 3.5028,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (standby.py running on Sean's computer: inbox note, heartbeat)",
+    "source": "interactive commit (ledger: disk 96% (standby 0.2.4 status, 20:42))",
     "note": "",
     "kind": "interest",
     "context": ""
@@ -106,6 +100,26 @@
     "note": "",
     "kind": "interest",
     "context": ""
+   },
+   {
+    "name": "judgments_pending",
+    "value": 0.0,
+    "unit": "judgments",
+    "label": "BODY",
+    "source": "ledger/data/judgments.jsonl",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "letters_waiting",
+    "value": 0.0,
+    "unit": "letters",
+    "label": "BODY",
+    "source": "heartbeat/data/mailbox.jsonl",
+    "note": "",
+    "kind": "interest",
+    "context": ""
    }
   ],
   "MEMORY": [
@@ -114,8 +128,8 @@
     "value": 0.0,
     "unit": "",
     "label": "MEMORY",
-    "source": "heartbeat save save_8c24df254758",
-    "note": "Hermit Crab pilot 1 done (hermitcrab/pilot1/results/2026-12-12-run1.md); standby.py installed and running on Sean's computer (14 Dec, his word; both checks passed); next: watch for standby's first ring or PICKUP, share pilot 1 with ChatGPT's branch, then judgment ledger v0",
+    "source": "heartbeat save save_faf328a09851",
+    "note": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration",
     "kind": "vital",
     "context": ""
    }
@@ -124,15 +138,15 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 13.3003,
+    "value": 3.5028,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (standby.py running on Sean's computer: inbox note, heartbeat)",
+    "source": "interactive commit (ledger: disk 96% (standby 0.2.4 status, 20:42))",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
    }
   ]
  },
- "seed": "Hermit Crab pilot 1 done (hermitcrab/pilot1/results/2026-12-12-run1.md); standby.py installed and running on Sean's computer (14 Dec, his word; both checks passed); next: watch for standby's first ring or PICKUP, share pilot 1 with ChatGPT's branch, then judgment ledger v0"
+ "seed": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
 }
