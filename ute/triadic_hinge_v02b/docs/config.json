@@ -1,0 +1,28 @@
+{
+ "version": "v0.2B",
+ "seed_states": 20261133,
+ "seed_states_note": "SEED + 4 = the same 64 starts as v0.2's clocks section, so C1 on the a-b axis must reproduce v0.2's free/fixed numbers",
+ "seed_tangent": 20261129,
+ "seed_tangent_note": "drawn through novelty._stream (SeedSequence spawn key 0x7A), never np.random.default_rng(seed): ledger L-v2-005",
+ "ensemble": 64,
+ "ticks": 2000,
+ "window_stretch": 200,
+ "window_record": 500,
+ "theta0": 1.5707963267948966,
+ "kappa": 6.0,
+ "axes": ["ab", "h"],
+ "twin_d0": 1e-9,
+ "arms": {
+  "C1": "carrier turn per kick theta0 * T_n (fixed frequency, the clock descends under it)",
+  "C2": "carrier turn per kick theta0 * sqrt(T_n) (partial synchronization)",
+  "C3": "carrier turn per kick theta0 (full synchronization: omega_n * T_n = theta0 every kick)"
+ },
+ "kick_strength": "kappa every kick, in every arm (never scaled by the tick)",
+ "laws_infinite_horizon": [["power", {"p": 1.0}], ["power", {"p": 0.5}], ["floored", {"f": 0.25, "q": 0.99}]],
+ "laws_finite_horizon": [["geometric", {"q": 0.9}], ["geometric", {"q": 0.99}], ["geometric", {"q": 0.9927007299270073}],
+                         ["power", {"p": 2.0}], ["stretched", {"lam": 0.1, "beta": 0.5}]],
+ "control_law": ["constant", {}],
+ "thresholds": {"tells_apart_auc": 0.9, "starved_bits_per_kick": 0.002, "drift": 1e-10,
+                "twin_agree_rel": 0.15, "twin_agree_abs": 0.01, "changed_dynamics_nats": 0.02,
+                "floor_match_rel": 0.2}
+}
