@@ -199,7 +199,7 @@ def commit_and_push(repo: Path, line: dict[str, Any], push: bool = True,
         others = [ln for ln in (st.stdout or "").splitlines() if ln.strip() and BEAT_FILE not in ln]
         if others:
             return False, "committed; push waits (other changes in the clone): " + _first_line(cp)
-        rb = _git(git, repo, "pull", "--rebase", "-q", runner=runner, quiet=quiet)
+        rb = _git(git, repo, *AUTHOR, "pull", "--rebase", "-q", runner=runner, quiet=quiet)
         if rb.returncode != 0:
             _git(git, repo, "rebase", "--abort", runner=runner, quiet=quiet)
             return False, "committed; push waits: " + _first_line(cp)
