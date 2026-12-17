@@ -1,0 +1,322 @@
+{
+ "held": 11,
+ "of": 13,
+ "predictions": {
+  "B-00": {
+   "holds": true,
+   "detail": {
+    "laws_compared": 8,
+    "rows": [
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.9
+      },
+      "bit_identical": true
+     },
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.99
+      },
+      "bit_identical": true
+     },
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.9927007299270073
+      },
+      "bit_identical": true
+     },
+     {
+      "law": "power",
+      "params": {
+       "p": 2.0
+      },
+      "bit_identical": true
+     },
+     {
+      "law": "power",
+      "params": {
+       "p": 1.0
+      },
+      "bit_identical": true
+     },
+     {
+      "law": "power",
+      "params": {
+       "p": 0.5
+      },
+      "bit_identical": true
+     },
+     {
+      "law": "floored",
+      "params": {
+       "f": 0.25,
+       "q": 0.99
+      },
+      "bit_identical": true
+     },
+     {
+      "law": "stretched",
+      "params": {
+       "lam": 0.1,
+       "beta": 0.5
+      },
+      "bit_identical": true
+     }
+    ]
+   },
+   "criterion": "frozen"
+  },
+  "B-01": {
+   "holds": true,
+   "detail": {
+    "runs": 16
+   },
+   "criterion": "frozen"
+  },
+  "B-03": {
+   "holds": true,
+   "detail": {
+    "runs": 16
+   },
+   "criterion": "frozen"
+  },
+  "B-02": {
+   "holds": true,
+   "detail": {
+    "worst_relative_gap": 2.427202007490718e-16,
+    "note": "exact up to the order of floating-point sums"
+   },
+   "criterion": "frozen"
+  },
+  "B-04": {
+   "holds": true,
+   "detail": {
+    "runs": 48,
+    "min_auc": 1.0
+   },
+   "criterion": "frozen"
+  },
+  "B-05": {
+   "holds": true,
+   "detail": {
+    "max_bits_per_kick": 0.001412640287578608
+   },
+   "criterion": "frozen"
+  },
+  "B-06": {
+   "holds": true,
+   "detail": {
+    "auc_range": [
+     0.0,
+     0.009765625
+    ]
+   },
+   "criterion": "frozen"
+  },
+  "B-07": {
+   "holds": true,
+   "detail": {
+    "c2_not_above_c1": [],
+    "max_c2_end_unfloored": 0.07087938262156418
+   },
+   "criterion": "frozen"
+  },
+  "B-08": {
+   "holds": false,
+   "detail": {
+    "C1 ab": {
+     "end": 0.3067532992712039,
+     "target": 0.2762,
+     "ratio": 1.110620200112976,
+     "within": true
+    },
+    "C1 h": {
+     "end": 0.1869098372182369,
+     "target": 0.2762,
+     "ratio": 0.6767191789219293,
+     "within": false
+    },
+    "C2 ab": {
+     "end": 0.6339085893942191,
+     "target": 0.6527,
+     "ratio": 0.9712097278906376,
+     "within": true
+    },
+    "C2 h": {
+     "end": 0.5433860644553344,
+     "target": 0.6527,
+     "ratio": 0.8325203990429516,
+     "within": true
+    }
+   },
+   "criterion": "frozen"
+  },
+  "B-09": {
+   "holds": true,
+   "detail": {
+    "max_drift": 8.626432901337466e-13
+   },
+   "criterion": "frozen"
+  },
+  "B-10": {
+   "holds": true,
+   "detail": {
+    "min_agree": 64
+   },
+   "criterion": "frozen"
+  },
+  "B-11": {
+   "holds": true,
+   "detail": {
+    "over": []
+   },
+   "criterion": "frozen"
+  },
+  "B-12": {
+   "holds": false,
+   "detail": {
+    "rows": [
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.9927007299270073
+      },
+      "axis": "ab",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 1012478.4914848007,
+      "last_quarter_share": {
+       "C1": 0.002389184874137304,
+       "C2": 0.0017739272681099453
+      }
+     },
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.9927007299270073
+      },
+      "axis": "h",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 1012478.4914848005,
+      "last_quarter_share": {
+       "C1": 0.002957341475097732,
+       "C2": 0.0025979296968557278
+      }
+     },
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.99
+      },
+      "axis": "ab",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 166016645.83646,
+      "last_quarter_share": {
+       "C1": 0.0031313420762239664,
+       "C2": 0.0021468864796887225
+      }
+     },
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.99
+      },
+      "axis": "h",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 166016645.83646,
+      "last_quarter_share": {
+       "C1": 0.0036928414959734516,
+       "C2": 0.0026648496351384197
+      }
+     },
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.9
+      },
+      "axis": "ab",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 4.6186282242277405e+83,
+      "last_quarter_share": {
+       "C1": 0.018189221106238867,
+       "C2": 0.011926243729852381
+      }
+     },
+     {
+      "law": "geometric",
+      "params": {
+       "q": 0.9
+      },
+      "axis": "h",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 4.61862822422774e+83,
+      "last_quarter_share": {
+       "C1": 0.019533495549248013,
+       "C2": 0.01214050442468314
+      }
+     },
+     {
+      "law": "power",
+      "params": {
+       "p": 2.0
+      },
+      "axis": "ab",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 3601900.5009254143,
+      "last_quarter_share": {
+       "C1": 0.03831027480389375,
+       "C2": 0.036294456596482665
+      }
+     },
+     {
+      "law": "power",
+      "params": {
+       "p": 2.0
+      },
+      "axis": "h",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 3601900.500925414,
+      "last_quarter_share": {
+       "C1": 0.0366595904361929,
+       "C2": 0.033074452267957306
+      }
+     },
+     {
+      "law": "stretched",
+      "params": {
+       "beta": 0.5,
+       "lam": 0.1
+      },
+      "axis": "ab",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 77.91569225528524,
+      "last_quarter_share": {
+       "C1": 0.0042214788491884,
+       "C2": 0.0393367408738889
+      }
+     },
+     {
+      "law": "stretched",
+      "params": {
+       "beta": 0.5,
+       "lam": 0.1
+      },
+      "axis": "h",
+      "c3_before_zeno": true,
+      "c3_per_time_over_c0_per_kick": 77.91569225528522,
+      "last_quarter_share": {
+       "C1": 0.004495502226903436,
+       "C2": 0.023428381910295733
+      }
+     }
+    ],
+    "post_freeze": "per-time rate counted as 'growing without bound' when the end window runs over 1000x C0's per-kick rate; a finite total counted when the last quarter of kicks adds under 5% of the run's bits"
+   },
+   "criterion": "frozen for C3's Zeno point; post_freeze thresholds for the rest (L-B-002)"
+  }
+ },
+ "config_sha256": "972d294da41ce505edc53d105f88c31b30a8f04c3a3b23fa358def94159179c9",
+ "prereg_sha256": "5b194626bde280d6185d4d61c27df0de360ad8daf292751de3c6abaa0b809ceb"
+}

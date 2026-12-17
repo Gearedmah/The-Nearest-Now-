@@ -1,0 +1,42 @@
+{
+ "clean": {
+  "returncode": 0,
+  "tail": "11 passed in 2.43s"
+ },
+ "M1": {
+  "what": "C3 given C1's turn",
+  "caught": true,
+  "failed_tests": [
+   "test_c3_states_identical_to_c0",
+   "test_reference_observer_sees_c3_descent"
+  ],
+  "tail": "2 failed, 9 passed in 2.15s"
+ },
+ "M2": {
+  "what": "tangent vectors from the state stream",
+  "caught": true,
+  "failed_tests": [
+   "test_c1_tangent_run_bit_identical_to_v02",
+   "test_drift_is_rounding",
+   "test_streams_independent",
+   "test_twin_agrees_with_tangent_on_constant_clock"
+  ],
+  "tail": "4 failed, 4 passed, 3 errors in 0.53s"
+ },
+ "M3": {
+  "what": "a step that is not a rotation",
+  "caught": true,
+  "failed_tests": [
+   "test_drift_is_rounding"
+  ],
+  "tail": "1 failed, 10 passed in 2.29s"
+ },
+ "M4": {
+  "what": "reference observer denied its times",
+  "caught": true,
+  "failed_tests": [
+   "test_reference_observer_sees_c3_descent"
+  ],
+  "tail": "1 failed, 10 passed in 2.42s"
+ }
+}

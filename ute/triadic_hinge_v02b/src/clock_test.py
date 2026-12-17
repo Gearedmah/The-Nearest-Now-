@@ -126,11 +126,13 @@ def internal_stat(readings, L) -> np.ndarray:
     return np.array([NV.lz_rate(readings[-L:, j]) for j in range(readings.shape[1])])
 
 
-def reference_stat(readings, times, L) -> np.ndarray:
+def reference_stat(readings, ticks, L) -> np.ndarray:
     """What the reference observer has: the readings plus each one's time on an
     outside clock that does not descend. Its statistic is readings per unit
-    reference time over the last L readings (one value per start)."""
-    span = times[-1] - times[-1 - L]
+    reference time over the last L readings (one value per start). The window's
+    length is the sum of its own ticks, not a difference of elapsed times, which
+    underflows to zero under finite-horizon laws (ledger L-B-001)."""
+    span = float(np.sum(ticks[-L:]))
     return np.full(readings.shape[1], L / span)
 
 
@@ -151,12 +153,16 @@ def run_one(law, p, arm, axis, X0, c0=None):
     tan = tangent_run(model, X0, th, kap, CFG["seed_tangent"])
     tw = twin_run(model, X0, th, kap, CFG["seed_tangent"] + 1, CFG["twin_d0"])
     states, readings, drift = state_run(model, X0, th, kap)
-    wt_s = float(times[-1] - times[-1 - Ws])
-    wt_r = float(times[-1] - times[-1 - Lr])
+    # Window durations as the sum of the window's own ticks. The difference of
+    # elapsed times underflows for finite-horizon laws (ledger L-B-001), so it
+    # is kept only as a record of what a double-precision outside clock resolves.
+    wt_s = float(np.sum(T[-Ws:]))
+    wt_r = float(np.sum(T[-Lr:]))
+    wt_r_resolved = float(times[-1] - times[-1 - Lr])
     end_tan = (tan[-1] - tan[-1 - Ws]) / Ws
     end_twin = (tw[-1] - tw[-1 - Ws]) / Ws
     lz = internal_stat(readings, Lr)
-    ref = reference_stat(readings, times, Lr)
+    ref = reference_stat(readings, T, Lr)
     th_cfg = CFG["thresholds"]
     agree = np.abs(end_twin - end_tan) <= np.maximum(th_cfg["twin_agree_rel"] * np.abs(end_tan),
                                                     th_cfg["twin_agree_abs"])
@@ -165,6 +171,7 @@ def run_one(law, p, arm, axis, X0, c0=None):
         "total_duration": D.total_duration(law, **p), "elapsed": float(times[-1]),
         "T_last": float(T[-1]), "turn_last": float(th[-1]),
         "window_time_stretch": wt_s, "window_time_record": wt_r,
+        "window_time_record_as_resolved_by_elapsed_clock": wt_r_resolved,
         "per_kick": {
             "end_lyap_tangent_mean": float(np.mean(end_tan)),
             "end_lyap_twin_mean": float(np.mean(end_twin)),
@@ -243,7 +250,7 @@ elif MUTATION == "M3":          # a step that is not a rotation
     def step_fn(model):         # noqa: F811
         return lambda x, t, k: model.step(x, t, k) * (1.0 + 1e-9)
 elif MUTATION == "M4":          # the reference observer denied its times
-    def reference_stat(readings, times, L):  # noqa: F811
+    def reference_stat(readings, ticks, L):  # noqa: F811
         return np.full(readings.shape[1], 1.0)
 elif MUTATION is not None:
     raise KeyError(MUTATION)
