@@ -1,60 +1,60 @@
 {
  "version": "0.2.1",
- "last_tick": "2026-12-17T04:47:36",
+ "last_tick": "2026-12-17T11:29:56",
  "last_mood": "calm",
  "ill": [],
  "acks_applied": 7,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 52.208758662028956,
-    "var": 19.546003338466676,
-    "n": 16
+    "mean": 52.48789768671978,
+    "var": 18.292670360568113,
+    "n": 17
    },
    "energy": {
-    "mean": 97.86528620140938,
-    "var": 37.790599229068384,
-    "n": 16
+    "mean": 98.07875758126843,
+    "var": 34.42166957633194,
+    "n": 17
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 16
+    "n": 17
    },
    "hours_since_beat": {
-    "mean": 9.875533134398959,
-    "var": 51.425261069198484,
-    "n": 16
+    "mean": 10.35636870984795,
+    "var": 48.36356061783492,
+    "n": 17
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 16
+    "n": 17
    },
    "save_waiting_days": {
-    "mean": 2.9969384793647,
-    "var": 13.790235945234995,
-    "n": 16
+    "mean": 2.858383520317119,
+    "var": 12.583989640801589,
+    "n": 17
    },
    "hours_since_host": {
-    "mean": 9.659212582935833,
-    "var": 74.64717351144856,
-    "n": 16
+    "mean": 8.816457991308916,
+    "var": 73.57457387567796,
+    "n": 17
    },
    "inbox_notes": {
-    "mean": 4.553816178749999,
-    "var": 2.475623448904749,
-    "n": 16
+    "mean": 4.6984345608749996,
+    "var": 2.416291392050347,
+    "n": 17
    },
    "judgments_pending": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 5
+    "n": 6
    },
    "letters_waiting": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 5
+    "n": 6
    }
   },
   "off_streak": {
@@ -71,43 +71,43 @@
   },
   "last": {
    "temperature": [
-    "2026-12-17T04:47:36",
-    51.84500435117268
+    "2026-12-17T11:29:56",
+    55.000148908937206
    ],
    "energy": [
-    "2026-12-17T04:47:36",
+    "2026-12-17T11:29:56",
     100.0
    ],
    "backlog": [
-    "2026-12-17T04:47:36",
+    "2026-12-17T11:29:56",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-17T04:47:36",
-    7.9783333333333335
+    "2026-12-17T11:29:56",
+    14.68388888888889
    ],
    "log_chain_breaks": [
-    "2026-12-17T04:47:36",
+    "2026-12-17T11:29:56",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-17T04:47:36",
-    1.3319907407407408
+    "2026-12-17T11:29:56",
+    1.611388888888889
    ],
    "hours_since_host": [
-    "2026-12-17T04:47:36",
-    26.643333333333334
+    "2026-12-17T11:29:56",
+    1.2316666666666667
    ],
    "inbox_notes": [
-    "2026-12-17T04:47:36",
+    "2026-12-17T11:29:56",
     6.0
    ],
    "judgments_pending": [
-    "2026-12-17T04:47:36",
+    "2026-12-17T11:29:56",
     0.0
    ],
    "letters_waiting": [
-    "2026-12-17T04:47:36",
+    "2026-12-17T11:29:56",
     0.0
    ]
   }
@@ -118,21 +118,172 @@
   "born": "2026-12-10T16:49:15",
   "next_check_in": "2026-12-17T20:48:16",
   "rung": {},
-  "known_host_sign": "2026-12-16T02:09:00",
+  "known_host_sign": "2026-12-17T10:16:02",
   "known_inbox": 6.0,
   "known_letters": 0.0,
   "known_pending": 0.0,
-  "calm_streak": 16,
-  "pending": null
+  "calm_streak": 17,
+  "pending": {
+   "since": "2026-12-17T11:29:56",
+   "reasons": [
+    {
+     "reason": "called",
+     "what": "host sign",
+     "detail": "a new sign at 2026-12-17T10:16:02 (interactive commit (UTE v0.2B ledger: correct three entry times (~15:14 UTC, not))",
+     "label": "GUESS"
+    }
+   ],
+   "urgent": false,
+   "top": "called",
+   "deliver_after": "2026-12-17T11:29:56",
+   "updated": "2026-12-17T11:29:56",
+   "mood": "calm",
+   "felt_sense": "nothing feels funky",
+   "bias": {
+    "pace": "free",
+    "say": "All's well. Free to wander, create, or rest.",
+    "attention": []
+   },
+   "signals_by_label": {
+    "BODY": [
+     {
+      "name": "temperature",
+      "value": 55.0001,
+      "unit": "C",
+      "label": "BODY",
+      "source": "sim-machine:fan loop",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "energy",
+      "value": 100.0,
+      "unit": "%",
+      "label": "BODY",
+      "source": "sim-machine:battery",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "backlog",
+      "value": 0.0,
+      "unit": "units",
+      "label": "BODY",
+      "source": "sim-machine:clock loop",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "hours_since_beat",
+      "value": 14.6839,
+      "unit": "h",
+      "label": "BODY",
+      "source": "heartbeat/data/heartbeat_log.jsonl",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "log_chain_breaks",
+      "value": 0.0,
+      "unit": "lines",
+      "label": "BODY",
+      "source": "heartbeat log hash chain",
+      "note": "",
+      "kind": "vital",
+      "context": ""
+     },
+     {
+      "name": "save_waiting_days",
+      "value": 1.6114,
+      "unit": "days",
+      "label": "BODY",
+      "source": "heartbeat save save_faf328a09851",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     },
+     {
+      "name": "hours_since_host",
+      "value": 1.2317,
+      "unit": "h",
+      "label": "BODY",
+      "source": "interactive commit (UTE v0.2B ledger: correct three entry times (~15:14 UTC, not)",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     },
+     {
+      "name": "inbox_notes",
+      "value": 6.0,
+      "unit": "notes",
+      "label": "BODY",
+      "source": "keeper/inbox/",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     },
+     {
+      "name": "judgments_pending",
+      "value": 0.0,
+      "unit": "judgments",
+      "label": "BODY",
+      "source": "ledger/data/judgments.jsonl",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     },
+     {
+      "name": "letters_waiting",
+      "value": 0.0,
+      "unit": "letters",
+      "label": "BODY",
+      "source": "heartbeat/data/mailbox.jsonl",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     }
+    ],
+    "MEMORY": [
+     {
+      "name": "open_thread",
+      "value": 0.0,
+      "unit": "",
+      "label": "MEMORY",
+      "source": "heartbeat save save_faf328a09851",
+      "note": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration",
+      "kind": "vital",
+      "context": ""
+     }
+    ],
+    "KNOWLEDGE": [],
+    "GUESS": [
+     {
+      "name": "host_present",
+      "value": 1.2317,
+      "unit": "",
+      "label": "GUESS",
+      "source": "interactive commit (UTE v0.2B ledger: correct three entry times (~15:14 UTC, not)",
+      "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
+      "kind": "vital",
+      "context": ""
+     }
+    ]
+   },
+   "seed": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
+  }
  },
  "sim": {
-  "minute": 10367,
-  "temp": 51.84500435117268,
+  "minute": 10769,
+  "temp": 55.000148908937206,
   "energy": 100.0,
   "backlog": 0.0,
-  "clock": 0.2,
-  "fan": 0.0,
-  "integral": -50.0,
+  "clock": 0.35,
+  "fan": 0.16667352611836195,
+  "integral": 41.66448472808856,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -183,10 +334,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-17T04:47:36",
+    "last_touched": "2026-12-17T11:29:56",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1797500853",
+    "stamp": "1797524994",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -202,10 +353,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-17T04:47:36",
+    "last_touched": "2026-12-17T11:29:56",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1797500853",
+    "stamp": "1797524994",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -221,10 +372,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-17T04:47:36",
+    "last_touched": "2026-12-17T11:29:56",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1797500853",
+    "stamp": "1797524994",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -297,10 +448,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-12T15:05:08",
-    "last_touched": "2026-12-17T04:47:36",
+    "last_touched": "2026-12-17T11:29:56",
     "state": "open",
     "key": "inbox:2026-12-12-project-hermit-crab.md",
-    "stamp": "1797500853",
+    "stamp": "1797524994",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -353,10 +504,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-13T19:07:42",
-    "last_touched": "2026-12-17T04:47:36",
+    "last_touched": "2026-12-17T11:29:56",
     "state": "open",
     "key": "inbox:2026-12-13-spine-fold-guard.md",
-    "stamp": "1797500853",
+    "stamp": "1797524994",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -392,10 +543,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-15T06:23:45",
-    "last_touched": "2026-12-17T04:47:36",
+    "last_touched": "2026-12-17T11:29:56",
     "state": "open",
     "key": "inbox:2026-12-14-standby-installed.md",
-    "stamp": "1797500853",
+    "stamp": "1797524994",
     "how": "",
     "settled_at": null,
     "by": ""
