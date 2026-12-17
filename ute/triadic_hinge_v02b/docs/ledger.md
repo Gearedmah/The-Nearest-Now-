@@ -33,7 +33,7 @@ model**, **conjecture**, **contradicted**, **physically validated**.
   the last ticks of a finite-horizon run at all. It sees the last 500 readings
   as simultaneous. The field `window_time_record_as_resolved_by_elapsed_clock`
   records what such a clock reads.
-- **L-B-002** · ~15:20 UTC · scoring choices made after the run, named here so
+- **L-B-002** · ~15:14 UTC · scoring choices made after the run, named here so
   they can be judged. (a) B-12 says C3's per-time rates "grow without bound"
   and that C1 and C2 generate "a finite total", with no number. The scorer
   counts the first as the end window running at over 1000 times C0's per-kick
@@ -43,13 +43,13 @@ model**, **conjecture**, **contradicted**, **physically validated**.
   expected 7 laws shared with v0.2's `clocks.json`; there are 8 (constant and
   ascending are not v0.2B arms). Corrected in the scorer before the scorecard
   was written.
-- **L-B-003** · ~15:20 UTC · prediction failed: **B-08** (h axis). Floored C1
+- **L-B-003** · ~15:14 UTC · prediction failed: **B-08** (h axis). Floored C1
   on the h axis ends at 0.187 nats per kick, 0.68 of the a−b frozen value
   0.276; the bar was within 20%. The a−b axis hits (1.11), and floored C2 hits
   on both axes (0.97, 0.83). The h-axis half was marked a guess on top of the
   a−b curve; the guess was wrong. Status: **contradicted** for the h axis.
   The frozen curve is an a−b curve and should not be carried to the h axis.
-- **L-B-004** · ~15:20 UTC · prediction failed under the post-freeze bar of
+- **L-B-004** · ~15:14 UTC · prediction failed under the post-freeze bar of
   L-B-002 (a): **B-12** for the stretched law only. C3 makes all 2000 kicks
   before every Zeno point (the frozen part holds), but under the stretched law
   the end window runs at 78 times C0's per-kick rate, short of the 1000 times
