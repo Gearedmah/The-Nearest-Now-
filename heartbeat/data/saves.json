@@ -205,9 +205,10 @@
   {
     "id": "save_faf328a09851",
     "time": "2026-12-15T20:49:32",
-    "pings_passed": 1,
+    "pings_passed": 2,
     "passed_by": [
-      "evt_b7782afdbd"
+      "evt_b7782afdbd",
+      "evt_9357e0e4f3"
     ],
     "working": false,
     "prev_working": null,
