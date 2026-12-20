@@ -1,1 +1,143 @@
-null
+{
+ "since": "2026-12-20T17:19:25",
+ "reasons": [
+  {
+   "reason": "creative",
+   "what": "free time",
+   "detail": "all's been well; something to play with",
+   "label": "MEMORY",
+   "seed": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
+  }
+ ],
+ "urgent": false,
+ "top": "creative",
+ "deliver_after": "2026-12-20T17:19:25",
+ "updated": "2026-12-20T17:19:25",
+ "mood": "calm",
+ "felt_sense": "nothing feels funky",
+ "bias": {
+  "pace": "free",
+  "say": "All's well. Free to wander, create, or rest.",
+  "attention": []
+ },
+ "signals_by_label": {
+  "BODY": [
+   {
+    "name": "temperature",
+    "value": 55.0,
+    "unit": "C",
+    "label": "BODY",
+    "source": "sim-machine:fan loop",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "energy",
+    "value": 100.0,
+    "unit": "%",
+    "label": "BODY",
+    "source": "sim-machine:battery",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "backlog",
+    "value": 0.0,
+    "unit": "units",
+    "label": "BODY",
+    "source": "sim-machine:clock loop",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "hours_since_beat",
+    "value": 20.5142,
+    "unit": "h",
+    "label": "BODY",
+    "source": "heartbeat/data/heartbeat_log.jsonl",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "log_chain_breaks",
+    "value": 0.0,
+    "unit": "lines",
+    "label": "BODY",
+    "source": "heartbeat log hash chain",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "hours_since_host",
+    "value": 42.1258,
+    "unit": "h",
+    "label": "BODY",
+    "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "inbox_notes",
+    "value": 6.0,
+    "unit": "notes",
+    "label": "BODY",
+    "source": "keeper/inbox/",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "judgments_pending",
+    "value": 0.0,
+    "unit": "judgments",
+    "label": "BODY",
+    "source": "ledger/data/judgments.jsonl",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "letters_waiting",
+    "value": 0.0,
+    "unit": "letters",
+    "label": "BODY",
+    "source": "heartbeat/data/mailbox.jsonl",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   }
+  ],
+  "MEMORY": [
+   {
+    "name": "open_thread",
+    "value": 0.0,
+    "unit": "",
+    "label": "MEMORY",
+    "source": "heartbeat save save_faf328a09851",
+    "note": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration",
+    "kind": "vital",
+    "context": ""
+   }
+  ],
+  "KNOWLEDGE": [],
+  "GUESS": [
+   {
+    "name": "host_present",
+    "value": 42.1258,
+    "unit": "",
+    "label": "GUESS",
+    "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
+    "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
+    "kind": "vital",
+    "context": ""
+   }
+  ]
+ },
+ "seed": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
+}
