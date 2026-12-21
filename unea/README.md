@@ -35,6 +35,8 @@ Added in v0.2:
 - **Move.** `{"move": [item, from, to]}` moves all of an item.
 - **Calendar.** `calendar` counts winters. A line marked `"own": true` is the author's
   own wording, and the page can show which lines those are.
+- **Save name.** The browser files a game under the story's title. If you rename a story,
+  set `saveAs` to its old title so saved games still open.
 
 ## What it doesn't do
 

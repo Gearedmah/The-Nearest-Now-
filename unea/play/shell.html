@@ -70,7 +70,7 @@ const story = JSON.parse(document.getElementById('story').textContent);
 const pics = JSON.parse(document.getElementById('pics').textContent);
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
-const KEY = 'unea:' + story.title;
+const KEY = 'unea:' + (story.saveAs || story.title); // saveAs keeps old saves when a story is renamed
 const clock = () => new Date().toISOString();
 const store = {
   get() { try { return localStorage.getItem(KEY); } catch { return null; } },
