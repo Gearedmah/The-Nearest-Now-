@@ -219,5 +219,18 @@
       "open_thread": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
     },
     "checksum": "183b23f3a7982f2a8c5124109cde4b3a28033d97e187fa19114f61069ad479ae"
+  },
+  {
+    "id": "save_292f678ccacf",
+    "time": "2026-12-21T14:00:18",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": "save_faf328a09851",
+    "by": "claude-code-session",
+    "state": {
+      "open_thread": "the Zero trial is open on the Parliament Mailbox (Ember joined and pushed for a paper trial); the tide card (swims/zero.py, Ember's first test passing) is posted by hand and WAKE.md step 1f keeps it nightly once branch claude/dreamy-hypatia-8r0qmg is merged to main; next: Sean's merge, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
+    },
+    "checksum": "c58f35be67ccd0fde981fad17dd925ff76f3395f565dde5e3f189a195c85c8d1"
   }
 ]
