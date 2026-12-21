@@ -4,26 +4,28 @@
   {
    "reason": "curiosity",
    "what": "letters_waiting",
-   "detail": "1 letter(s) to Thessik waiting in the Sol/Thessik correspondence",
+   "detail": "1.0 letters, high of its usual for 2 checks",
    "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "curiosity",
  "deliver_after": "2026-12-21T07:00:00",
- "updated": "2026-12-21T02:52:32",
+ "updated": "2026-12-21T12:51:51",
  "mood": "calm",
- "felt_sense": "nothing feels funky",
+ "felt_sense": "calm: letters_waiting: 1.0 letters, high of its usual for 2 checks [BODY]",
  "bias": {
   "pace": "free",
   "say": "All's well. Free to wander, create, or rest.",
-  "attention": []
+  "attention": [
+   "letters_waiting"
+  ]
  },
  "signals_by_label": {
   "BODY": [
    {
     "name": "temperature",
-    "value": 52.0905,
+    "value": 55.0,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -53,7 +55,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 6.0683,
+    "value": 16.0569,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -73,7 +75,7 @@
    },
    {
     "name": "hours_since_host",
-    "value": 51.6778,
+    "value": 61.6664,
     "unit": "h",
     "label": "BODY",
     "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
@@ -138,7 +140,7 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 51.6778,
+    "value": 61.6664,
     "unit": "",
     "label": "GUESS",
     "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
