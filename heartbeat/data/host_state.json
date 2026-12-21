@@ -1,8 +1,7 @@
 {
-  "liveness": "STANDBY",
-  "probation_pings": 26,
+  "liveness": "ALIVE",
+  "probation_pings": 27,
   "challenge_history": [
-    "ok 3317",
     "ok 6443",
     "ok 5918",
     "ok 1286",
@@ -21,11 +20,12 @@
     "ok 9060",
     "ok 6911",
     "ok 2030",
-    "ok 3104"
+    "ok 3104",
+    "ok 3761"
   ],
-  "standby_entered_at": "2026-12-20T20:48:26",
+  "standby_entered_at": null,
   "standby_backoff_step": 0,
-  "next_retry_at": "2026-12-20T21:18:26",
-  "standby_snapshot_saved": true,
-  "standby_snapshot_id": "save_faf328a09851"
+  "next_retry_at": null,
+  "standby_snapshot_saved": false,
+  "standby_snapshot_id": null
 }
