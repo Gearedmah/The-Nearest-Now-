@@ -1,0 +1,21 @@
+name: Unea engine tests
+
+on:
+  push:
+    paths: ["unea/**", ".github/workflows/unea-tests.yml"]
+  pull_request:
+    paths: ["unea/**", ".github/workflows/unea-tests.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unea
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test test/*.test.mjs
+      - run: node build.mjs stories/demo.json dist/demo.html

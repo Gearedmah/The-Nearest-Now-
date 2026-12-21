@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#eef0ea;--page:#fafbf7;--ink:#1f2421;--dim:#5c655f;--line:#cfd5cc;--leaf:#6a3a86;--leafbg:#efe6f4;--world:#1e6a5c}
+@media (prefers-color-scheme:dark){:root{--bg:#121413;--page:#1a1d1b;--ink:#e6eae3;--dim:#9aa59d;--line:#343a36;--leaf:#c79be2;--leafbg:#2b2232;--world:#74c9b4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{max-width:40rem;min-height:100vh;margin:0 auto;padding:1rem 1.25rem 3rem;background:var(--page);display:flex;flex-direction:column}
+.ui,button,header,footer,dialog{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;gap:1rem;color:var(--dim);font-size:.875rem;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+h1,h2{font-weight:600;line-height:1.25;text-wrap:balance}
+h1{font-size:1.65rem;margin:1.75rem 0 1rem}h1:focus{outline:none}
+h2{font-size:1.2rem;margin:0 0 .75rem}
+p{margin:0 0 1rem}
+#choices{display:grid;gap:.6rem;margin:1rem 0 2rem}
+button{font-size:1rem;line-height:1.4;color:inherit;background:none;border:1px solid var(--line);border-radius:.4rem;padding:.7rem .9rem;min-height:2.75rem;cursor:pointer}
+#choices button{text-align:left;width:100%}
+button:hover:not(:disabled){border-color:var(--leaf);background:var(--leafbg)}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+button:disabled{cursor:default;color:var(--dim);border-style:dashed}
+small{display:block;font-size:.875rem;color:var(--dim)}
+.dreamt small{color:var(--leaf)}
+#pack{margin-top:auto;border-top:1px solid var(--line);padding-top:1rem;font-size:.9rem;color:var(--dim)}
+#pack div{margin-bottom:.35rem;font-variant-numeric:tabular-nums}
+#pack b{color:var(--ink);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+nav button,dialog button{font-size:.9rem;padding:.45rem .8rem}
+footer{margin-top:1.5rem;font-size:.8125rem;color:var(--dim)}
+dialog{color:var(--ink);background:var(--page);border:1px solid var(--line);border-radius:.6rem;width:min(40rem,calc(100vw - 1.5rem));max-height:88vh;padding:1.25rem;overflow:auto}
+dialog::backdrop{background:#0009}
+dialog p{font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.day{font:600 .875rem system-ui,sans-serif;color:var(--dim);margin:1.4rem 0 .4rem}
+.entry{font-family:Georgia,"Iowan Old Style",serif;margin:0 0 .6rem;font-size:1.05rem}
+.entry.world{color:var(--world);font-style:italic}
+.entry.dream{color:var(--leaf);padding-left:.9rem;border-left:2px solid var(--leaf)}
+#note{color:var(--leaf);min-height:1.4em;font-size:.9rem;margin:.6rem 0 0}
+@media (prefers-reduced-motion:no-preference){#scene.in{animation:in .3s ease-out}@keyframes in{from{opacity:0}}}
+</style>
+</head>
+<body>
+<main>
+  <header><span id="when"></span><span id="where"></span></header>
+  <div id="note" class="ui" role="status"></div>
+  <section id="scene"></section>
+  <div id="choices"></div>
+  <section id="pack" class="ui">
+    <div id="who"></div><div id="load"></div>
+    <nav>
+      <button id="bJournal">Journal</button><button id="bRest">Rest here</button>
+      <button id="bWake">Wake</button><button id="bMore">Keep or restart</button>
+    </nav>
+  </section>
+  <footer id="credit"></footer>
+</main>
+<dialog id="dlg"></dialog>
+<script type="application/json" id="story">__STORY__</script>
+<script>__ENGINE__</script>
+<script>
+'use strict';
+const story = JSON.parse(document.getElementById('story').textContent);
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const KEY = 'unea:' + story.title;
+const clock = () => new Date().toISOString();
+const store = {
+  get() { try { return localStorage.getItem(KEY); } catch { return null; } },
+  set(v) { try { localStorage.setItem(KEY, v); return true; } catch { return false; } },
+};
+let game = null, told = false;
+
+const time = (w) => { const h = Math.floor(w.hour), m = Math.floor((w.hour - h) * 60); return `Day ${w.day}, ${h}:${String(m).padStart(2, '0')}`; };
+function say(t) { $('note').textContent = t || ''; }
+function save() {
+  if (!store.set(JSON.stringify(game.events)) && !told) { told = true; say('This page can\'t save here. Use “Keep or restart” to download your game.'); }
+}
+
+function journalInto(box) {
+  let day = null;
+  const lines = game.journal();
+  if (!lines.length) box.append(el('p', 'Nothing is written yet.'));
+  for (const j of lines) {
+    if (j.when.day !== day) { day = j.when.day; box.append(el('div', 'Day ' + day, 'day')); }
+    const p = el('p', j.what, 'entry' + (j.by === 'world' ? ' world' : '') + (j.dreamt ? ' dream' : ''));
+    if (j.by === 'world') p.append(el('small', `While you were elsewhere: ${j.where}, ${time(j.when)}`));
+    if (j.dreamt) p.append(el('small', 'You dreamt this.'));
+    box.append(p);
+  }
+}
+
+function draw(focus) {
+  const v = game.view(), s = $('scene');
+  $('when').textContent = `${time(v.when)} of ${story.hoursPerDay}`;
+  $('where').textContent = v.place;
+  s.replaceChildren(); s.className = ''; void s.offsetWidth; s.className = 'in';
+  const h = el('h1', v.title); h.tabIndex = -1; s.append(h);
+  v.text.forEach((t) => s.append(el('p', t)));
+  if (v.end) journalInto(s);
+  $('choices').replaceChildren(...v.choices.map((c) => {
+    const b = el('button', c.text, c.dreamt ? 'dreamt' : '');
+    b.disabled = !c.ok;
+    if (c.why) b.append(el('small', c.why));
+    else if (c.dreamt) b.append(el('small', 'You did this in the dream.'));
+    b.onclick = () => { say(); game.choose(c.i); save(); draw(true); };
+    return b;
+  }));
+  $('who').replaceChildren(el('b', v.who), ` · strength ${v.stats.strength} · mental ${v.stats.mental} · endurance ${v.stats.endurance}`);
+  $('load').textContent = `Carrying ${v.weight} of ${v.capacity}: ` + (v.items.map((i) => (i.n > 1 ? `${i.n} ${i.name}` : i.name)).join(', ') || 'nothing');
+  $('bRest').hidden = $('bWake').hidden = v.single;
+  $('bWake').disabled = !game.rests().length;
+  if (focus) { scrollTo(0, 0); h.focus({ preventScroll: true }); }
+}
+
+function open(title, fill) {
+  const d = $('dlg'); d.replaceChildren(el('h2', title)); d.setAttribute('aria-label', title);
+  const row = el('div', undefined, 'row');
+  fill(d, (label, fn) => { const b = el('button', label); b.onclick = () => { d.close(); fn(); }; row.append(b); });
+  const c = el('button', 'Close'); c.onclick = () => d.close(); if (game) row.append(c);
+  d.append(row); d.showModal(); d.scrollTop = 0;
+}
+
+function begin() {
+  open(story.title, (d, button) => {
+    d.append(el('p', 'Nothing here grows by waiting, only by doing. What you carry has weight. What you do is written down, and stays written.'));
+    d.append(el('p', 'Dreamer: you can rest, and wake there again later. What you lived after that rest stays in the journal as a dream.'));
+    d.append(el('p', 'Single life: no rests. Everything happened.'));
+    const go = (single) => () => { game = new UneaEngine.Game(story, { single, clock }); say(); save(); draw(true); };
+    button('Play as a dreamer', go(false)); button('Play a single life', go(true));
+  });
+}
+$('dlg').addEventListener('cancel', (e) => { if (!game) e.preventDefault(); });
+
+$('bJournal').onclick = () => open('Journal', (d) => journalInto(d));
+$('bRest').onclick = () => { game.rest(); save(); draw(); say('You rest. You can wake here later.'); };
+$('bWake').onclick = () => open('Wake', (d, button) => {
+  d.append(el('p', 'Everything after the rest you choose becomes a dream. It stays in your journal.'));
+  game.rests().forEach((r) => button(`${time(r.when)}, ${r.where}`, () => { game.wake(r.seq); save(); draw(true); say('You wake. It was a dream, and you remember it.'); }));
+});
+$('bMore').onclick = () => open('Keep or restart', (d, button) => {
+  d.append(el('p', 'Your game saves itself in this browser. Download a copy to move it or keep it. Starting over replaces the saved game, so download it first if you want its journal.'));
+  const file = el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.hidden = true; d.append(file);
+  file.onchange = async () => {
+    try { game = new UneaEngine.Game(story, { events: JSON.parse(await file.files[0].text()), clock }); save(); d.close(); draw(true); say('Game loaded.'); }
+    catch (e) { d.close(); say(e instanceof SyntaxError ? 'That file isn\'t a saved game.' : e.message); }
+  };
+  button('Download this game', () => {
+    const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(game.events, null, 1)], { type: 'application/json' }));
+    a.download = 'unea-ledger.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  const l = el('button', 'Load a game'); l.onclick = () => file.click(); d.append(l);
+  button('Start over', begin);
+});
+
+$('credit').textContent = story.credit || '';
+const kept = store.get();
+if (kept) { try { game = new UneaEngine.Game(story, { events: JSON.parse(kept), clock }); } catch { say('The saved game doesn\'t fit this version of the story, so this is a new one.'); } }
+if (game) draw(); else begin();
+</script>
+</body>
+</html>

@@ -2,3 +2,7 @@ __pycache__/
 .pytest_cache/
 heartbeat/data/pending_challenge.json
 heartbeat/data/*.tmp
+
+# Private story text for the Unea engine: never committed (this repo is public)
+unea/private/
+unea/dist/

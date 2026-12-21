@@ -1,0 +1,38 @@
+{
+  "title": "The Lamp on the Pier (demo)",
+  "note": "Invented for the engine's tests. Nothing here is from Unea.",
+  "hoursPerDay": 20,
+  "carryPerStrength": 5,
+  "growth": { "firstUses": 2, "harder": 1.5 },
+  "start": { "scene": "pier", "as": "keeper", "place": "the pier", "era": 1, "day": 1, "hour": 6 },
+  "items": { "oil": { "name": "oil", "weight": 4 }, "fish": { "name": "fish", "weight": 1 } },
+  "people": {
+    "keeper": { "name": "The keeper", "depth": 2, "stats": { "strength": 2, "mental": 3, "endurance": 3 }, "items": { "fish": 1 } },
+    "sister": { "name": "Her sister", "depth": 2, "stats": { "strength": 5, "mental": 2, "endurance": 4 } },
+    "gulls": { "name": "The gulls", "depth": 1 },
+    "post": { "name": "The mooring post", "depth": 0 }
+  },
+  "language": { "flag": "gullish", "words": { "hungry": { "sound": "kraa", "means": "hungry", "need": 1 } } },
+  "counters": {
+    "hunger": { "start": 0, "perHour": 1, "min": -50, "while": { "flag": "deal" },
+      "lines": [ { "at": 30, "what": "The gulls left the pier and came looking.", "where": "over the marsh" } ] }
+  },
+  "interrupts": [ { "if": { "all": [ { "counter": ["hunger", 30] }, { "flag": "deal" } ] }, "scene": "gulls" } ],
+  "scenes": {
+    "pier": { "title": "The pier", "place": "the pier",
+      "text": [ "The lamp is out. The gulls say [[hungry]].", { "if": { "remembers": ["gulls", "deal"] }, "text": "They remember you." } ],
+      "choices": [
+        { "text": "Listen to the gulls", "do": [ { "add": ["gullish", 1] }, { "use": ["mental", 1] }, { "hours": 1 } ], "goto": "pier", "log": "I listened to the gulls." },
+        { "text": "Promise them fish", "if": { "not": { "flag": "deal" } }, "do": [ { "item": ["fish", -1] }, { "set": ["deal", true] }, { "tell": ["gulls", "deal"] } ], "goto": "pier", "log": "I struck a deal with the gulls." },
+        { "text": "Haul one can of oil", "do": [ { "use": ["strength", 1] }, { "item": ["oil", 1] } ], "goto": "pier", "log": "I hauled oil." },
+        { "text": "Lift the great lens", "need": { "if": { "stat": ["strength", 6] }, "why": "You are not strong enough to lift this." }, "goto": "inland" },
+        { "text": "Wait a whole day", "do": [ { "hours": 20 } ], "goto": "pier" },
+        { "text": "Send your sister", "do": [ { "as": "sister" } ], "goto": "pier" },
+        { "text": "Walk inland", "do": [ { "use": ["endurance", 1] }, { "hours": 45 } ], "goto": "inland", "log": "I walked inland." }
+      ] },
+    "gulls": { "title": "Wings", "text": "White wings, all at once.",
+      "choices": [ { "text": "Say sorry", "do": [ { "counter": ["hunger", -40] }, { "rearm": "hunger" } ], "goto": "@return", "log": "I made it right with the gulls." },
+        { "text": "Cover your head", "goto": "@return", "log": "I covered my head." } ] },
+    "inland": { "title": "Inland", "place": "the inn", "text": "A dry bed.", "end": true }
+  }
+}
