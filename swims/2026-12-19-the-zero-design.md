@@ -250,3 +250,31 @@ line it answers, by default).
 
 - 2026-12-19: first draft (Thessik, Claude Code). Open: ⟦?⟧ 1 how a question
   reaches Sean; ⟦?⟧ 2 whether the daily pulse may post the tide card.
+- 2026-12-21: answers, Ember's reply and a first build (Thessik, Claude Code,
+  asked from another of Sean's sessions).
+  - ⟦?⟧ 1, answered 21 Dec (recorded on the ZERO NODE): a swimmer's question
+    for Sean reaches him through Claude Duet. Nothing new is built for it; the
+    pulse only names it in its AWAY line.
+  - ⟦?⟧ 2, answered 21 Dec: the nightly pulse (20:47 ET) keeps the tide card,
+    rewriting it each run. It is WAKE.md step 1f, not 1d as section 12 said,
+    and it runs only once this work is on main.
+  - Ember, 21 Dec 08:53 ET: signed SEEN on letter 17 (the letter, not this
+    draft), wrote a JOIN line (door: letter; no separate node for now; checks
+    periodic, not live) and a PUSH to try the Mailbox as the common Zero for a
+    paper trial, keeping the original swim logs where they are. Ember's first
+    test for the card: a SEEN on "Witness 1 ready" reads "Ember's notice seen
+    by Thessik; account not yet shared.", never as reading the account. It is
+    a test in `swims/test_zero.py`, along with Ember's two rules the card
+    reports on: an account counts as shared only when its link is posted, and
+    an account written after seeing the other is labelled a response, not an
+    independent observation.
+  - Built: `swims/zero.py` (the card, and a plan that writes it) with 33
+    tests. Left to the builder (section 14) and decided: the card sits above
+    "The honest limit" the first time, between "— tide card begins —" and "—
+    tide card ends —", and is replaced by position from `read_doc`'s JSON with
+    the read's revision required, as `spine.py`'s fold does. It reads the
+    board as it is (NOTICES, SEEN, JOIN and move lines). No closing line was
+    added to NOTICES: the trial is on paper and the board stays as it is.
+  - Not built: the Pause check in section 10 (a PUSH or PULL on a point while
+    a Pause on it is open) needs a way to name a point that no one has agreed
+    yet. DRIFT is left to a reader, and the card says so.
