@@ -62,18 +62,21 @@ body.void{--bg:#000;--page:#050506;--ink:#e9e6f0;--dim:#a39fb0;--line:#35313f;--
 </main>
 <dialog id="dlg"></dialog>
 <script type="application/json" id="story">__STORY__</script>
+<script type="application/json" id="earlier">__EARLIER__</script>
 <script type="application/json" id="pics">__PICS__</script>
 <script>__ENGINE__</script>
 <script>
 'use strict';
 const story = JSON.parse(document.getElementById('story').textContent);
+const earlier = JSON.parse(document.getElementById('earlier').textContent);
 const pics = JSON.parse(document.getElementById('pics').textContent);
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
-const KEY = 'unea:' + (story.saveAs || story.title); // saveAs keeps old saves when a story is renamed
+const keyOf = (s) => 'unea:' + (s.saveAs || s.title);
+const KEY = keyOf(story); // saveAs keeps old saves when a story is renamed
 const clock = () => new Date().toISOString();
 const store = {
-  get() { try { return localStorage.getItem(KEY); } catch { return null; } },
+  get(k) { try { return localStorage.getItem(k || KEY); } catch { return null; } },
   set(v) { try { localStorage.setItem(KEY, v); return true; } catch { return false; } },
 };
 let game = null, told = false;
@@ -85,7 +88,7 @@ function save() {
 }
 
 function journalInto(box) {
-  let day = null;
+  let day = null, past = false;
   const lines = game.journal();
   if (!lines.length) box.append(el('p', 'Nothing is written yet.'));
   for (const j of lines) {
@@ -93,6 +96,8 @@ function journalInto(box) {
     const p = el('p', j.what, 'entry' + (j.by === 'world' ? ' world' : '') + (j.dreamt ? ' dream' : ''));
     if (j.by === 'world' && !j.inner) p.append(el('small', `While you were elsewhere: ${j.where}, ${time(j.when)}`));
     if (j.void) p.append(el('small', 'In the Void.'));
+    if (j.earlier && !past) { past = true; box.insertBefore(el('h2', earlier ? earlier.title : 'Before'), box.lastChild); }
+    if (!j.earlier && past === true) { past = 'over'; box.insertBefore(el('h2', story.title), box.lastChild); }
     if (j.dreamt) p.append(el('small', 'You dreamt this.'));
     box.append(p);
   }
@@ -134,8 +139,23 @@ function open(title, fill) {
   d.append(row); d.showModal(); d.scrollTop = 0;
 }
 
+/** A finished game of the story before this one: from this browser, or from a file. */
+function bring(d) {
+  const start = (events) => { game = new UneaEngine.Game(story, { earlier: { story: earlier, events }, single: !!(events[0] || {}).single, clock }); save(); d.close(); draw(true); say('Your earlier game came with you.'); };
+  const why = el('p', '', 'ui'); why.setAttribute('role', 'alert');
+  const tried = (fn) => async () => { try { start(JSON.parse(await fn())); } catch (e) { why.textContent = e instanceof SyntaxError ? 'That file isn\'t a saved game.' : e.message; } };
+  const box = el('div', undefined, 'row'), kept = store.get(keyOf(earlier));
+  d.append(el('p', `If you finished ${earlier.title}, bring that game. What you did there still counts here.`));
+  if (kept) { const b = el('button', 'Go on from my finished game'); b.onclick = tried(() => kept); box.append(b); }
+  const file = el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.hidden = true;
+  const b = el('button', kept ? 'Bring a different saved game' : 'Bring my saved game'); b.onclick = () => file.click();
+  file.onchange = tried(() => file.files[0].text());
+  box.append(b, file); d.append(box, why, el('p', `To get that file, open ${earlier.title}, tap “Keep or restart”, then “Download this game”. Or start fresh, and answer a few questions about how it went:`));
+}
+
 function begin() {
   open(story.title, (d, button) => {
+    if (earlier) bring(d);
     d.append(el('p', 'Nothing here grows by waiting, only by doing. What you carry has weight. What you do is written down, and stays written.'));
     d.append(el('p', 'Dreamer: you can rest, and wake there again later. What you lived after that rest stays in the journal as a dream.'));
     d.append(el('p', 'Single life: no rests. Everything happened.'));

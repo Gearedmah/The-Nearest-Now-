@@ -234,3 +234,43 @@ test('a story can open saves from the older versions it names, and no others', (
   const bad = JSON.parse(JSON.stringify(g.events)); bad[1].what = 'changed';
   assert.throws(() => new E.Game(next, { events: bad }), /changed after/);
 });
+
+// ---- carrying a finished story into the next one -------------------------
+const first = () => { const s = story(); s.scenes.pier.choices[4].goto = 'done'; s.scenes.done = { text: ['Done.'], end: true };
+  s.scenes.pier.choices[4].do = [{ set: ['brave', true] }, { use: ['strength', 2] }, { item: ['fish', 1] }, { hours: 1 }]; s.scenes.pier.choices[4].log = 'I waited.'; return s; };
+const second = () => { const s = story(); s.title = 'Two'; s.start.day = 9; s.scenes.back = { text: ['Back.'], choices: [{ text: 'Go on', goto: 'pier', do: [] }] };
+  s.continues = { file: 'one.json', scene: 'back', drop: ['dull'] }; return s; };
+
+test('a finished story carries its person into the next one, and the ledger says so', () => {
+  const one = new E.Game(first()); one.choose(WAIT); const was = one.state;
+  const g = new E.Game(second(), { earlier: { story: first(), events: one.events } });
+  assert.equal(g.view().scene, 'back'); assert.equal(g.view().when.day, 9); assert.equal(g.state.flags.brave, true);
+  assert.deepEqual(g.view().stats, was.people.keeper.stats); assert.equal(g.state.people.keeper.items.fish, was.people.keeper.items.fish);
+  assert.deepEqual(g.journal().map((j) => [j.what, j.earlier]).at(-1), ['I waited.', true]);
+  const again = new E.Game(second(), { events: g.events }); assert.deepEqual(again.state, g.state);
+  const seq = g.rest(); g.choose(g.view().choices[0].i); g.wake(seq); assert.equal(g.state.flags.brave, true); // waking keeps what was carried
+  const bad = g.events; bad[0].carried.flags.brave = false; assert.throws(() => new E.Game(second(), { events: bad }), /changed after/);
+});
+
+test('only an ended, unbroken save of the right story is carried', () => {
+  const g = new E.Game(first());
+  assert.throws(() => new E.Game(second(), { earlier: { story: first(), events: g.events } }), /isn't finished/);
+  g.choose(WAIT); const bad = g.events; bad[1].scene = 'gulls';
+  assert.throws(() => new E.Game(second(), { earlier: { story: first(), events: bad } }), /changed after/);
+  assert.throws(() => new E.Game(second(), { earlier: { story: story(), events: g.events } }), /another version/);
+  assert.throws(() => new E.Game(story(), { earlier: { story: first(), events: g.events } }), /doesn't continue/);
+});
+
+test('dreams, dropped flags and things the next story has no name for stay behind', () => {
+  const a = first(); a.items.kite = { name: 'kite', weight: 0 }; a.people.keeper.items.kite = 1;
+  a.scenes.pier.choices[4].do.push({ set: ['dull', 1] }); a.scenes.pier.choices[0].log = 'I listened.';
+  const one = new E.Game(a); const seq = one.rest(); one.choose(LISTEN); one.wake(seq); one.choose(WAIT);
+  const g = new E.Game(second(), { earlier: { story: a, events: one.events } });
+  assert.equal('kite' in g.state.people.keeper.items, false); assert.equal('dull' in g.state.flags, false);
+  assert.equal(g.journal().some((j) => j.what === 'I listened.'), false);
+});
+
+test('a story that continues must name a file and a real scene', () => {
+  const s = second(); s.continues = { file: '../one.json', scene: 'nowhere' };
+  assert.match(E.checkStory(s).join(), /plain file name.*no scene "nowhere"/);
+});

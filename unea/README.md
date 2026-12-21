@@ -39,6 +39,12 @@ Added in v0.2:
   set `saveAs` to its old title, and list the old version's mark (the `story` value in a save's first event) in
   `accepts`. Only do that when no choice or effect has changed.
 
+- **Going on from an earlier story.** `"continues": {"file", "scene", "drop"}` names the
+  story before this one, the scene to open at when a finished game is brought along, and
+  any flags to leave behind. The page then offers to take up that game, from this browser
+  or from a downloaded file. What was done, carried, learnt and written comes too; dreams
+  don't. Without an earlier game the story starts at its usual first scene.
+
 ## What it doesn't do
 
 - The marks catch an edited, missing or reordered event. They don't catch events

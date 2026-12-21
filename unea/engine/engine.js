@@ -108,6 +108,10 @@
       if (!/^[\w-]+\.(jpg|png|webp|svg)$/.test(m.file || '')) bad.push(`image ${id}: needs a plain file name`);
       if (!m.alt) bad.push(`image ${id}: needs "alt", for players who can't see it`);
     }
+    if (s.continues) {
+      if (!/^[\w-]+\.json$/.test(s.continues.file || '')) bad.push('continues.file needs a plain file name');
+      goto(s.continues.scene, 'continues');
+    }
     if (!s.start || !own(scenes, s.start.scene)) bad.push('start.scene is missing');
     if (!s.start || !own(people, s.start.as)) bad.push('start.as is missing');
     for (const [id, p] of Object.entries(people)) {
@@ -223,7 +227,7 @@
   }
   const capacity = (story, st, who) => st.people[who].stats ? st.people[who].stats.strength * (story.carryPerStrength || 5) : Infinity;
 
-  function firstState(story) {
+  function firstState(story, carried) {
     const people = {};
     for (const [id, p] of Object.entries(story.people)) {
       people[id] = {
@@ -233,8 +237,36 @@
     }
     const counters = {};
     for (const [id, c] of Object.entries(story.counters || {})) counters[id] = c.start || 0;
-    return { hours: (story.start.day - 1) * story.hoursPerDay + story.start.hour, place: story.start.place, as: story.start.as,
+    const st = { hours: (story.start.day - 1) * story.hoursPerDay + story.start.hour, place: story.start.place, as: story.start.as,
       scene: null, ret: null, inInterrupt: null, flags: {}, people, counters, fired: {} };
+    if (carried) {
+      st.flags = copy(carried.flags); Object.assign(st.counters, carried.counters);
+      for (const [id, p] of Object.entries(carried.people)) Object.assign(people[id], copy(p));
+    }
+    return st;
+  }
+
+  /** What a finished story hands to the one after it: people both stories know,
+   *  what they carry and remember, flags, shared counters, and the journal. */
+  function carry(story, earlier) {
+    if (!story.continues) throw new Error('This story doesn\'t continue another one');
+    const g = new Game(earlier.story, { events: earlier.events });
+    if (!earlier.story.scenes[g.state.scene].end) throw new Error('That game isn\'t finished yet. Play it to its end, then bring it here.');
+    const both = (a, b) => Object.keys(a || {}).filter((k) => Object.prototype.hasOwnProperty.call(b || {}, k));
+    const pick = (o, ks) => Object.fromEntries(ks.map((k) => [k, copy(o[k])]));
+    const drop = story.continues.drop || [];
+    return {
+      flags: pick(g.state.flags, Object.keys(g.state.flags).filter((k) => !drop.includes(k))),
+      counters: pick(g.state.counters, both(g.state.counters, story.counters)),
+      people: Object.fromEntries(both(g.state.people, story.people).map((id) => {
+        const p = copy(g.state.people[id]);
+        p.items = pick(p.items, both(p.items, story.items));
+        if (!p.stats) delete p.stats; // a person may gain stats in the next story
+        return [id, p];
+      })),
+      journal: g.journal().filter((j) => !j.dreamt).map(({ seq, dreamt, ...j }) => j),
+      from: { story: g._events[0].story, last: g._events[g._events.length - 1].mark },
+    };
   }
 
   function step(story, st, e) {
@@ -256,7 +288,7 @@
   /** The world as the ledger says it is. Dreamt events don't count. */
   function replay(story, events) {
     const dreamt = dreamtSet(events);
-    return events.reduce((st, e) => (dreamt.has(e.seq) ? st : step(story, st, e)), firstState(story));
+    return events.reduce((st, e) => (dreamt.has(e.seq) ? st : step(story, st, e)), firstState(story, events[0] && events[0].carried));
   }
 
   /** Why a ledger can't be trusted, or null. Catches edits, gaps and reordering.
@@ -277,7 +309,8 @@
 
   // ---- a game ------------------------------------------------------------
   class Game {
-    /** opts: { single: one life, no waking; clock: () => real time text } */
+    /** opts: { single: one life, no waking; clock: () => real time text;
+     *  events: a saved game; earlier: { story, events }, a finished game this story continues } */
     constructor(story, opts) {
       const bad = checkStory(story);
       if (bad.length) throw new Error('This story can\'t run:\n' + bad.join('\n'));
@@ -291,9 +324,10 @@
         this._events = copy(opts.events);
         this.state = replay(story, this._events);
       } else {
-        this.state = firstState(story);
-        this._write({ kind: 'begin', by: 'world', story: sha256(canon(story)).slice(0, 16), single: !!opts.single });
-        this._enter(story.start.scene);
+        const carried = opts.earlier && carry(story, opts.earlier);
+        this.state = firstState(story, carried);
+        this._write({ kind: 'begin', by: 'world', story: sha256(canon(story)).slice(0, 16), single: !!opts.single, ...(carried ? { carried } : {}) });
+        this._enter(carried ? story.continues.scene : story.start.scene);
       }
     }
 
@@ -439,7 +473,8 @@
     /** What happened, in order. Dreamt lines are kept and marked. */
     journal() {
       const dreamt = dreamtSet(this._events);
-      return this._events.filter((e) => e.what).map((e) => ({ seq: e.seq, when: e.when, where: e.where, as: this.story.people[e.as].name, by: e.by, what: e.what, dreamt: dreamt.has(e.seq), void: !!e.void, inner: !!e.inner }));
+      const before = ((this._events[0].carried || {}).journal || []).map((j) => ({ ...j, dreamt: false, earlier: true }));
+      return before.concat(this._events.filter((e) => e.what).map((e) => ({ seq: e.seq, when: e.when, where: e.where, as: this.story.people[e.as].name, by: e.by, what: e.what, dreamt: dreamt.has(e.seq), void: !!e.void, inner: !!e.inner })));
     }
   }
 
