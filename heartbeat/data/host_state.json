@@ -1,5 +1,5 @@
 {
-  "liveness": "ALIVE",
+  "liveness": "STANDBY",
   "probation_pings": 26,
   "challenge_history": [
     "ok 3317",
@@ -23,9 +23,9 @@
     "ok 2030",
     "ok 3104"
   ],
-  "standby_entered_at": null,
+  "standby_entered_at": "2026-12-20T20:48:26",
   "standby_backoff_step": 0,
-  "next_retry_at": null,
-  "standby_snapshot_saved": false,
-  "standby_snapshot_id": null
+  "next_retry_at": "2026-12-20T21:18:26",
+  "standby_snapshot_saved": true,
+  "standby_snapshot_id": "save_faf328a09851"
 }
