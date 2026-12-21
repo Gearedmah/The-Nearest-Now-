@@ -164,3 +164,62 @@ test('the story check names dead ends, typos, traps and time running back', () =
   const all = E.checkStory(s).join('\n');
   for (const r of [/no scene "nowhere"/, /only runs forward/, /unknown rule/, /not an end/, /stuck/]) assert.match(all, r);
 });
+
+test('a dose helps less every time, and lines below it can fire again', () => {
+  const s = story(); s.counters.hunger.min = 0;
+  s.scenes.pier.choices[0].do = [{ dose: ['hunger', 20, 'doses'] }];
+  const g = new E.Game(s);
+  g.choose(DEAL); g.choose(HAUL); g.choose(WAIT); g.choose(WAIT); // 40, past the line at 30
+  const st = JSON.parse(JSON.stringify(g.state)); assert.ok(st.counters.hunger >= 30);
+  const drops = []; const h = new E.Game(s);
+  for (const n of [0, 1, 2]) { h.state.counters.hunger = 100; h.choose(LISTEN); drops.push(100 - h.state.counters.hunger); assert.equal(h.state.flags.doses, n + 1); }
+  assert.ok(drops[0] === 20 && drops[1] < 20 && drops[2] < drops[1]);
+  const k = new E.Game(s); k.state.counters.hunger = 35; k.state.fired['hunger:0'] = true; k.choose(LISTEN);
+  assert.equal(k.state.fired['hunger:0'], undefined);
+});
+
+test('acts in a void scene are written down as such', () => {
+  const s = story(); s.scenes.pier.void = true;
+  const g = new E.Game(s); g.choose(LISTEN);
+  assert.equal(g.journal()[0].void, true); assert.equal(g.view().void, true);
+  const w = new E.Game(story()); w.choose(LISTEN); assert.equal(w.journal()[0].void, false);
+});
+
+test('a calendar counts winters', () => {
+  const s = story(); s.calendar = { winter: 686, daysPerWinter: 2 };
+  const g = new E.Game(s); assert.deepEqual(g.view().when, { era: 1, winter: 686, day: 1, hour: 6 });
+  g.choose(WAIT); g.choose(WAIT); assert.equal(g.view().when.winter, 687); assert.equal(g.view().when.day, 1);
+});
+
+test('pictures must exist and be described; own words are marked', () => {
+  const s = story(); s.images = { a: { file: 'a.jpg' }, b: { file: '../b.jpg', alt: 'b' } }; s.scenes.pier.image = 'c';
+  const all = E.checkStory(s).join('\n');
+  for (const r of [/image a: needs "alt"/, /image b: needs a plain/, /no image "c"/]) assert.match(all, r);
+  const o = story(); o.scenes.pier.text = [{ text: 'His.', own: true }, 'Mine.'];
+  assert.deepEqual(new E.Game(o).view().own, [true, false]);
+});
+
+test('moving an item moves all of it, and respects what a person can carry', () => {
+  const s = story();
+  s.scenes.pier.choices[0].do = [{ move: ['fish', 'keeper', 'post'] }];
+  const g = new E.Game(s); g.choose(LISTEN);
+  assert.equal(g.state.people.post.items.fish, 1); assert.equal(g.state.people.keeper.items.fish, 0);
+  s.people.post.items = { oil: 9 }; s.scenes.pier.choices[0].do = [{ move: ['oil', 'post', 'keeper'] }];
+  assert.equal(new E.Game(s).view().choices[0].ok, false);
+});
+
+test('being given something weightless never counts as a dead end; paying or hauling does', () => {
+  const s = story(); s.items.coin = { name: 'coin', weight: 0 };
+  const only = (fx) => { s.scenes.gulls.choices = [{ text: 'x', goto: '@return', do: [fx] }]; return E.checkStory(s).join(); };
+  assert.equal(only({ item: ['coin', 2] }), '');
+  assert.match(only({ item: ['coin', -2] }), /stuck/); assert.match(only({ item: ['oil', 1] }), /stuck/);
+});
+
+test('"until" waits for the next time it is that hour', () => {
+  const s = story(); s.scenes.pier.choices[4].do = [{ until: 18 }]; s.scenes.pier.choices[0].do = [{ hours: 40 }, { until: 18 }];
+  const g = new E.Game(s);
+  g.choose(WAIT); assert.deepEqual([g.view().when.day, g.view().when.hour], [1, 18]);
+  g.choose(WAIT); assert.deepEqual([g.view().when.day, g.view().when.hour], [2, 18]);
+  g.choose(LISTEN); assert.deepEqual([g.view().when.day, g.view().when.hour], [4, 18]);
+  s.scenes.pier.choices[4].do = [{ until: 20 }]; assert.match(E.checkStory(s).join(), /hour of the day/);
+});

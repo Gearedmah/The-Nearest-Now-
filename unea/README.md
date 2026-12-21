@@ -1,4 +1,4 @@
-# Unea text engine v0.1
+# Unea text engine v0.2
 
 The rules of the Unea game, small enough to play as text in a browser. It exists
 to find out whether the rules are fun before anyone builds them in 3D.
@@ -24,6 +24,17 @@ a browser. `DESIGN.md` says what each rule is and why.
 - **You grow only by doing**, and carry only what you're strong enough to carry.
 - **People of depth 0 can't remember.** The story check refuses a story that
   gives them a memory.
+
+Added in v0.2:
+
+- **Pictures.** `images` in the story names files in an `images/` folder beside it;
+  each needs a description. `build.mjs` packs them into the page.
+- **Doses.** `{"dose": [counter, amount, flag]}` lowers a counter, by less every time.
+- **Void scenes.** A scene marked `"void": true` is written in the journal as such.
+- **Until.** `{"until": 20}` lets time run to the next time it is that hour.
+- **Move.** `{"move": [item, from, to]}` moves all of an item.
+- **Calendar.** `calendar` counts winters. A line marked `"own": true` is the author's
+  own wording, and the page can show which lines those are.
 
 ## What it doesn't do
 

@@ -1,4 +1,4 @@
-/* Unea text engine v0.1. Holds rules, no story. Works in Node and as a plain
+/* Unea text engine v0.2. Holds rules, no story. Works in Node and as a plain
  * browser script (global UneaEngine). See ../DESIGN.md for the why. */
 (function (root, make) {
   if (typeof module === 'object' && module.exports) module.exports = make();
@@ -67,7 +67,7 @@
   // ---- checking a story --------------------------------------------------
   const STATS = ['strength', 'mental', 'endurance'];
   const CONDS = ['flag', 'min', 'has', 'stat', 'counter', 'remembers', 'as', 'all', 'any', 'not'];
-  const EFFECTS = ['use', 'item', 'set', 'add', 'counter', 'rearm', 'tell', 'as', 'place', 'hours'];
+  const EFFECTS = ['use', 'item', 'set', 'add', 'counter', 'rearm', 'tell', 'as', 'place', 'hours', 'dose', 'move', 'until'];
 
   /** Every problem found in a story, as plain sentences. Empty means it can run. */
   function checkStory(s) {
@@ -103,6 +103,11 @@
     const goto = (g, at) => { if (g !== '@return' && !own(scenes, g)) bad.push(`${at}: no scene "${g}"`); };
 
     if (!(s.hoursPerDay > 0)) bad.push('hoursPerDay must be above 0');
+    if (s.calendar && !(s.calendar.daysPerWinter > 0 && s.calendar.winter >= 0)) bad.push('calendar needs daysPerWinter and winter');
+    for (const [id, m] of Object.entries(s.images || {})) {
+      if (!/^[\w-]+\.(jpg|png|webp|svg)$/.test(m.file || '')) bad.push(`image ${id}: needs a plain file name`);
+      if (!m.alt) bad.push(`image ${id}: needs "alt", for players who can't see it`);
+    }
     if (!s.start || !own(scenes, s.start.scene)) bad.push('start.scene is missing');
     if (!s.start || !own(people, s.start.as)) bad.push('start.as is missing');
     for (const [id, p] of Object.entries(people)) {
@@ -117,8 +122,9 @@
     (s.interrupts || []).forEach((n, i) => { cond(n.if, `interrupt ${i}`); if (!n.if) bad.push(`interrupt ${i}: needs an "if"`); goto(n.scene, `interrupt ${i}`); });
     for (const [id, sc] of Object.entries(scenes)) {
       lines(sc.text, `scene ${id}`);
+      if (sc.image !== undefined && !own(s.images || {}, sc.image)) bad.push(`scene ${id}: no image "${sc.image}"`);
       if (!sc.end && !(sc.choices || []).length) bad.push(`scene ${id}: no choices and not an end`);
-      if ((sc.choices || []).length && !sc.choices.some((c) => !c.if && !c.need && !(c.do || []).some((e) => e.item))) {
+      if ((sc.choices || []).length && !sc.choices.some((c) => !c.if && !c.need && !(c.do || []).some((e) => (e.move && (people[e.move[2]] || {}).stats) || (e.item && (e.item[1] < 0 || (items[e.item[0]] || {}).weight > 0))))) {
         bad.push(`scene ${id}: every choice can be blocked, so a player could get stuck`);
       }
       (sc.choices || []).forEach((c, i) => {
@@ -130,9 +136,12 @@
           const k = one(e, EFFECTS, at), v = k && e[k];
           if (k === 'use') { if (!STATS.includes(v[0])) bad.push(`${at}: no stat "${v[0]}"`); if (!(v[1] > 0)) bad.push(`${at}: uses must be above 0`); }
           if (k === 'item') { if (!own(items, v[0])) bad.push(`${at}: no item "${v[0]}"`); person(v[2], at); }
+          if (k === 'dose' && (!own(counters, v[0]) || !(v[1] > 0) || typeof v[2] !== 'string')) bad.push(`${at}: a dose needs a counter, an amount and a flag`);
           if ((k === 'counter' && !own(counters, v[0])) || (k === 'rearm' && !own(counters, v))) bad.push(`${at}: no counter`);
+          if (k === 'move') { if (!own(items, v[0])) bad.push(`${at}: no item "${v[0]}"`); [v[1], v[2]].forEach((p) => (p === undefined ? bad.push(`${at}: move needs an item, from and to`) : person(p, at))); }
           if (k === 'tell') mind(v[0], at);
           if (k === 'as') { person(v, at); if (own(people, v) && !people[v].stats) bad.push(`${at}: "${v}" has no stats, so can't be played`); }
+          if (k === 'until' && !(v >= 0 && v < s.hoursPerDay)) bad.push(`${at}: "until" needs an hour of the day`);
           if (k === 'hours' && !(v >= 0)) bad.push(`${at}: time only runs forward`);
         });
       });
@@ -185,14 +194,24 @@
     } else if (k === 'item') {
       const it = st.people[v[2] || st.as].items;
       it[v[0]] = (it[v[0]] || 0) + v[1];
+    } else if (k === 'move') { // all of one item, from one person or place to another
+      const a = st.people[v[1]].items, b = st.people[v[2]].items;
+      b[v[0]] = (b[v[0]] || 0) + (a[v[0]] || 0); a[v[0]] = 0;
     } else if (k === 'set') st.flags[v[0]] = v[1];
     else if (k === 'add') st.flags[v[0]] = (st.flags[v[0]] || 0) + v[1];
     else if (k === 'counter') st.counters[v[0]] = clamp(story.counters[v[0]], st.counters[v[0]] + v[1]);
-    else if (k === 'rearm') Object.keys(st.fired).forEach((f) => { if (f.startsWith(v + ':')) delete st.fired[f]; });
+    else if (k === 'rearm') rearm(st, v);
+    else if (k === 'dose') { // relief that shrinks every time it's used
+      const had = st.flags[v[2]] || 0;
+      st.counters[v[0]] = clamp(story.counters[v[0]], st.counters[v[0]] - v[1] / (1 + had / 4));
+      st.flags[v[2]] = had + 1;
+      story.counters[v[0]].lines && story.counters[v[0]].lines.forEach((l, i) => { if (st.counters[v[0]] < l.at) delete st.fired[`${v[0]}:${i}`]; });
+    }
     else if (k === 'tell') { if (!st.people[v[0]].knows.includes(v[1])) st.people[v[0]].knows.push(v[1]); }
     else if (k === 'as') st.as = v;
     else if (k === 'place') st.place = v;
   }
+  const rearm = (st, id) => Object.keys(st.fired).forEach((f) => { if (f.startsWith(id + ':')) delete st.fired[f]; });
   function clamp(c, n) {
     if (c.min !== undefined) n = Math.max(c.min, n);
     if (c.max !== undefined) n = Math.min(c.max, n);
@@ -283,7 +302,9 @@
 
     _when(hours) {
       const h = this.story.hoursPerDay;
-      return { era: this.story.start.era, day: Math.floor(hours / h) + 1, hour: tidy(hours % h) };
+      const d = Math.floor(hours / h), c = this.story.calendar;
+      if (c) return { era: this.story.start.era, winter: c.winter + Math.floor(d / c.daysPerWinter), day: d % c.daysPerWinter + 1, hour: tidy(hours % h) };
+      return { era: this.story.start.era, day: d + 1, hour: tidy(hours % h) };
     }
 
     _write(e) {
@@ -317,7 +338,7 @@
         // land exactly on the line, so rounding can't leave it a hair short
         const gap = tidy(next.line.at - this.state.counters[next.id]);
         this._write({ kind: 'world', by: 'world', counter: next.id, line: next.i, what: next.line.what,
-          ...(next.line.where ? { where: next.line.where } : {}), fx: gap > 0 ? [{ counter: [next.id, gap] }] : [] });
+          ...(next.line.where ? { where: next.line.where } : {}), ...(next.line.inner ? { inner: true } : {}), fx: gap > 0 ? [{ counter: [next.id, gap] }] : [] });
       }
     }
 
@@ -335,8 +356,9 @@
       if (c.need && !check(c.need.if, this.state)) return c.need.why;
       const trial = copy(this.state);
       for (const f of c.do || []) {
-        if (f.hours !== undefined) continue;
+        if (f.hours !== undefined || f.until !== undefined) continue;
         apply(this.story, trial, f);
+        if (f.move && weight(this.story, trial, f.move[2]) > capacity(this.story, trial, f.move[2])) return 'Too heavy to carry with everything else.';
         if (!f.item) continue;
         const who = f.item[2] || trial.as;
         if (trial.people[who].items[f.item[0]] < 0) return `Not enough ${this.story.items[f.item[0]].name}.`;
@@ -345,7 +367,10 @@
       return null;
     }
 
-    _render(text) {
+    _render(text) { return this._lines(text).map((t) => t.text); }
+
+    /** Lines that apply now. `own` marks the author's own words, set by the story. */
+    _lines(text) {
       const lang = this.story.language;
       const say = (s) => s.replace(/\[\[(\w+)\]\]/g, (_, w) => {
         const word = lang && lang.words[w];
@@ -353,7 +378,7 @@
         return (this.state.flags[lang.flag] || 0) >= word.need ? word.means : word.sound;
       });
       return (Array.isArray(text) ? text : [text]).map((t) => (typeof t === 'string' ? { text: t } : t))
-        .filter((t) => check(t.if, this.state)).map((t) => say(t.text));
+        .filter((t) => check(t.if, this.state)).map((t) => ({ text: say(t.text), own: !!t.own }));
     }
 
     view() {
@@ -361,7 +386,8 @@
       const dreamt = dreamtSet(this._events);
       const seen = new Set(this._events.filter((e) => e.kind === 'act' && dreamt.has(e.seq)).map((e) => e.scene + '#' + e.choice));
       return {
-        scene: st.scene, title: sc.title || '', text: this._render(sc.text), end: !!sc.end, interrupt: st.inInterrupt !== null,
+        scene: st.scene, title: sc.title || '', text: this._render(sc.text), own: this._lines(sc.text).map((t) => t.own),
+        image: sc.image || null, void: !!sc.void, end: !!sc.end, interrupt: st.inInterrupt !== null,
         choices: (sc.choices || []).map((c, i) => ({ c, i })).filter(({ c }) => check(c.if, st)).map(({ c, i }) => {
           const why = this._blocked(c);
           return { i, text: this._render(c.text)[0], ok: !why, why, dreamt: seen.has(st.scene + '#' + i) };
@@ -378,10 +404,15 @@
       if (!c || !check(c.if, this.state)) throw new Error('There is no such choice here');
       const why = this._blocked(c);
       if (why) throw new Error(why);
-      const fx = (c.do || []).filter((f) => f.hours === undefined);
-      const hours = (c.do || []).reduce((n, f) => n + (f.hours || 0), 0);
+      const fx = (c.do || []).filter((f) => f.hours === undefined && f.until === undefined);
+      const day = this.story.hoursPerDay;
+      const hours = (c.do || []).reduce((n, f) => {
+        if (f.until === undefined) return n + (f.hours || 0);
+        const wait = tidy(((f.until - (this.state.hours + n)) % day + day) % day);
+        return n + (wait || (n ? 0 : day)); // on the hour already: only a choice with no other time waits a whole day
+      }, 0);
       const what = c.log === undefined ? undefined : this._render(c.log).join(' ');
-      this._write({ kind: 'act', by: 'player', scene, choice: i, fx, ...(what ? { what } : {}) });
+      this._write({ kind: 'act', by: 'player', scene, choice: i, fx, ...(what ? { what } : {}), ...(this.story.scenes[scene].void ? { void: true } : {}) });
       this._pass(hours); // a choice's time passes after its effects
       this._enter(c.goto);
       return this.view();
@@ -408,7 +439,7 @@
     /** What happened, in order. Dreamt lines are kept and marked. */
     journal() {
       const dreamt = dreamtSet(this._events);
-      return this._events.filter((e) => e.what).map((e) => ({ seq: e.seq, when: e.when, where: e.where, as: this.story.people[e.as].name, by: e.by, what: e.what, dreamt: dreamt.has(e.seq) }));
+      return this._events.filter((e) => e.what).map((e) => ({ seq: e.seq, when: e.when, where: e.where, as: this.story.people[e.as].name, by: e.by, what: e.what, dreamt: dreamt.has(e.seq), void: !!e.void, inner: !!e.inner }));
     }
   }
 

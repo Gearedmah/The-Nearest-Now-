@@ -38,6 +38,9 @@ dialog p{font-size:.95rem}
 .entry{font-family:Georgia,"Iowan Old Style",serif;margin:0 0 .6rem;font-size:1.05rem}
 .entry.world{color:var(--world);font-style:italic}
 .entry.dream{color:var(--leaf);padding-left:.9rem;border-left:2px solid var(--leaf)}
+figure{margin:.5rem 0 1.4rem}figure img{display:block;width:100%;height:auto;border-radius:.3rem}figcaption{font:.8125rem/1.45 system-ui,sans-serif;color:var(--dim);margin-top:.4rem}
+.whose .own{border-left:3px solid var(--world);padding-left:.9rem}
+body.void{--bg:#000;--page:#050506;--ink:#e9e6f0;--dim:#a39fb0;--line:#35313f;--leaf:#c79be2;--leafbg:#1d1626;--world:#74c9b4}
 #note{color:var(--leaf);min-height:1.4em;font-size:.9rem;margin:.6rem 0 0}
 @media (prefers-reduced-motion:no-preference){#scene.in{animation:in .3s ease-out}@keyframes in{from{opacity:0}}}
 </style>
@@ -52,17 +55,19 @@ dialog p{font-size:.95rem}
     <div id="who"></div><div id="load"></div>
     <nav>
       <button id="bJournal">Journal</button><button id="bRest">Rest here</button>
-      <button id="bWake">Wake</button><button id="bMore">Keep or restart</button>
+      <button id="bWake">Wake</button><button id="bWhose" aria-pressed="false" hidden>Whose words?</button><button id="bMore">Keep or restart</button>
     </nav>
   </section>
   <footer id="credit"></footer>
 </main>
 <dialog id="dlg"></dialog>
 <script type="application/json" id="story">__STORY__</script>
+<script type="application/json" id="pics">__PICS__</script>
 <script>__ENGINE__</script>
 <script>
 'use strict';
 const story = JSON.parse(document.getElementById('story').textContent);
+const pics = JSON.parse(document.getElementById('pics').textContent);
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 const KEY = 'unea:' + story.title;
@@ -73,7 +78,7 @@ const store = {
 };
 let game = null, told = false;
 
-const time = (w) => { const h = Math.floor(w.hour), m = Math.floor((w.hour - h) * 60); return `Day ${w.day}, ${h}:${String(m).padStart(2, '0')}`; };
+const time = (w) => { const h = Math.floor(w.hour), m = Math.floor((w.hour - h) * 60); return `${w.winter === undefined ? '' : `Winter ${w.winter}, `}${w.winter === undefined ? 'Day' : 'day'} ${w.day}, ${h}:${String(m).padStart(2, '0')}`; };
 function say(t) { $('note').textContent = t || ''; }
 function save() {
   if (!store.set(JSON.stringify(game.events)) && !told) { told = true; say('This page can\'t save here. Use “Keep or restart” to download your game.'); }
@@ -84,9 +89,10 @@ function journalInto(box) {
   const lines = game.journal();
   if (!lines.length) box.append(el('p', 'Nothing is written yet.'));
   for (const j of lines) {
-    if (j.when.day !== day) { day = j.when.day; box.append(el('div', 'Day ' + day, 'day')); }
+    const d = time(j.when).split(',').slice(0, -1).join(','); if (d !== day) { day = d; box.append(el('div', d, 'day')); }
     const p = el('p', j.what, 'entry' + (j.by === 'world' ? ' world' : '') + (j.dreamt ? ' dream' : ''));
-    if (j.by === 'world') p.append(el('small', `While you were elsewhere: ${j.where}, ${time(j.when)}`));
+    if (j.by === 'world' && !j.inner) p.append(el('small', `While you were elsewhere: ${j.where}, ${time(j.when)}`));
+    if (j.void) p.append(el('small', 'In the Void.'));
     if (j.dreamt) p.append(el('small', 'You dreamt this.'));
     box.append(p);
   }
@@ -98,7 +104,12 @@ function draw(focus) {
   $('where').textContent = v.place;
   s.replaceChildren(); s.className = ''; void s.offsetWidth; s.className = 'in';
   const h = el('h1', v.title); h.tabIndex = -1; s.append(h);
-  v.text.forEach((t) => s.append(el('p', t)));
+  document.body.classList.toggle('void', v.void);
+  if (v.image) {
+    const m = story.images[v.image], f = el('figure'), i = el('img'); i.src = pics[v.image]; i.alt = m.alt; f.append(i);
+    if (m.caption) f.append(el('figcaption', m.caption)); s.append(f);
+  }
+  v.text.forEach((t, i) => s.append(el('p', t, v.own[i] ? 'own' : '')));
   if (v.end) journalInto(s);
   $('choices').replaceChildren(...v.choices.map((c) => {
     const b = el('button', c.text, c.dreamt ? 'dreamt' : '');
@@ -132,6 +143,8 @@ function begin() {
     button('Play as a dreamer', go(false)); button('Play a single life', go(true));
   });
 }
+$('bWhose').hidden = !story.author;
+$('bWhose').onclick = () => { const on = document.body.classList.toggle('whose'); $('bWhose').setAttribute('aria-pressed', on); say(on ? `The lines with a bar are ${story.author}'s own words. The rest is draft wording.` : ''); };
 $('dlg').addEventListener('cancel', (e) => { if (!game) e.preventDefault(); });
 
 $('bJournal').onclick = () => open('Journal', (d) => journalInto(d));
