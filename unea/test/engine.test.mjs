@@ -223,3 +223,14 @@ test('"until" waits for the next time it is that hour', () => {
   g.choose(LISTEN); assert.deepEqual([g.view().when.day, g.view().when.hour], [4, 18]);
   s.scenes.pier.choices[4].do = [{ until: 20 }]; assert.match(E.checkStory(s).join(), /hour of the day/);
 });
+
+test('a story can open saves from the older versions it names, and no others', () => {
+  const old = story(), g = new E.Game(old); g.choose(WAIT);
+  const next = story(); next.title = 'Renamed';
+  assert.throws(() => new E.Game(next, { events: g.events }), /another version/);
+  next.accepts = [g.events[0].story];
+  const h = new E.Game(next, { events: g.events }); assert.equal(h.view().scene, g.view().scene);
+  h.choose(WAIT); assert.doesNotThrow(() => new E.Game(next, { events: h.events }));
+  const bad = JSON.parse(JSON.stringify(g.events)); bad[1].what = 'changed';
+  assert.throws(() => new E.Game(next, { events: bad }), /changed after/);
+});

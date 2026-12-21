@@ -36,7 +36,8 @@ Added in v0.2:
 - **Calendar.** `calendar` counts winters. A line marked `"own": true` is the author's
   own wording, and the page can show which lines those are.
 - **Save name.** The browser files a game under the story's title. If you rename a story,
-  set `saveAs` to its old title so saved games still open.
+  set `saveAs` to its old title, and list the old version's mark (the `story` value in a save's first event) in
+  `accepts`. Only do that when no choice or effect has changed.
 
 ## What it doesn't do
 

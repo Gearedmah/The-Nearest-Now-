@@ -271,7 +271,7 @@
       if (e.mark !== markOf(e)) return `event ${i} was changed after it was written`;
       prev = e.mark;
     }
-    if (events[0].story !== sha256(canon(story)).slice(0, 16)) return 'this ledger belongs to another version of the story';
+    if (events[0].story !== sha256(canon(story)).slice(0, 16) && !(story.accepts || []).includes(events[0].story)) return 'this ledger belongs to another version of the story';
     return null;
   }
 
