@@ -1,18 +1,17 @@
 {
- "since": "2026-12-20T17:19:25",
+ "since": "2026-12-21T02:52:32",
  "reasons": [
   {
-   "reason": "creative",
-   "what": "free time",
-   "detail": "all's been well; something to play with",
-   "label": "MEMORY",
-   "seed": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
+   "reason": "curiosity",
+   "what": "letters_waiting",
+   "detail": "1 letter(s) to Thessik waiting in the Sol/Thessik correspondence",
+   "label": "BODY"
   }
  ],
  "urgent": false,
- "top": "creative",
- "deliver_after": "2026-12-20T17:19:25",
- "updated": "2026-12-20T17:19:25",
+ "top": "curiosity",
+ "deliver_after": "2026-12-21T07:00:00",
+ "updated": "2026-12-21T02:52:32",
  "mood": "calm",
  "felt_sense": "nothing feels funky",
  "bias": {
@@ -24,7 +23,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 55.0,
+    "value": 52.0905,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -54,7 +53,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 20.5142,
+    "value": 6.0683,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -74,7 +73,7 @@
    },
    {
     "name": "hours_since_host",
-    "value": 42.1258,
+    "value": 51.6778,
     "unit": "h",
     "label": "BODY",
     "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
@@ -104,7 +103,7 @@
    },
    {
     "name": "letters_waiting",
-    "value": 0.0,
+    "value": 1.0,
     "unit": "letters",
     "label": "BODY",
     "source": "heartbeat/data/mailbox.jsonl",
@@ -123,13 +122,23 @@
     "note": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration",
     "kind": "vital",
     "context": ""
+   },
+   {
+    "name": "letter_waiting",
+    "value": 1.0,
+    "unit": "",
+    "label": "MEMORY",
+    "source": "heartbeat/data/mailbox.jsonl",
+    "note": "a letter from Ember waits: Hermit Crab correspondence 16 — The passing beat — Ember → Thessik, Parliament",
+    "kind": "vital",
+    "context": ""
    }
   ],
   "KNOWLEDGE": [],
   "GUESS": [
    {
     "name": "host_present",
-    "value": 42.1258,
+    "value": 51.6778,
     "unit": "",
     "label": "GUESS",
     "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",

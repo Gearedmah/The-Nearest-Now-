@@ -1,35 +1,35 @@
 {
  "version": "0.2.1",
- "last_tick": "2026-12-20T17:19:25",
+ "last_tick": "2026-12-21T02:52:32",
  "last_mood": "calm",
  "ill": [],
- "acks_applied": 10,
+ "acks_applied": 11,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 54.03080130775873,
-    "var": 5.18167957855767,
-    "n": 33
+    "mean": 53.83677495771202,
+    "var": 5.002327641313955,
+    "n": 34
    },
    "energy": {
-    "mean": 99.64398990104118,
-    "var": 6.935643378948858,
-    "n": 33
+    "mean": 99.67959091093707,
+    "var": 6.253485928204432,
+    "n": 34
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 33
+    "n": 34
    },
    "hours_since_beat": {
-    "mean": 13.440772331287196,
-    "var": 49.67783113166746,
-    "n": 34
+    "mean": 13.63033392167596,
+    "var": 55.182488816127105,
+    "n": 36
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 34
+    "n": 36
    },
    "save_waiting_days": {
     "mean": 3.0546129825991826,
@@ -37,39 +37,39 @@
     "n": 29
    },
    "hours_since_host": {
-    "mean": 22.435658323260796,
-    "var": 169.41050735078971,
-    "n": 34
+    "mean": 27.422186019619023,
+    "var": 245.12438813389556,
+    "n": 36
    },
    "inbox_notes": {
-    "mean": 5.78293556677706,
-    "var": 0.6383759020214778,
-    "n": 34
+    "mean": 5.824177809089418,
+    "var": 0.524335782038821,
+    "n": 36
    },
    "judgments_pending": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 23
+    "n": 25
    },
    "letters_waiting": {
-    "mean": 0.028939885434549006,
-    "var": 0.02810236846558418,
-    "n": 23
+    "mean": 0.035785437922183166,
+    "var": 0.034504840354900736,
+    "n": 25
    },
    "temperature@burst": {
-    "mean": 47.829079555517886,
-    "var": 0.0,
-    "n": 1
+    "mean": 48.70912891326334,
+    "var": 0.7744868720681833,
+    "n": 2
    },
    "energy@burst": {
     "mean": 100.0,
     "var": 0.0,
-    "n": 1
+    "n": 2
    },
    "backlog@burst": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 1
+    "n": 2
    }
   },
   "off_streak": {
@@ -82,27 +82,27 @@
    "hours_since_host": 0,
    "inbox_notes": 0,
    "judgments_pending": 0,
-   "letters_waiting": 0
+   "letters_waiting": 1
   },
   "last": {
    "temperature": [
-    "2026-12-20T17:19:25",
-    55.000000000010154
+    "2026-12-21T02:52:32",
+    52.09053780729158
    ],
    "energy": [
-    "2026-12-20T17:19:25",
+    "2026-12-21T02:52:32",
     100.0
    ],
    "backlog": [
-    "2026-12-20T17:19:25",
+    "2026-12-21T02:52:32",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-20T17:19:25",
-    20.514166666666668
+    "2026-12-21T02:52:32",
+    6.068333333333333
    ],
    "log_chain_breaks": [
-    "2026-12-20T17:19:25",
+    "2026-12-21T02:52:32",
     0.0
    ],
    "save_waiting_days": [
@@ -110,49 +110,48 @@
     3.883402777777778
    ],
    "hours_since_host": [
-    "2026-12-20T17:19:25",
-    42.12583333333333
+    "2026-12-21T02:52:32",
+    51.67777777777778
    ],
    "inbox_notes": [
-    "2026-12-20T17:19:25",
+    "2026-12-21T02:52:32",
     6.0
    ],
    "judgments_pending": [
-    "2026-12-20T17:19:25",
+    "2026-12-21T02:52:32",
     0.0
    ],
    "letters_waiting": [
-    "2026-12-20T17:19:25",
-    0.0
+    "2026-12-21T02:52:32",
+    1.0
    ]
   }
  },
  "top": {
   "check_in_min": 1440,
-  "last_wake": "2026-12-19T20:48:15",
+  "last_wake": "2026-12-20T20:48:09",
   "born": "2026-12-10T16:49:15",
-  "next_check_in": "2026-12-20T20:48:15",
+  "next_check_in": "2026-12-21T20:48:09",
   "rung": {},
   "known_host_sign": "2026-12-18T23:11:52",
   "known_inbox": 6.0,
-  "known_letters": 0.0,
+  "known_letters": 1.0,
   "known_pending": 0.0,
-  "calm_streak": 5,
+  "calm_streak": 7,
   "pending": {
-   "since": "2026-12-20T17:19:25",
+   "since": "2026-12-21T02:52:32",
    "reasons": [
     {
-     "reason": "creative",
-     "what": "free time",
-     "detail": "all's been well; something to play with",
-     "label": "MEMORY",
-     "seed": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
+     "reason": "curiosity",
+     "what": "letters_waiting",
+     "detail": "1 letter(s) to Thessik waiting in the Sol/Thessik correspondence",
+     "label": "BODY"
     }
    ],
    "urgent": false,
-   "top": "creative",
-   "deliver_after": "2026-12-20T17:19:25",
-   "updated": "2026-12-20T17:19:25",
+   "top": "curiosity",
+   "deliver_after": "2026-12-21T07:00:00",
+   "updated": "2026-12-21T02:52:32",
    "mood": "calm",
    "felt_sense": "nothing feels funky",
    "bias": {
@@ -164,7 +163,7 @@
     "BODY": [
      {
       "name": "temperature",
-      "value": 55.0,
+      "value": 52.0905,
       "unit": "C",
       "label": "BODY",
       "source": "sim-machine:fan loop",
@@ -194,7 +193,7 @@
      },
      {
       "name": "hours_since_beat",
-      "value": 20.5142,
+      "value": 6.0683,
       "unit": "h",
       "label": "BODY",
       "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -214,7 +213,7 @@
      },
      {
       "name": "hours_since_host",
-      "value": 42.1258,
+      "value": 51.6778,
       "unit": "h",
       "label": "BODY",
       "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
@@ -244,7 +243,7 @@
      },
      {
       "name": "letters_waiting",
-      "value": 0.0,
+      "value": 1.0,
       "unit": "letters",
       "label": "BODY",
       "source": "heartbeat/data/mailbox.jsonl",
@@ -263,13 +262,23 @@
       "note": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration",
       "kind": "vital",
       "context": ""
+     },
+     {
+      "name": "letter_waiting",
+      "value": 1.0,
+      "unit": "",
+      "label": "MEMORY",
+      "source": "heartbeat/data/mailbox.jsonl",
+      "note": "a letter from Ember waits: Hermit Crab correspondence 16 — The passing beat — Ember → Thessik, Parliament",
+      "kind": "vital",
+      "context": ""
      }
     ],
     "KNOWLEDGE": [],
     "GUESS": [
      {
       "name": "host_present",
-      "value": 42.1258,
+      "value": 51.6778,
       "unit": "",
       "label": "GUESS",
       "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
@@ -283,13 +292,13 @@
   }
  },
  "sim": {
-  "minute": 15439,
-  "temp": 55.000000000010154,
+  "minute": 16012,
+  "temp": 52.09053780729158,
   "energy": 100.0,
   "backlog": 0.0,
-  "clock": 0.35,
-  "fan": 0.16666666666638183,
-  "integral": 41.6666666663441,
+  "clock": 0.2,
+  "fan": 0.0,
+  "integral": -50.0,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -322,7 +331,7 @@
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
     "last_touched": "2026-12-11T03:12:23",
-    "state": "open",
+    "state": "faded",
     "key": "thread:303cea2de1",
     "stamp": "thread:303cea2de1",
     "how": "",
@@ -340,10 +349,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-20T17:19:25",
+    "last_touched": "2026-12-21T02:52:32",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1797805164",
+    "stamp": "1797839549",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -359,10 +368,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-20T17:19:25",
+    "last_touched": "2026-12-21T02:52:32",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1797805164",
+    "stamp": "1797839549",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -378,10 +387,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-20T17:19:25",
+    "last_touched": "2026-12-21T02:52:32",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1797805164",
+    "stamp": "1797839549",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -397,7 +406,7 @@
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
     "last_touched": "2026-12-11T03:12:23",
-    "state": "open",
+    "state": "faded",
     "key": "totem:unsealed",
     "stamp": "no totem key yet: the notes carry no seal",
     "how": "",
@@ -454,10 +463,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-12T15:05:08",
-    "last_touched": "2026-12-20T17:19:25",
+    "last_touched": "2026-12-21T02:52:32",
     "state": "open",
     "key": "inbox:2026-12-12-project-hermit-crab.md",
-    "stamp": "1797805164",
+    "stamp": "1797839549",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -510,10 +519,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-13T19:07:42",
-    "last_touched": "2026-12-20T17:19:25",
+    "last_touched": "2026-12-21T02:52:32",
     "state": "open",
     "key": "inbox:2026-12-13-spine-fold-guard.md",
-    "stamp": "1797805164",
+    "stamp": "1797839549",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -549,10 +558,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-15T06:23:45",
-    "last_touched": "2026-12-20T17:19:25",
+    "last_touched": "2026-12-21T02:52:32",
     "state": "open",
     "key": "inbox:2026-12-14-standby-installed.md",
-    "stamp": "1797805164",
+    "stamp": "1797839549",
     "how": "",
     "settled_at": null,
     "by": ""
