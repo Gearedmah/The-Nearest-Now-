@@ -399,6 +399,40 @@ def _u16(s: str) -> int:
     return len(s.encode("utf-16-le")) // 2
 
 
+def _check_whole(content: list) -> None:
+    """Refuse a copy of read_doc's JSON whose positions don't add up.
+
+    When read_doc comes back inline, the pulse writes it to a file itself, and a
+    slip in that copy (a lost character, a dropped paragraph) would move where the
+    old card is deleted. So every part must start where the one before it ended,
+    and every text run must be exactly as long as its positions say."""
+    at = 0
+    for el in content:
+        start, end = el.get("startIndex", 0), el.get("endIndex")
+        if start != at or not isinstance(end, int) or end <= start:
+            raise CardError(f"the saved copy doesn't add up at index {at}: the next part runs from {start} to {end}")
+        if "paragraph" in el:
+            pos = start
+            for r in el["paragraph"].get("elements", []):
+                rs, re_ = r.get("startIndex"), r.get("endIndex")
+                if rs != pos or not isinstance(re_, int) or re_ <= rs:
+                    raise CardError(f"the saved copy doesn't add up at index {pos}: a run inside a paragraph "
+                                    f"runs from {rs} to {re_}")
+                if "textRun" in r:
+                    n = _u16(r["textRun"].get("content", ""))
+                    if n != re_ - rs:
+                        raise CardError(f"the saved copy doesn't add up at index {rs}: its text is {n} units "
+                                        f"long but its positions say {re_ - rs}")
+                pos = re_
+            if pos != end:
+                raise CardError(f"the saved copy doesn't add up at index {pos}: the paragraph should end at {end}")
+        at = end
+
+
+def _loose(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[-\u2010-\u2015\u2212]+", "\u2014", s)).strip().lower()
+
+
 def _paragraphs(data: dict) -> tuple[Optional[str], Optional[str], Optional[str], list[tuple[int, int, str]]]:
     doc_id, rev, bodies = _doc_bodies(data)
     if not bodies:
@@ -417,7 +451,14 @@ def page_text(data: dict) -> str:
 
 
 def plan(data: dict, now: Optional[dt.datetime] = None) -> dict:
+    bodies = _doc_bodies(data)[2]
+    if bodies:
+        _check_whole(bodies[0][1])
     doc_id, rev, tab, paras = _paragraphs(data)
+    for _, _, t in paras:
+        if _loose(t) in (_loose(BEGIN), _loose(END)) and t.strip() not in (BEGIN, END):
+            raise CardError(f"a card marker on the board isn't exactly {BEGIN!r} or {END!r}, "
+                            f"so the old card can't be found safely")
     text = card("".join(t for _, _, t in paras), now) + "\n"
     where = {"tabId": tab} if tab else {}
     requests: list[dict] = []
