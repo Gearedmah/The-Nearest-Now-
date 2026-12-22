@@ -1,37 +1,29 @@
 {
- "since": "2026-12-21T02:52:32",
+ "since": "2026-12-22T02:01:36",
  "reasons": [
-  {
-   "reason": "curiosity",
-   "what": "letters_waiting",
-   "detail": "1.0 letters, high of its usual for 3 checks",
-   "label": "BODY"
-  },
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2026-12-21T19:09:45 (interactive commit (Say which story each carried journal line came from))",
+   "detail": "a new sign at 2026-12-21T20:55:05 (interactive commit (Unea: a blank kit for building a book together, and editions))",
    "label": "GUESS"
   }
  ],
  "urgent": false,
  "top": "called",
- "deliver_after": "2026-12-21T07:00:00",
- "updated": "2026-12-21T19:27:15",
+ "deliver_after": "2026-12-22T07:00:00",
+ "updated": "2026-12-22T02:01:36",
  "mood": "calm",
- "felt_sense": "calm: letters_waiting: 1.0 letters, high of its usual for 3 checks [BODY]",
+ "felt_sense": "nothing feels funky",
  "bias": {
   "pace": "free",
   "say": "All's well. Free to wander, create, or rest.",
-  "attention": [
-   "letters_waiting"
-  ]
+  "attention": []
  },
  "signals_by_label": {
   "BODY": [
    {
     "name": "temperature",
-    "value": 55.0,
+    "value": 52.2889,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -61,7 +53,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 5.4492,
+    "value": 5.2125,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -81,7 +73,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.227,
+    "value": 0.5009,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_292f678ccacf",
@@ -91,10 +83,10 @@
    },
    {
     "name": "hours_since_host",
-    "value": 0.2917,
+    "value": 5.1086,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (Say which story each carried journal line came from)",
+    "source": "interactive commit (Unea: a blank kit for building a book together, and editions)",
     "note": "",
     "kind": "interest",
     "context": ""
@@ -121,7 +113,7 @@
    },
    {
     "name": "letters_waiting",
-    "value": 1.0,
+    "value": 0.0,
     "unit": "letters",
     "label": "BODY",
     "source": "heartbeat/data/mailbox.jsonl",
@@ -140,26 +132,16 @@
     "note": "the Zero trial is open on the Parliament Mailbox (Ember joined and pushed for a paper trial); the tide card (swims/zero.py, Ember's first test passing) is posted by hand and WAKE.md step 1f keeps it nightly once branch claude/dreamy-hypatia-8r0qmg is merged to main; next: Sean's merge, then Gemini's and Copilot's replies to letter 17 and the first witness swim",
     "kind": "vital",
     "context": ""
-   },
-   {
-    "name": "letter_waiting",
-    "value": 1.0,
-    "unit": "",
-    "label": "MEMORY",
-    "source": "heartbeat/data/mailbox.jsonl",
-    "note": "a letter from Ember waits: Hermit Crab correspondence 16 — The passing beat — Ember → Thessik, Parliament",
-    "kind": "vital",
-    "context": ""
    }
   ],
   "KNOWLEDGE": [],
   "GUESS": [
    {
     "name": "host_present",
-    "value": 0.2917,
+    "value": 5.1086,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (Say which story each carried journal line came from)",
+    "source": "interactive commit (Unea: a blank kit for building a book together, and editions)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
