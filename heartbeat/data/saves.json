@@ -223,9 +223,10 @@
   {
     "id": "save_292f678ccacf",
     "time": "2026-12-21T14:00:18",
-    "pings_passed": 1,
+    "pings_passed": 2,
     "passed_by": [
-      "evt_ae3923be7d"
+      "evt_ae3923be7d",
+      "evt_4d82f0317d"
     ],
     "working": false,
     "prev_working": "save_faf328a09851",
@@ -234,5 +235,18 @@
       "open_thread": "the Zero trial is open on the Parliament Mailbox (Ember joined and pushed for a paper trial); the tide card (swims/zero.py, Ember's first test passing) is posted by hand and WAKE.md step 1f keeps it nightly once branch claude/dreamy-hypatia-8r0qmg is merged to main; next: Sean's merge, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
     },
     "checksum": "c58f35be67ccd0fde981fad17dd925ff76f3395f565dde5e3f189a195c85c8d1"
+  },
+  {
+    "id": "save_b17f9a16de33",
+    "time": "2026-12-22T08:16:15",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": "save_faf328a09851",
+    "by": "claude-code-session",
+    "state": {
+      "open_thread": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
+    },
+    "checksum": "119ead4b7865ebc4d899b7af7a05e5b291550906ed4cf43a5612c67d59b99a73"
   }
 ]
