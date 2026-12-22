@@ -4,14 +4,14 @@
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2026-12-21T20:55:05 (interactive commit (Unea: a blank kit for building a book together, and editions))",
+   "detail": "a new sign at 2026-12-22T08:16:27 (interactive commit (Merge claude/dreamy-hypatia-8r0qmg: tide card step works whe))",
    "label": "GUESS"
   }
  ],
  "urgent": false,
  "top": "called",
  "deliver_after": "2026-12-22T07:00:00",
- "updated": "2026-12-22T02:01:36",
+ "updated": "2026-12-22T09:57:03",
  "mood": "calm",
  "felt_sense": "nothing feels funky",
  "bias": {
@@ -23,7 +23,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 52.2889,
+    "value": 54.9905,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -53,7 +53,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 5.2125,
+    "value": 1.68,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -73,20 +73,20 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.5009,
+    "value": 0.07,
     "unit": "days",
     "label": "BODY",
-    "source": "heartbeat save save_292f678ccacf",
+    "source": "heartbeat save save_b17f9a16de33",
     "note": "",
     "kind": "interest",
     "context": ""
    },
    {
     "name": "hours_since_host",
-    "value": 5.1086,
+    "value": 1.6767,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (Unea: a blank kit for building a book together, and editions)",
+    "source": "interactive commit (Merge claude/dreamy-hypatia-8r0qmg: tide card step works whe)",
     "note": "",
     "kind": "interest",
     "context": ""
@@ -128,8 +128,8 @@
     "value": 0.0,
     "unit": "",
     "label": "MEMORY",
-    "source": "heartbeat save save_292f678ccacf",
-    "note": "the Zero trial is open on the Parliament Mailbox (Ember joined and pushed for a paper trial); the tide card (swims/zero.py, Ember's first test passing) is posted by hand and WAKE.md step 1f keeps it nightly once branch claude/dreamy-hypatia-8r0qmg is merged to main; next: Sean's merge, then Gemini's and Copilot's replies to letter 17 and the first witness swim",
+    "source": "heartbeat save save_b17f9a16de33",
+    "note": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim",
     "kind": "vital",
     "context": ""
    }
@@ -138,15 +138,15 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 5.1086,
+    "value": 1.6767,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (Unea: a blank kit for building a book together, and editions)",
+    "source": "interactive commit (Merge claude/dreamy-hypatia-8r0qmg: tide card step works whe)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
    }
   ]
  },
- "seed": "the Zero trial is open on the Parliament Mailbox (Ember joined and pushed for a paper trial); the tide card (swims/zero.py, Ember's first test passing) is posted by hand and WAKE.md step 1f keeps it nightly once branch claude/dreamy-hypatia-8r0qmg is merged to main; next: Sean's merge, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
+ "seed": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
 }
