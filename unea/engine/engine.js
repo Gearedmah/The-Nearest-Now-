@@ -108,6 +108,7 @@
       if (!/^[\w-]+\.(jpg|png|webp|svg)$/.test(m.file || '')) bad.push(`image ${id}: needs a plain file name`);
       if (!m.alt) bad.push(`image ${id}: needs "alt", for players who can't see it`);
     }
+    if (s.edition !== undefined && !/^[0-9a-f]{16}$/.test(s.edition)) bad.push('edition must be 16 characters, 0-9 and a-f');
     if (s.continues) {
       if (!/^[\w-]+\.json$/.test(s.continues.file || '')) bad.push('continues.file needs a plain file name');
       goto(s.continues.scene, 'continues');
@@ -293,6 +294,10 @@
     return events.reduce((st, e) => (dreamt.has(e.seq) ? st : step(story, st, e)), firstState(story, events[0] && events[0].carried));
   }
 
+  /** The name a saved game knows its story by: a hash of the whole story, or `edition`,
+   *  which an author keeps the same while only the wording changes. */
+  const idOf = (story) => story.edition || sha256(canon(story)).slice(0, 16);
+
   /** Why a ledger can't be trusted, or null. Catches edits, gaps and reordering.
    *  It can't catch lines cut off the end, or a rewrite with every mark redone. */
   function checkLedger(story, events) {
@@ -305,7 +310,7 @@
       if (e.mark !== markOf(e)) return `event ${i} was changed after it was written`;
       prev = e.mark;
     }
-    if (events[0].story !== sha256(canon(story)).slice(0, 16) && !(story.accepts || []).includes(events[0].story)) return 'this ledger belongs to another version of the story';
+    if (events[0].story !== idOf(story) && !(story.accepts || []).includes(events[0].story)) return 'this ledger belongs to another version of the story';
     return null;
   }
 
@@ -328,7 +333,7 @@
       } else {
         const carried = opts.earlier && carry(story, opts.earlier);
         this.state = firstState(story, carried);
-        this._write({ kind: 'begin', by: 'world', story: sha256(canon(story)).slice(0, 16), single: !!opts.single, ...(carried ? { carried } : {}) });
+        this._write({ kind: 'begin', by: 'world', story: idOf(story), single: !!opts.single, ...(carried ? { carried } : {}) });
         this._enter(carried ? story.continues.scene : story.start.scene);
       }
     }

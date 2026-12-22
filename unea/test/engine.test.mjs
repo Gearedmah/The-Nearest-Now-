@@ -235,6 +235,16 @@ test('a story can open saves from the older versions it names, and no others', (
   assert.throws(() => new E.Game(next, { events: bad }), /changed after/);
 });
 
+test('an edition lets wording change without cutting off saved games, both ways', () => {
+  const old = story(); const g = new E.Game(old); g.choose(WAIT); const id = g.events[0].story;
+  const next = JSON.parse(JSON.stringify(old)); next.edition = id; next.scenes[Object.keys(next.scenes)[0]].text = ['Said better.'];
+  assert.deepEqual(E.checkStory(next), []);
+  assert.doesNotThrow(() => new E.Game(next, { events: g.events }));
+  const h = new E.Game(next); h.choose(WAIT); assert.equal(h.events[0].story, id);
+  assert.doesNotThrow(() => new E.Game(old, { events: h.events }));
+  next.edition = 'latest'; assert.match(E.checkStory(next).join(), /edition/);
+});
+
 // ---- carrying a finished story into the next one -------------------------
 const first = () => { const s = story(); s.scenes.pier.choices[4].goto = 'done'; s.scenes.done = { text: ['Done.'], end: true };
   s.scenes.pier.choices[4].do = [{ set: ['brave', true] }, { use: ['strength', 2] }, { item: ['fish', 1] }, { hours: 1 }]; s.scenes.pier.choices[4].log = 'I waited.'; return s; };

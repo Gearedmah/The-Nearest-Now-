@@ -39,6 +39,10 @@ Added in v0.2:
   set `saveAs` to its old title, and list the old version's mark (the `story` value in a save's first event) in
   `accepts`. Only do that when no choice or effect has changed.
 
+- **Editions.** Every change to a story file changes its mark, so saves and the next
+  story stop recognising it. When only the wording changes, set `edition` to the old
+  version's mark: saved games then work in both directions. Take it out again as soon
+  as a choice or effect changes.
 - **Going on from an earlier story.** `"continues": {"file", "scene", "drop"}` names the
   story before this one, the scene to open at when a finished game is brought along, and
   any flags to leave behind. The page then offers to take up that game, from this browser
@@ -53,8 +57,14 @@ Added in v0.2:
   cut off the end, or a ledger rewritten with every mark worked out again.
 - Growth by use is a game rule. It is not a result of the triad model in `ute/`,
   whose size stays fixed.
-- Changing a story file makes older saved games refuse to load.
+- Changing a story file makes older saved games refuse to load, unless you use
+  `accepts` or `edition`.
 - Depth 2 is a label so far: no AI or person can take that seat yet.
+
+## Making a book together
+
+`table/` is a blank kit for building a book with one storyteller and several AIs,
+then turning it into one of these games. Start with `table/README.md`.
 
 ## Writing a story
 
