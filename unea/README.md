@@ -44,6 +44,8 @@ Added in v0.2:
   any flags to leave behind. The page then offers to take up that game, from this browser
   or from a downloaded file. What was done, carried, learnt and written comes too; dreams
   don't. Without an earlier game the story starts at its usual first scene.
+  In a chain of three or more, each journal line keeps the title of the story that wrote
+  it; `"before"` names the story for lines saved before that was recorded.
 
 ## What it doesn't do
 

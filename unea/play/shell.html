@@ -88,7 +88,7 @@ function save() {
 }
 
 function journalInto(box) {
-  let day = null, past = false;
+  let day = null, part = null;
   const lines = game.journal();
   if (!lines.length) box.append(el('p', 'Nothing is written yet.'));
   for (const j of lines) {
@@ -96,8 +96,8 @@ function journalInto(box) {
     const p = el('p', j.what, 'entry' + (j.by === 'world' ? ' world' : '') + (j.dreamt ? ' dream' : ''));
     if (j.by === 'world' && !j.inner) p.append(el('small', `While you were elsewhere: ${j.where}, ${time(j.when)}`));
     if (j.void) p.append(el('small', 'In the Void.'));
-    if (j.earlier && !past) { past = true; box.insertBefore(el('h2', earlier ? earlier.title : 'Before'), box.lastChild); }
-    if (!j.earlier && past === true) { past = 'over'; box.insertBefore(el('h2', story.title), box.lastChild); }
+    const from = j.earlier ? j.part || (earlier ? earlier.title : 'Before') : story.title;
+    if (from !== part && (j.earlier || part)) { const d = box.lastChild; box.insertBefore(el('h2', from), d && d.className === 'day' ? d : null); part = from; }
     if (j.dreamt) p.append(el('small', 'You dreamt this.'));
     box.append(p);
   }

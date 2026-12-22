@@ -274,3 +274,18 @@ test('a story that continues must name a file and a real scene', () => {
   const s = second(); s.continues = { file: '../one.json', scene: 'nowhere' };
   assert.match(E.checkStory(s).join(), /plain file name.*no scene "nowhere"/);
 });
+
+test('through three stories, every carried page still says which one it came from', () => {
+  const third = () => { const s = second(); s.title = 'Three'; s.continues = { ...s.continues, file: 'two.json' }; return s; };
+  const a = first(); a.title = 'One'; const b = second(); b.title = 'Two'; b.scenes.back.choices.forEach((c) => { c.goto = 'done'; c.log = 'I went on.'; });
+  b.scenes.done = { title: 'Done', text: ['It was over.'], end: true };
+  const one = new E.Game(a); one.choose(WAIT);
+  const two = new E.Game(b, { earlier: { story: a, events: one.events } }); two.choose(two.view().choices[0].i);
+  const parts = (g) => [...new Set(g.journal().map((j) => j.part))];
+  assert.deepEqual(parts(new E.Game(third(), { earlier: { story: b, events: two.events } })), ['One', 'Two']);
+  // a save from before pages were labelled: the story may name the first one itself
+  const old = two.events.map((e) => ({ ...e })); old[0].carried.journal.forEach((j) => delete j.part);
+  let prev = '0'.repeat(16); old.forEach((e) => { e.prev = prev; e.mark = E.markOf(e); prev = e.mark; });
+  const t = third(); t.continues.before = 'The First';
+  assert.deepEqual(parts(new E.Game(t, { earlier: { story: b, events: old } })), ['The First', 'Two']);
+});

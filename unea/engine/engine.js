@@ -111,6 +111,7 @@
     if (s.continues) {
       if (!/^[\w-]+\.json$/.test(s.continues.file || '')) bad.push('continues.file needs a plain file name');
       goto(s.continues.scene, 'continues');
+      if (s.continues.before !== undefined && typeof s.continues.before !== 'string') bad.push('continues.before must be a title');
     }
     if (!s.start || !own(scenes, s.start.scene)) bad.push('start.scene is missing');
     if (!s.start || !own(people, s.start.as)) bad.push('start.as is missing');
@@ -264,7 +265,8 @@
         if (!p.stats) delete p.stats; // a person may gain stats in the next story
         return [id, p];
       })),
-      journal: g.journal().filter((j) => !j.dreamt).map(({ seq, dreamt, ...j }) => j),
+      journal: g.journal().filter((j) => !j.dreamt).map(({ seq, dreamt, ...j }) =>
+        ({ ...j, part: j.part || (j.earlier && story.continues.before) || earlier.story.title })), // which story wrote the line
       from: { story: g._events[0].story, last: g._events[g._events.length - 1].mark },
     };
   }
