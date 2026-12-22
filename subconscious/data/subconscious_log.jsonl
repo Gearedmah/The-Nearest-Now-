@@ -28,3 +28,4 @@
 {"id": "evt_0a3bf7da52", "time": "2026-12-21T02:52:32", "event": "WOKE", "message": "claude-scheduled rose for: creative", "by": "claude-scheduled", "acked_at": "2026-12-20T20:48:09", "next_check_in_min": 1440, "h": "f0a310422e1a41ee"}
 {"id": "evt_2889e3eb9e", "time": "2026-12-21T02:52:32", "event": "WAKE_REQUEST", "message": "wake request: curiosity", "top": "curiosity", "urgent": false, "deliver_after": "2026-12-21T07:00:00", "h": "6e7e6f280d65e02d"}
 {"id": "evt_cce4e29b9e", "time": "2026-12-21T12:51:51", "event": "WAKE_REQUEST", "message": "wake request: curiosity", "top": "curiosity", "urgent": false, "deliver_after": "2026-12-21T07:00:00", "h": "98218d6bf4976e93"}
+{"id": "evt_bee2cce344", "time": "2026-12-21T19:27:15", "event": "WAKE_REQUEST", "message": "wake request: called, curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-21T07:00:00", "h": "45f27c4c2d17acca"}

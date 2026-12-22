@@ -1,60 +1,60 @@
 {
  "version": "0.2.1",
- "last_tick": "2026-12-21T12:51:51",
+ "last_tick": "2026-12-21T19:27:15",
  "last_mood": "calm",
  "ill": [],
  "acks_applied": 11,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 53.953097130333546,
-    "var": 4.623872507773095,
-    "n": 35
+    "mean": 54.05778741730018,
+    "var": 4.2601257626622,
+    "n": 36
    },
    "energy": {
-    "mean": 99.71163181984336,
-    "var": 5.637376913975861,
-    "n": 35
+    "mean": 99.74046863785902,
+    "var": 5.081123281237692,
+    "n": 36
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 35
+    "n": 36
    },
    "hours_since_beat": {
-    "mean": 13.872994973952808,
-    "var": 50.19419941114336,
-    "n": 37
+    "mean": 13.030612143224195,
+    "var": 51.5612589715862,
+    "n": 38
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 37
+    "n": 38
    },
    "save_waiting_days": {
-    "mean": 3.0546129825991826,
-    "var": 3.866583796426756,
-    "n": 29
+    "mean": 2.771856545450375,
+    "var": 4.199486241525867,
+    "n": 30
    },
    "hours_since_host": {
-    "mean": 30.84660630654601,
-    "var": 326.15183803416,
-    "n": 37
+    "mean": 27.791112342558076,
+    "var": 377.5610445064443,
+    "n": 38
    },
    "inbox_notes": {
-    "mean": 5.8417600281804765,
-    "var": 0.47468441368843267,
-    "n": 37
+    "mean": 5.857584025362429,
+    "var": 0.4294695623009193,
+    "n": 38
    },
    "judgments_pending": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 26
+    "n": 27
    },
    "letters_waiting": {
-    "mean": 0.045427583542961336,
-    "var": 0.0433639181964086,
-    "n": 26
+    "mean": 0.05497330770753173,
+    "var": 0.051951243147224754,
+    "n": 27
    },
    "temperature@burst": {
     "mean": 48.70912891326334,
@@ -82,47 +82,47 @@
    "hours_since_host": 0,
    "inbox_notes": 0,
    "judgments_pending": 0,
-   "letters_waiting": 2
+   "letters_waiting": 3
   },
   "last": {
    "temperature": [
-    "2026-12-21T12:51:51",
-    54.99999668392731
+    "2026-12-21T19:27:15",
+    54.999999999999936
    ],
    "energy": [
-    "2026-12-21T12:51:51",
+    "2026-12-21T19:27:15",
     100.0
    ],
    "backlog": [
-    "2026-12-21T12:51:51",
+    "2026-12-21T19:27:15",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-21T12:51:51",
-    16.056944444444444
+    "2026-12-21T19:27:15",
+    5.449166666666667
    ],
    "log_chain_breaks": [
-    "2026-12-21T12:51:51",
+    "2026-12-21T19:27:15",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-19T18:01:38",
-    3.883402777777778
+    "2026-12-21T19:27:15",
+    0.2270486111111111
    ],
    "hours_since_host": [
-    "2026-12-21T12:51:51",
-    61.66638888888889
+    "2026-12-21T19:27:15",
+    0.2916666666666667
    ],
    "inbox_notes": [
-    "2026-12-21T12:51:51",
+    "2026-12-21T19:27:15",
     6.0
    ],
    "judgments_pending": [
-    "2026-12-21T12:51:51",
+    "2026-12-21T19:27:15",
     0.0
    ],
    "letters_waiting": [
-    "2026-12-21T12:51:51",
+    "2026-12-21T19:27:15",
     1.0
    ]
   }
@@ -133,7 +133,7 @@
   "born": "2026-12-10T16:49:15",
   "next_check_in": "2026-12-21T20:48:09",
   "rung": {},
-  "known_host_sign": "2026-12-18T23:11:52",
+  "known_host_sign": "2026-12-21T19:09:45",
   "known_inbox": 6.0,
   "known_letters": 1.0,
   "known_pending": 0.0,
@@ -144,16 +144,22 @@
     {
      "reason": "curiosity",
      "what": "letters_waiting",
-     "detail": "1.0 letters, high of its usual for 2 checks",
+     "detail": "1.0 letters, high of its usual for 3 checks",
      "label": "BODY"
+    },
+    {
+     "reason": "called",
+     "what": "host sign",
+     "detail": "a new sign at 2026-12-21T19:09:45 (interactive commit (Say which story each carried journal line came from))",
+     "label": "GUESS"
     }
    ],
    "urgent": false,
-   "top": "curiosity",
+   "top": "called",
    "deliver_after": "2026-12-21T07:00:00",
-   "updated": "2026-12-21T12:51:51",
+   "updated": "2026-12-21T19:27:15",
    "mood": "calm",
-   "felt_sense": "calm: letters_waiting: 1.0 letters, high of its usual for 2 checks [BODY]",
+   "felt_sense": "calm: letters_waiting: 1.0 letters, high of its usual for 3 checks [BODY]",
    "bias": {
     "pace": "free",
     "say": "All's well. Free to wander, create, or rest.",
@@ -195,7 +201,7 @@
      },
      {
       "name": "hours_since_beat",
-      "value": 16.0569,
+      "value": 5.4492,
       "unit": "h",
       "label": "BODY",
       "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -214,11 +220,21 @@
       "context": ""
      },
      {
+      "name": "save_waiting_days",
+      "value": 0.227,
+      "unit": "days",
+      "label": "BODY",
+      "source": "heartbeat save save_292f678ccacf",
+      "note": "",
+      "kind": "interest",
+      "context": ""
+     },
+     {
       "name": "hours_since_host",
-      "value": 61.6664,
+      "value": 0.2917,
       "unit": "h",
       "label": "BODY",
-      "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
+      "source": "interactive commit (Say which story each carried journal line came from)",
       "note": "",
       "kind": "interest",
       "context": ""
@@ -260,8 +276,8 @@
       "value": 0.0,
       "unit": "",
       "label": "MEMORY",
-      "source": "heartbeat save save_faf328a09851",
-      "note": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration",
+      "source": "heartbeat save save_292f678ccacf",
+      "note": "the Zero trial is open on the Parliament Mailbox (Ember joined and pushed for a paper trial); the tide card (swims/zero.py, Ember's first test passing) is posted by hand and WAKE.md step 1f keeps it nightly once branch claude/dreamy-hypatia-8r0qmg is merged to main; next: Sean's merge, then Gemini's and Copilot's replies to letter 17 and the first witness swim",
       "kind": "vital",
       "context": ""
      },
@@ -280,27 +296,27 @@
     "GUESS": [
      {
       "name": "host_present",
-      "value": 61.6664,
+      "value": 0.2917,
       "unit": "",
       "label": "GUESS",
-      "source": "interactive commit (heartbeat: session challenge at 23:11 ET, outside awake hour)",
+      "source": "interactive commit (Say which story each carried journal line came from)",
       "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
       "kind": "vital",
       "context": ""
      }
     ]
    },
-   "seed": "judgment ledger v0 is built and seeded (ledger/ledger.py, 9 judgments, read by the pulse, clock and standby 0.2.4), SWIMS v1.0 is in use, and letters 06-10 are answered; next: Copilot's vote on SWIMS, Sean restarts standby for 0.2.4, then pilot 2 preregistration"
+   "seed": "the Zero trial is open on the Parliament Mailbox (Ember joined and pushed for a paper trial); the tide card (swims/zero.py, Ember's first test passing) is posted by hand and WAKE.md step 1f keeps it nightly once branch claude/dreamy-hypatia-8r0qmg is merged to main; next: Sean's merge, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
   }
  },
  "sim": {
-  "minute": 16611,
-  "temp": 54.99999668392731,
+  "minute": 17007,
+  "temp": 54.999999999999936,
   "energy": 100.0,
   "backlog": 0.0,
   "clock": 0.35,
-  "fan": 0.1666665841797247,
-  "integral": 41.666731490240494,
+  "fan": 0.16666666666666272,
+  "integral": 41.66666666666745,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -351,10 +367,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-21T12:51:51",
+    "last_touched": "2026-12-21T19:27:15",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1797875510",
+    "stamp": "1797899235",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -370,10 +386,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-21T12:51:51",
+    "last_touched": "2026-12-21T19:27:15",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1797875510",
+    "stamp": "1797899235",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -389,10 +405,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-21T12:51:51",
+    "last_touched": "2026-12-21T19:27:15",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1797875510",
+    "stamp": "1797899235",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -465,10 +481,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-12T15:05:08",
-    "last_touched": "2026-12-21T12:51:51",
+    "last_touched": "2026-12-21T19:27:15",
     "state": "open",
     "key": "inbox:2026-12-12-project-hermit-crab.md",
-    "stamp": "1797875510",
+    "stamp": "1797899235",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -521,10 +537,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-13T19:07:42",
-    "last_touched": "2026-12-21T12:51:51",
+    "last_touched": "2026-12-21T19:27:15",
     "state": "open",
     "key": "inbox:2026-12-13-spine-fold-guard.md",
-    "stamp": "1797875510",
+    "stamp": "1797899235",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -560,10 +576,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-15T06:23:45",
-    "last_touched": "2026-12-21T12:51:51",
+    "last_touched": "2026-12-21T19:27:15",
     "state": "open",
     "key": "inbox:2026-12-14-standby-installed.md",
-    "stamp": "1797875510",
+    "stamp": "1797899235",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -609,14 +625,14 @@
    "5a7be54c": {
     "id": "5a7be54c",
     "sign": 1,
-    "what": "letters_waiting: 1.0 letters, high of its usual for 2 checks",
+    "what": "letters_waiting: 1.0 letters, high of its usual for 3 checks",
     "tags": [
      "signal:letters_waiting"
     ],
     "source": "BODY",
-    "weight": 0.9620639301628491,
+    "weight": 1.0,
     "first_seen": "2026-12-19T06:59:15",
-    "last_touched": "2026-12-21T12:51:51",
+    "last_touched": "2026-12-21T19:27:15",
     "state": "open",
     "key": "gut-interest:letters_waiting",
     "stamp": null,
@@ -656,6 +672,25 @@
     "state": "open",
     "key": "dream:606ea448+c67cf77c",
     "stamp": null,
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "5f21f7a9": {
+    "id": "5f21f7a9",
+    "sign": 1,
+    "what": "open thread: the Zero trial is open on the Parliament Mailbox (Ember joined and pushed for a paper trial); the tide card (swims/zero.",
+    "tags": [
+     "person:sean",
+     "topic:thread"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2026-12-21T19:27:15",
+    "last_touched": "2026-12-21T19:27:15",
+    "state": "open",
+    "key": "thread:40751fb3ed",
+    "stamp": "thread:40751fb3ed",
     "how": "",
     "settled_at": null,
     "by": ""
