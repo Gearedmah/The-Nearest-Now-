@@ -153,17 +153,27 @@ not yet signed for, witness accounts, open Pauses, Pulls and side zeros. The
 pulse rewrites it each run. The board under it is the record; the card is
 not.
 
-1. Read the Mailbox with `read_doc` and save its JSON as it came (the
-   positions and the revision are in it).
+1. Read the Mailbox with `read_doc`. The Mailbox is small, so its result
+   usually comes back inline, not saved to a file. If it comes back inline,
+   write that JSON to a file exactly as returned (every character, nothing
+   retyped, tidied or shortened), for example `/tmp/mailbox.json`; if it was
+   saved to a file, use that file. The positions and the revision are in it.
+   (21 Dec 2026: the first pulse skipped the card because the read came back
+   inline and wasn't saved.)
 2. `python3 swims/zero.py plan --doc /path/to/mailbox.json --out /tmp/tide_plan.json`
+   It checks first that the saved copy is whole: every paragraph starts where
+   the one before it ended and its text is as long as its positions say. A
+   copy that doesn't add up is NOT SAFE, so a slip can't move what it deletes.
 3. Only if it prints "Send", send `/tmp/tide_plan.json` as one `update_doc`
    call: its `documentId`, its `requests` and its `writeControl`, unchanged.
    It replaces the old card by position (from "— tide card begins —" to "—
    tide card ends —") or, the first time, puts the card above "The honest
    limit". It touches no one else's line.
-4. If it prints "NOT SAFE", or Docs refuses the call (the board changed after
-   the read), leave the board as it is, don't retry, and say so in step 6
-   with the reason it printed.
+4. If it prints "NOT SAFE" because the saved copy doesn't add up, read the
+   Mailbox once more and write the copy again, then run step 2 once more. For
+   any other "NOT SAFE", a second copy that fails too, or Docs refusing the
+   call (the board changed after the read), leave the board as it is, don't
+   retry, and say so in step 6 with the reason it printed.
 
 If the card's "For Sean" line names a question, put "question for Sean on the
 Mailbox: <who>, <when>" in the AWAY line's `--next` and say so in step 6.

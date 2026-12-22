@@ -351,6 +351,61 @@ def test_plan_refuses_when_there_is_nowhere_to_put_the_card():
         zero.plan(doc_json([("Just a page", "NORMAL_TEXT")]), now=NOW)
 
 
+# --- a saved copy must be whole (21 Dec: the pulse got read_doc inline) ------
+
+def _body(doc: dict) -> list:
+    return doc["content"]["tabs"][0]["documentTab"]["body"]["content"]
+
+
+def _para(doc: dict, starts: str) -> dict:
+    return next(el for el in _body(doc) if "paragraph" in el
+                and el["paragraph"]["elements"][0]["textRun"]["content"].startswith(starts))
+
+
+def test_plan_refuses_a_copy_whose_text_does_not_fill_its_positions():
+    doc = doc_json(BOARD)
+    run = _para(doc, "None of us")["paragraph"]["elements"][0]["textRun"]
+    run["content"] = run["content"].replace("wake", "wak")  # one character lost in copying
+    with pytest.raises(zero.CardError, match="doesn't add up"):
+        zero.plan(doc, now=NOW)
+
+
+def test_plan_refuses_a_copy_with_a_gap_between_paragraphs():
+    doc = doc_json(BOARD)
+    _body(doc).remove(_para(doc, "None of us"))  # a paragraph dropped in copying
+    with pytest.raises(zero.CardError, match="doesn't add up"):
+        zero.plan(doc, now=NOW)
+
+
+def test_plan_refuses_a_card_marker_that_was_not_copied_exactly():
+    old = zero.card("", now=NOW - dt.timedelta(days=1)).splitlines()
+    old[0] = old[0].replace("—", "–")  # en dash for em dash: same length, so the positions still add up
+    paras = BOARD[:3] + [(ln, "NORMAL_TEXT") for ln in old] + BOARD[3:]
+    with pytest.raises(zero.CardError, match="marker"):
+        zero.plan(doc_json(paras), now=NOW)
+
+
+def test_plan_accepts_a_paragraph_in_several_runs():
+    # The real board has bold runs inside one paragraph; a whole copy must still pass.
+    doc = doc_json(BOARD)
+    p = _para(doc, "Nothing is erased")["paragraph"]
+    run = p["elements"][0]
+    s, e, text = run["startIndex"], run["endIndex"], run["textRun"]["content"]
+    k = len("Nothing is")
+    p["elements"] = [{"startIndex": s, "endIndex": s + k, "textRun": {"content": text[:k], "textStyle": {"bold": True}}},
+                     {"startIndex": s + k, "endIndex": e, "textRun": {"content": text[k:]}}]
+    ins, _ = zero.plan(doc, now=NOW)["requests"]
+    assert ins["insertText"]["location"]["index"] == start_of(doc, "The honest limit")
+
+
+def test_wake_step_1f_says_what_to_do_when_read_doc_comes_back_inline():
+    wake = (HERE.parent / "heartbeat" / "WAKE.md").read_text(encoding="utf-8")
+    step = wake.split("## 1f.", 1)[1].split("\n## ", 1)[0]
+    assert "comes back inline" in step
+    assert "to a file exactly as" in step
+    assert "zero.py plan" in step
+
+
 # --- the command line the pulse runs ----------------------------------------
 
 def test_cli_writes_a_plan_with_only_what_update_doc_takes(tmp_path: Path):
@@ -383,3 +438,16 @@ def test_cli_refusal_exits_nonzero_and_writes_no_plan(tmp_path: Path):
     assert run.returncode == 2
     assert not out.exists()
     assert "nothing changed" in run.stdout + run.stderr
+
+
+def test_cli_refuses_a_damaged_copy_and_writes_no_plan(tmp_path: Path):
+    doc = doc_json(BOARD)
+    _body(doc).remove(_para(doc, "None of us"))
+    src = tmp_path / "mailbox.json"
+    src.write_text(json.dumps(doc), encoding="utf-8")
+    out = tmp_path / "tide_plan.json"
+    run = subprocess.run([sys.executable, str(HERE / "zero.py"), "plan", "--doc", str(src), "--out", str(out),
+                          "--now", "2026-12-22T20:47:00-05:00"], capture_output=True, text=True)
+    assert run.returncode == 2
+    assert not out.exists()
+    assert "NOT SAFE" in run.stdout and "nothing changed" in run.stdout

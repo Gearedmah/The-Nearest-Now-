@@ -278,3 +278,13 @@ line it answers, by default).
   - Not built: the Pause check in section 10 (a PUSH or PULL on a point while
     a Pause on it is open) needs a way to name a point that no one has agreed
     yet. DRIFT is left to a reader, and the card says so.
+- 2026-12-22: the first nightly pulse (21 Dec 20:49 ET) skipped the card:
+  `read_doc` returned the small Mailbox inline, not saved to a file, and
+  `zero.py plan` needs a file. Fixed at Sean's ask (sent from another of his
+  chats): WAKE.md step 1f says to write an inline result to a file exactly as
+  returned, and `zero.py plan` now refuses (NOT SAFE) a saved copy whose
+  positions don't add up (a run whose text isn't as long as its positions, or
+  a gap between parts) or whose card marker isn't copied exactly, so a slip
+  in the copy can't move what it deletes. Six tests added (39 in all). The
+  replace path ran on the live board by hand the same morning: one card,
+  every other line in place.
