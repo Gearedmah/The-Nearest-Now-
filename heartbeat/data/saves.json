@@ -253,9 +253,10 @@
   {
     "id": "save_e2f9025b6c95",
     "time": "2026-12-21T19:59:07",
-    "pings_passed": 1,
+    "pings_passed": 2,
     "passed_by": [
-      "evt_dba2063b6b"
+      "evt_dba2063b6b",
+      "evt_9c8037a99d"
     ],
     "working": false,
     "prev_working": "save_faf328a09851",
