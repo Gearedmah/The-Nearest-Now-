@@ -1,75 +1,75 @@
 {
  "version": "0.2.1",
- "last_tick": "2026-12-23T10:45:50",
+ "last_tick": "2026-12-23T20:53:21",
  "last_mood": "calm",
  "ill": [],
- "acks_applied": 13,
+ "acks_applied": 14,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 54.077301169453044,
-    "var": 3.0769190302068443,
-    "n": 42
+    "mean": 54.169571052475966,
+    "var": 2.8458507090037326,
+    "n": 43
    },
    "energy": {
-    "mean": 99.86207439337244,
-    "var": 2.717089785302831,
-    "n": 42
+    "mean": 99.87586695403519,
+    "var": 2.44709291933927,
+    "n": 43
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 42
+    "n": 43
    },
    "hours_since_beat": {
-    "mean": 10.802091093840543,
-    "var": 41.28959729348269,
-    "n": 44
+    "mean": 10.508407674899729,
+    "var": 51.612802284819224,
+    "n": 46
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 44
+    "n": 46
    },
    "save_waiting_days": {
-    "mean": 1.7508672248105077,
-    "var": 3.467883289433074,
-    "n": 36
+    "mean": 1.6908777993187334,
+    "var": 2.8260614658944783,
+    "n": 38
    },
    "hours_since_host": {
-    "mean": 21.026698734163627,
-    "var": 287.7969211830295,
-    "n": 44
+    "mean": 23.57520097467254,
+    "var": 261.80294382472607,
+    "n": 46
    },
    "inbox_notes": {
-    "mean": 5.924314312022634,
-    "var": 0.2332882613135674,
-    "n": 44
+    "mean": 5.938694592738334,
+    "var": 0.18984508062980265,
+    "n": 46
    },
    "judgments_pending": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 33
+    "n": 35
    },
    "letters_waiting": {
-    "mean": 0.029215069621398367,
-    "var": 0.028361549328415222,
-    "n": 33
+    "mean": 0.023664206393332676,
+    "var": 0.023104211729106438,
+    "n": 35
    },
    "temperature@burst": {
-    "mean": 48.70912891326334,
-    "var": 0.7744868720681833,
-    "n": 2
+    "mean": 48.659581097219295,
+    "var": 0.5212345535282589,
+    "n": 3
    },
    "energy@burst": {
     "mean": 100.0,
     "var": 0.0,
-    "n": 2
+    "n": 3
    },
    "backlog@burst": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 2
+    "n": 3
    }
   },
   "off_streak": {
@@ -86,68 +86,68 @@
   },
   "last": {
    "temperature": [
-    "2026-12-23T10:45:50",
-    55.00016327866066
+    "2026-12-23T20:53:21",
+    48.560485465131194
    ],
    "energy": [
-    "2026-12-23T10:45:50",
+    "2026-12-23T20:53:21",
     100.0
    ],
    "backlog": [
-    "2026-12-23T10:45:50",
+    "2026-12-23T20:53:21",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-23T10:45:50",
-    13.925833333333333
+    "2026-12-23T20:53:21",
+    0.07388888888888889
    ],
    "log_chain_breaks": [
-    "2026-12-23T10:45:50",
+    "2026-12-23T20:53:21",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-23T10:45:50",
-    1.1038773148148149
+    "2026-12-23T20:53:21",
+    1.525763888888889
    ],
    "hours_since_host": [
-    "2026-12-23T10:45:50",
-    26.489722222222223
+    "2026-12-23T20:53:21",
+    36.615
    ],
    "inbox_notes": [
-    "2026-12-23T10:45:50",
+    "2026-12-23T20:53:21",
     6.0
    ],
    "judgments_pending": [
-    "2026-12-23T10:45:50",
+    "2026-12-23T20:53:21",
     0.0
    ],
    "letters_waiting": [
-    "2026-12-23T10:45:50",
+    "2026-12-23T20:53:21",
     0.0
    ]
   }
  },
  "top": {
   "check_in_min": 1440,
-  "last_wake": "2026-12-22T20:48:12",
+  "last_wake": "2026-12-23T20:48:16",
   "born": "2026-12-10T16:49:15",
-  "next_check_in": "2026-12-23T20:48:12",
+  "next_check_in": "2026-12-24T20:48:16",
   "rung": {},
   "known_host_sign": "2026-12-22T08:16:27",
   "known_inbox": 6.0,
   "known_letters": 0.0,
   "known_pending": 0.0,
-  "calm_streak": 6,
+  "calm_streak": 8,
   "pending": null
  },
  "sim": {
-  "minute": 19365,
-  "temp": 55.00016327866066,
+  "minute": 19973,
+  "temp": 48.560485465131194,
   "energy": 100.0,
   "backlog": 0.0,
-  "clock": 0.35,
-  "fan": 0.16662484780009112,
-  "integral": 41.65287516154419,
+  "clock": 1.0,
+  "fan": 0.8211034758803011,
+  "integral": 50.0,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -198,10 +198,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-23T10:45:50",
+    "last_touched": "2026-12-23T20:53:21",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1798040748",
+    "stamp": "1798077200",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -217,10 +217,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-23T10:45:50",
+    "last_touched": "2026-12-23T20:53:21",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1798040748",
+    "stamp": "1798077200",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -236,10 +236,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-23T10:45:50",
+    "last_touched": "2026-12-23T20:53:21",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1798040748",
+    "stamp": "1798077200",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -312,10 +312,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-12T15:05:08",
-    "last_touched": "2026-12-23T10:45:50",
+    "last_touched": "2026-12-23T20:53:21",
     "state": "open",
     "key": "inbox:2026-12-12-project-hermit-crab.md",
-    "stamp": "1798040748",
+    "stamp": "1798077200",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -368,10 +368,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-13T19:07:42",
-    "last_touched": "2026-12-23T10:45:50",
+    "last_touched": "2026-12-23T20:53:21",
     "state": "open",
     "key": "inbox:2026-12-13-spine-fold-guard.md",
-    "stamp": "1798040748",
+    "stamp": "1798077200",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -407,10 +407,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-15T06:23:45",
-    "last_touched": "2026-12-23T10:45:50",
+    "last_touched": "2026-12-23T20:53:21",
     "state": "open",
     "key": "inbox:2026-12-14-standby-installed.md",
-    "stamp": "1798040748",
+    "stamp": "1798077200",
     "how": "",
     "settled_at": null,
     "by": ""
