@@ -1,1 +1,153 @@
-null
+{
+ "since": "2026-12-25T20:44:26",
+ "reasons": [
+  {
+   "reason": "creative",
+   "what": "free time",
+   "detail": "all's been well; something to play with",
+   "label": "MEMORY",
+   "seed": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
+  }
+ ],
+ "urgent": false,
+ "top": "creative",
+ "deliver_after": "2026-12-25T20:44:26",
+ "updated": "2026-12-25T20:44:26",
+ "mood": "calm",
+ "felt_sense": "nothing feels funky",
+ "bias": {
+  "pace": "free",
+  "say": "All's well. Free to wander, create, or rest.",
+  "attention": []
+ },
+ "signals_by_label": {
+  "BODY": [
+   {
+    "name": "temperature",
+    "value": 46.3487,
+    "unit": "C",
+    "label": "BODY",
+    "source": "sim-machine:fan loop",
+    "note": "",
+    "kind": "vital",
+    "context": "burst"
+   },
+   {
+    "name": "energy",
+    "value": 100.0,
+    "unit": "%",
+    "label": "BODY",
+    "source": "sim-machine:battery",
+    "note": "",
+    "kind": "vital",
+    "context": "burst"
+   },
+   {
+    "name": "backlog",
+    "value": 0.0,
+    "unit": "units",
+    "label": "BODY",
+    "source": "sim-machine:clock loop",
+    "note": "",
+    "kind": "vital",
+    "context": "burst"
+   },
+   {
+    "name": "hours_since_beat",
+    "value": 23.9094,
+    "unit": "h",
+    "label": "BODY",
+    "source": "heartbeat/data/heartbeat_log.jsonl",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "log_chain_breaks",
+    "value": 0.0,
+    "unit": "lines",
+    "label": "BODY",
+    "source": "heartbeat log hash chain",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "save_waiting_days",
+    "value": 3.5196,
+    "unit": "days",
+    "label": "BODY",
+    "source": "heartbeat save save_b17f9a16de33",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "hours_since_host",
+    "value": 84.4664,
+    "unit": "h",
+    "label": "BODY",
+    "source": "interactive commit (Merge claude/dreamy-hypatia-8r0qmg: tide card step works whe)",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "inbox_notes",
+    "value": 6.0,
+    "unit": "notes",
+    "label": "BODY",
+    "source": "keeper/inbox/",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "judgments_pending",
+    "value": 0.0,
+    "unit": "judgments",
+    "label": "BODY",
+    "source": "ledger/data/judgments.jsonl",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "letters_waiting",
+    "value": 0.0,
+    "unit": "letters",
+    "label": "BODY",
+    "source": "heartbeat/data/mailbox.jsonl",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   }
+  ],
+  "MEMORY": [
+   {
+    "name": "open_thread",
+    "value": 0.0,
+    "unit": "",
+    "label": "MEMORY",
+    "source": "heartbeat save save_b17f9a16de33",
+    "note": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim",
+    "kind": "vital",
+    "context": ""
+   }
+  ],
+  "KNOWLEDGE": [],
+  "GUESS": [
+   {
+    "name": "host_present",
+    "value": 84.4664,
+    "unit": "",
+    "label": "GUESS",
+    "source": "interactive commit (Merge claude/dreamy-hypatia-8r0qmg: tide card step works whe)",
+    "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
+    "kind": "vital",
+    "context": ""
+   }
+  ]
+ },
+ "seed": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
+}

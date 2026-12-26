@@ -36,3 +36,4 @@
 {"id": "evt_4b7e53cb6f", "time": "2026-12-23T20:53:21", "event": "WOKE", "message": "claude-scheduled rose with no request waiting", "by": "claude-scheduled", "acked_at": "2026-12-23T20:48:16", "next_check_in_min": 1440, "h": "19daac993436c77d"}
 {"id": "evt_6608568f2a", "time": "2026-12-24T20:47:38", "event": "WAKE_REQUEST", "message": "wake request: creative", "top": "creative", "urgent": false, "deliver_after": "2026-12-24T20:47:38", "h": "5fd78a911892458f"}
 {"id": "evt_0e30e2ecd0", "time": "2026-12-25T03:56:20", "event": "WOKE", "message": "claude-scheduled rose for: creative", "by": "claude-scheduled", "acked_at": "2026-12-24T20:48:16", "next_check_in_min": 1440, "h": "8101ff5fa2b393bb"}
+{"id": "evt_9731156aeb", "time": "2026-12-25T20:44:26", "event": "WAKE_REQUEST", "message": "wake request: creative", "top": "creative", "urgent": false, "deliver_after": "2026-12-25T20:44:26", "h": "1f9ee63c4a1b7a50"}
