@@ -24,8 +24,8 @@
     "ok 3525"
   ],
   "standby_entered_at": "2026-12-23T20:48:55",
-  "standby_backoff_step": 1,
-  "next_retry_at": "2026-12-24T21:49:52",
+  "standby_backoff_step": 2,
+  "next_retry_at": "2026-12-25T22:49:08",
   "standby_snapshot_saved": true,
   "standby_snapshot_id": "save_b17f9a16de33"
 }
