@@ -1,60 +1,60 @@
 {
  "version": "0.2.1",
- "last_tick": "2026-12-26T18:00:05",
+ "last_tick": "2026-12-26T21:31:28",
  "last_mood": "calm",
  "ill": [],
- "acks_applied": 16,
+ "acks_applied": 17,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 54.21665241779559,
-    "var": 2.094135727496147,
-    "n": 53
+    "mean": 54.18555345615928,
+    "var": 1.8934264634802411,
+    "n": 54
    },
    "energy": {
-    "mean": 99.95671748316812,
-    "var": 0.856747956283035,
-    "n": 53
+    "mean": 99.96104573485131,
+    "var": 0.7712417645184286,
+    "n": 54
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 53
+    "n": 54
    },
    "hours_since_beat": {
-    "mean": 14.543156908382528,
-    "var": 46.57533600149015,
-    "n": 58
+    "mean": 13.160118995322053,
+    "var": 59.1329472220052,
+    "n": 59
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 58
+    "n": 59
    },
    "save_waiting_days": {
-    "mean": 2.9661241447300064,
-    "var": 1.8805399503399205,
-    "n": 50
+    "mean": 3.1247351098866356,
+    "var": 1.918902899717185,
+    "n": 51
    },
    "hours_since_host": {
-    "mean": 66.3816286611158,
-    "var": 1049.9172148048056,
-    "n": 58
+    "mean": 70.668493572782,
+    "var": 1110.3203902621988,
+    "n": 59
    },
    "inbox_notes": {
-    "mean": 5.982685542243308,
-    "var": 0.0543795375623539,
-    "n": 58
+    "mean": 5.984416988018977,
+    "var": 0.048968564946385254,
+    "n": 59
    },
    "judgments_pending": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 47
+    "n": 48
    },
    "letters_waiting": {
-    "mean": 0.006683470842859664,
-    "var": 0.006638802060352312,
-    "n": 47
+    "mean": 0.006015123758573698,
+    "var": 0.005978942044742743,
+    "n": 48
    },
    "temperature@burst": {
     "mean": 47.6524821264617,
@@ -86,220 +86,68 @@
   },
   "last": {
    "temperature": [
-    "2026-12-26T18:00:05",
-    55.00000000000283
+    "2026-12-26T21:31:28",
+    53.90566280143251
    ],
    "energy": [
-    "2026-12-26T18:00:05",
+    "2026-12-26T21:31:28",
     100.0
    ],
    "backlog": [
-    "2026-12-26T18:00:05",
+    "2026-12-26T21:31:28",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-26T18:00:05",
-    21.1825
+    "2026-12-26T21:31:28",
+    0.7127777777777777
    ],
    "log_chain_breaks": [
-    "2026-12-26T18:00:05",
+    "2026-12-26T21:31:28",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-26T18:00:05",
-    4.405439814814815
+    "2026-12-26T21:31:28",
+    4.552233796296297
    ],
    "hours_since_host": [
-    "2026-12-26T18:00:05",
-    105.72722222222222
+    "2026-12-26T21:31:28",
+    109.25027777777778
    ],
    "inbox_notes": [
-    "2026-12-26T18:00:05",
+    "2026-12-26T21:31:28",
     6.0
    ],
    "judgments_pending": [
-    "2026-12-26T18:00:05",
+    "2026-12-26T21:31:28",
     0.0
    ],
    "letters_waiting": [
-    "2026-12-26T18:00:05",
+    "2026-12-26T21:31:28",
     0.0
    ]
   }
  },
  "top": {
   "check_in_min": 1440,
-  "last_wake": "2026-12-25T20:48:21",
+  "last_wake": "2026-12-26T20:48:15",
   "born": "2026-12-10T16:49:15",
-  "next_check_in": "2026-12-26T20:48:21",
+  "next_check_in": "2026-12-27T20:48:15",
   "rung": {},
   "known_host_sign": "2026-12-22T08:16:27",
   "known_inbox": 6.0,
   "known_letters": 0.0,
   "known_pending": 0.0,
-  "calm_streak": 20,
-  "pending": {
-   "since": "2026-12-26T18:00:05",
-   "reasons": [
-    {
-     "reason": "creative",
-     "what": "free time",
-     "detail": "all's been well; something to play with",
-     "label": "MEMORY",
-     "seed": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
-    }
-   ],
-   "urgent": false,
-   "top": "creative",
-   "deliver_after": "2026-12-26T18:00:05",
-   "updated": "2026-12-26T18:00:05",
-   "mood": "calm",
-   "felt_sense": "nothing feels funky",
-   "bias": {
-    "pace": "free",
-    "say": "All's well. Free to wander, create, or rest.",
-    "attention": []
-   },
-   "signals_by_label": {
-    "BODY": [
-     {
-      "name": "temperature",
-      "value": 55.0,
-      "unit": "C",
-      "label": "BODY",
-      "source": "sim-machine:fan loop",
-      "note": "",
-      "kind": "vital",
-      "context": ""
-     },
-     {
-      "name": "energy",
-      "value": 100.0,
-      "unit": "%",
-      "label": "BODY",
-      "source": "sim-machine:battery",
-      "note": "",
-      "kind": "vital",
-      "context": ""
-     },
-     {
-      "name": "backlog",
-      "value": 0.0,
-      "unit": "units",
-      "label": "BODY",
-      "source": "sim-machine:clock loop",
-      "note": "",
-      "kind": "vital",
-      "context": ""
-     },
-     {
-      "name": "hours_since_beat",
-      "value": 21.1825,
-      "unit": "h",
-      "label": "BODY",
-      "source": "heartbeat/data/heartbeat_log.jsonl",
-      "note": "",
-      "kind": "vital",
-      "context": ""
-     },
-     {
-      "name": "log_chain_breaks",
-      "value": 0.0,
-      "unit": "lines",
-      "label": "BODY",
-      "source": "heartbeat log hash chain",
-      "note": "",
-      "kind": "vital",
-      "context": ""
-     },
-     {
-      "name": "save_waiting_days",
-      "value": 4.4054,
-      "unit": "days",
-      "label": "BODY",
-      "source": "heartbeat save save_b17f9a16de33",
-      "note": "",
-      "kind": "interest",
-      "context": ""
-     },
-     {
-      "name": "hours_since_host",
-      "value": 105.7272,
-      "unit": "h",
-      "label": "BODY",
-      "source": "interactive commit (Merge claude/dreamy-hypatia-8r0qmg: tide card step works whe)",
-      "note": "",
-      "kind": "interest",
-      "context": ""
-     },
-     {
-      "name": "inbox_notes",
-      "value": 6.0,
-      "unit": "notes",
-      "label": "BODY",
-      "source": "keeper/inbox/",
-      "note": "",
-      "kind": "interest",
-      "context": ""
-     },
-     {
-      "name": "judgments_pending",
-      "value": 0.0,
-      "unit": "judgments",
-      "label": "BODY",
-      "source": "ledger/data/judgments.jsonl",
-      "note": "",
-      "kind": "interest",
-      "context": ""
-     },
-     {
-      "name": "letters_waiting",
-      "value": 0.0,
-      "unit": "letters",
-      "label": "BODY",
-      "source": "heartbeat/data/mailbox.jsonl",
-      "note": "",
-      "kind": "interest",
-      "context": ""
-     }
-    ],
-    "MEMORY": [
-     {
-      "name": "open_thread",
-      "value": 0.0,
-      "unit": "",
-      "label": "MEMORY",
-      "source": "heartbeat save save_b17f9a16de33",
-      "note": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim",
-      "kind": "vital",
-      "context": ""
-     }
-    ],
-    "KNOWLEDGE": [],
-    "GUESS": [
-     {
-      "name": "host_present",
-      "value": 105.7272,
-      "unit": "",
-      "label": "GUESS",
-      "source": "interactive commit (Merge claude/dreamy-hypatia-8r0qmg: tide card step works whe)",
-      "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
-      "kind": "vital",
-      "context": ""
-     }
-    ]
-   },
-   "seed": "the Zero trial is open on the Mailbox; the tide card step is on main and fixed for an inline read_doc (WAKE.md 1f writes it to a file; zero.py refuses a copy that doesn't add up); the card was rewritten by hand 22 Dec 08:14 ET; next: tonight's pulse rewrites it unattended, then Gemini's and Copilot's replies to letter 17 and the first witness swim"
-  }
+  "calm_streak": 21,
+  "pending": null
  },
  "sim": {
-  "minute": 24120,
-  "temp": 55.00000000000283,
+  "minute": 24331,
+  "temp": 53.90566280143251,
   "energy": 100.0,
   "backlog": 0.0,
   "clock": 0.35,
-  "fan": 0.1666666666668384,
-  "integral": 41.66666666663481,
+  "fan": 0.060214418235581546,
+  "integral": 44.67476339359299,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -350,10 +198,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-26T18:00:05",
+    "last_touched": "2026-12-26T21:31:28",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1798326002",
+    "stamp": "1798338687",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -369,10 +217,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-26T18:00:05",
+    "last_touched": "2026-12-26T21:31:28",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1798326002",
+    "stamp": "1798338687",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -388,10 +236,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-26T18:00:05",
+    "last_touched": "2026-12-26T21:31:28",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1798326002",
+    "stamp": "1798338687",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -464,10 +312,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-12T15:05:08",
-    "last_touched": "2026-12-26T18:00:05",
+    "last_touched": "2026-12-26T21:31:28",
     "state": "open",
     "key": "inbox:2026-12-12-project-hermit-crab.md",
-    "stamp": "1798326002",
+    "stamp": "1798338687",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -520,10 +368,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-13T19:07:42",
-    "last_touched": "2026-12-26T18:00:05",
+    "last_touched": "2026-12-26T21:31:28",
     "state": "open",
     "key": "inbox:2026-12-13-spine-fold-guard.md",
-    "stamp": "1798326002",
+    "stamp": "1798338687",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -559,10 +407,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-15T06:23:45",
-    "last_touched": "2026-12-26T18:00:05",
+    "last_touched": "2026-12-26T21:31:28",
     "state": "open",
     "key": "inbox:2026-12-14-standby-installed.md",
-    "stamp": "1798326002",
+    "stamp": "1798338687",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -710,6 +558,24 @@
     "last_touched": "2026-12-24T20:47:38",
     "state": "open",
     "key": "dream:606ea448+f4aafefe",
+    "stamp": null,
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "8cd3a380": {
+    "id": "8cd3a380",
+    "sign": 1,
+    "what": "dreamt that “keeper inbox note: 2026-11-25-heartbeat-build-and-continuity” and “keeper inbox note: 2026-12-12-project-hermit-crab” are linked through heartbeat_log",
+    "tags": [
+     "dream:heartbeat_log"
+    ],
+    "source": "GUESS",
+    "weight": 0.4,
+    "first_seen": "2026-12-26T21:31:28",
+    "last_touched": "2026-12-26T21:31:28",
+    "state": "open",
+    "key": "dream:b333d2ed+c67cf77c",
     "stamp": null,
     "how": "",
     "settled_at": null,
