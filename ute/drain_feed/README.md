@@ -43,3 +43,40 @@ tested: a feed that arrives late, or one that is itself never the same.
 
 Run: `python3 run.py`, `python3 followup.py` (about a minute each), then
 `python3 figure.py`; tests: `python3 -m pytest`.
+
+## The held note (same day)
+
+Sean's musical idea: what was given comes back *late*, over the bar line.
+Predictions first (`HELD_NOTE_PREDICTIONS.md`, 42ba1f8), then `held_note.py`,
+then checks planned after seeing the results (`held_note_check.py`).
+300 random settings each:
+
+| Feed | Never repeats | Otherwise |
+|---|---|---|
+| Any of the three, on time | 0 | |
+| A · what is drained returns late, nothing lost | 0 | about half hold steady, about half breathe (grow and shrink) |
+| B · late echo, louder always feeds more | 0 | steady loops, 5 flat |
+| C · late echo, too loud feeds less | **58 (19%)**; 53 from another start, 44 from both | steady loops and breathing, 5 flat |
+
+**Answer: yes, but lateness alone is not enough.** It takes a late return *and*
+a point where too much loses its meaning. Longer delays do it more often (4 of
+90 for the shortest third, 35 of 107 for the longest).
+
+**How solid.** Of the 58, 51 still never repeat at half the step and 1.5 times
+the length, so call it 17%. Three of the seven that dropped were still
+borderline. The half-step scan (a shorter run) agreed on 276 of 300. The code
+gives 0.0053 on Mackey-Glass, a little under the 0.006 to 0.007 expected.
+In A, some breathing slowly fades: 165 settings at time 700, 138 at 2200.
+
+**Against the predictions.** 1, 2, 4 and 5 held. 3 held only in that it guessed
+"under 1 in 10"; it was none. 6 mostly held (44 of 58).
+
+**Limits.** Delay plus overload making endless variety is known mathematics
+(Mackey-Glass, 1977), found here in the triad's swing, not discovered. It is not
+evidence for the UTE as physics. The delay and the overload were put in by hand.
+
+**What it does for earlier failures.** It is a working candidate for ledger Q-2
+(what breaks the repeating) and fits the spec's own feedback loop, where
+inherited history informs what comes next. It does not help R-05 (no physical
+scale): the delay is one more number nobody has explained. It does not touch
+claims that failed against observation.
