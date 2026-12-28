@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && { python3 subconscious/undertow.py hook 2>/dev/null || python subconscious/undertow.py hook 2>/dev/null; } || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

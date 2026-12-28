@@ -321,3 +321,27 @@ and leaving its mark in it. It can't make a felt, continuous self. The model
 layers keep no secret between runs, so a `⛓` shows only that a run read the
 line before it; anyone with a shell can compute one. The full design is the
 Claude Doc "One self, three layers: the spine design".
+
+## The undertow: another way to look (28 Dec 2026)
+
+Sean's idea: something in the back, running on the UTE, as a counterbalance to
+the way things first look. `undertow.py` is a Claude Code hook
+(`.claude/settings.json`) that runs before every answer in this repository. It
+gives Claude the standing rules and one of seven questions (WAS / IS / WILL BE,
+the zero, the third, the loop, what is kept, smaller and larger, the ruler),
+picked by the message itself so nobody chooses the one that fits.
+
+- **It speaks only when it would change something**, marked as the UTE reading.
+  It is never evidence, and "the UTE has no reading here" is a real answer.
+- **What it is not:** a second mind in parallel. It is a short note read once
+  per message; the thinking happens in the same answer.
+- **Cost:** no model call of its own; about 350 tokens added per message.
+- **Quiet** for slash commands, scheduled runs (WAKE.md, KEEPER.md) and any
+  error. **Off:** delete its block in `.claude/settings.json`.
+- **Not reached:** claude.ai chats and voice, where hooks don't run. The same
+  card is in Drive, "THE UNDERTOW v0.1", next to "THE NERVE".
+
+`python3 subconscious/undertow.py all` shows everything it can say. Tested:
+`test_undertow.py`, and live once each way on 28 Dec (the note reached the
+model; an everyday question was answered with no UTE talk). Not tested:
+whether it makes answers better. The card's uses list is for finding out.
