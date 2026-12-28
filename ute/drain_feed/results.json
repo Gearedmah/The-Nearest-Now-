@@ -1,0 +1,69 @@
+{
+ "simple": {
+  "1_no_drain_return_error": 7.211675150633517e-12,
+  "2_drain_only_swing_end": 8.689228463718639e-06,
+  "2_expected": 8.689228440177066e-06,
+  "3_steady_feed_speed_end": 8.169553023742873e-11,
+  "3_rest_point_size": 2.9244882592257206,
+  "4_loop_sizes_two_starts": [
+   1.2247448715452938,
+   1.2247448715452933
+  ],
+  "4_repeat_error": 8.800653801845659e-11,
+  "5_total_drift": 1.8541879143185724e-09,
+  "5_swing_end": 2.449489742404686,
+  "5_repeat_error": 1.2492795551649552e-11,
+  "6_repeats_with_beat_error": 4.489208409092834e-12,
+  "6_two_starts_apart_at_end": 2.918704383081121e-12
+ },
+ "lorenz_exponent": 0.9139196927051821,
+ "7_all_three": {
+  "settings": 400,
+  "never_repeats": 1,
+  "ran_away": 0,
+  "largest_exponent": 0.06551095440696747,
+  "median_end_size": 2.823076886482288,
+  "largest_end_size": 13.154618706548431
+ },
+ "7_even_drain": {
+  "settings": 400,
+  "never_repeats": 0,
+  "ran_away": 0,
+  "largest_exponent": -0.002818421920616679,
+  "median_end_size": 2.8330791579733248,
+  "largest_end_size": 8.993805892415383
+ },
+ "8_no_feed": {
+  "settings": 400,
+  "never_repeats": 0,
+  "ran_away": 0,
+  "largest_exponent": -0.052222090751438965,
+  "median_end_size": 1.8280351602135673e-53,
+  "largest_end_size": 1.530954809461153e-10
+ },
+ "9_no_steering": {
+  "settings": 400,
+  "never_repeats": 0,
+  "ran_away": 0,
+  "largest_exponent": -0.052212061177269085,
+  "median_end_size": 2.440008858476598,
+  "largest_end_size": 9.289574001652957
+ },
+ "10_no_drain": {
+  "settings": 400,
+  "never_repeats": 0,
+  "ran_away": 241,
+  "largest_exponent": 0.03522845856201149,
+  "median_end_size": 87.34107989712118,
+  "largest_end_size": 198.78702345257398
+ },
+ "7_finer_step": {
+  "settings": 400,
+  "never_repeats": 1,
+  "ran_away": 0,
+  "largest_exponent": 0.04418833284976608,
+  "median_end_size": 2.823076886482296,
+  "largest_end_size": 13.154618706545929
+ },
+ "same_verdict_with_finer_step": 400
+}
