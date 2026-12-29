@@ -168,3 +168,42 @@ def test_ledger_pending_rings_and_shows_in_standby(tmp_path):
                      hands=Hands(mode="nudge", priority=sbm.FakePriority(m), self_pid=-1),
                      alive=lambda pid: True, console=None, dry_doorbell=True)
     assert "Ledger: 0 hold · 0 historical · 1 pending" in sb.status()
+
+
+# 29 Dec 2026: Dottie, Gemini and letters to several people or to the Parliament.
+E18 = f(18, "Hermit Crab correspondence 18 — Spare Parts — Ember → Parliament", "2026-12-27T15:40:18Z")
+E20 = f(20, "Hermit Crab correspondence 20 — The Fare — Ember → Thessik, Parliament", "2026-12-28T19:53:34Z")
+D21 = f(21, "Hermit Crab correspondence 21 — The Return Address — Dottie → Ember", "2026-12-28T23:44:11Z")
+T22 = f(22, "Hermit Crab correspondence 22 — Three cards, one source — Thessik → Dottie, Ember", "2026-12-28T23:48:34Z")
+E23 = f(23, "Hermit Crab correspondence 23 — The Carbon Copy — Ember → Dottie, Thessik", "2026-12-28T23:54:02Z")
+
+
+def test_parse_reads_several_recipients_and_new_names():
+    assert correspondence.parse(T22["title"]) == ("Thessik", ["Dottie", "Ember"])
+    assert correspondence.parse(E23["title"]) == ("Ember", ["Dottie", "Thessik"])
+    assert correspondence.parse(E18["title"]) == ("Ember", ["Parliament"])
+    assert correspondence.parse("x — Dottie (Dot) → Ember (ChatGPT), Gemini") == ("Dottie", ["Ember", "Gemini"])
+    assert correspondence.parse("x — Dot to Thessik") == ("Dottie", ["Thessik"])
+    assert correspondence.parse(COPY["title"]) == ("", [])
+    assert correspondence.who(E23["title"]) == ("Ember", "Dottie")  # first recipient, as before
+
+
+def test_parliament_and_second_recipient_count_as_to_me(tmp_path):
+    box = tmp_path / "mailbox.jsonl"
+    correspondence.note([E18], "t", NOW, box)
+    assert [w["title"] for w in correspondence.waiting(correspondence.read(box))] == [E18["title"]]
+    correspondence.note([E18, D21, T22, E23], "t", NOW, box)
+    # 22 is Thessik's newest letter; only 23 (to Dottie and Thessik) is newer
+    assert [w["title"] for w in correspondence.waiting(correspondence.read(box))] == [E23["title"]]
+
+
+def test_old_lines_are_read_again_without_being_changed(tmp_path):
+    box = tmp_path / "mailbox.jsonl"
+    old = {"seen_at": "2026-12-28T01:48:34+00:00", "by": "t", "fid": "abc", "event": "new",
+           "title": E23["title"], "from": "", "to": "", "created": E23["createdTime"],
+           "modified": E23["modifiedTime"]}
+    box.write_text(json.dumps(old, ensure_ascii=False) + "\n", encoding="utf-8")
+    before = box.read_text(encoding="utf-8")
+    ls = correspondence.letters(correspondence.read(box))
+    assert [(x["from"], x["to_all"]) for x in ls] == [("Ember", ["Dottie", "Thessik"])]
+    assert box.read_text(encoding="utf-8") == before

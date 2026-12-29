@@ -16,8 +16,12 @@ Thessik's newest letter. Writing a reply (a Doc titled "... Thessik to Sol")
 and noting the folder again clears it.
 
 Titles say who wrote to whom: "Hermit Crab correspondence 06 — ... — Sol to
-Thessik". A title without "<name> to <name>" is kept as "other" (a copy, an
-index), never as a letter.
+Thessik", or "— Thessik → Dottie, Ember". A letter can go to several people, or
+to the Parliament (which includes Thessik). A title without "<name> to <name>"
+is kept as "other" (a copy, an index), never as a letter. Titles are read
+again whenever the log is read, so a name added to NAMES later also reads the
+letters logged before it, without changing a line (29 Dec 2026: Dottie, Gemini
+and the Parliament had been read as "not a letter").
 
 The repository is public, so a line holds only the title, who to whom, the
 Drive times and a short hash of the file id (enough to tell letters apart,
@@ -45,18 +49,63 @@ HERE = Path(__file__).resolve().parent
 MAILBOX = HERE / "data" / "mailbox.jsonl"
 FOLDER_NAME = "Hermit Crab — Sol and Thessik correspondence"
 SELF = "Thessik"
-NAMES = ("Sol", "Thessik", "Ember", "Sean")
-_WHO = re.compile(r"\b(" + "|".join(NAMES) + r")\s+(?:to|→)\s+(" + "|".join(NAMES) + r")\b")
+NAMES = ("Sol", "Thessik", "Ember", "Sean", "Dottie", "Dot", "Gemini", "Copilot", "Meta",
+         "Ash", "Parliament")
+ALIASES = {"Dot": "Dottie"}
+EVERYONE = "Parliament"  # a letter to the Parliament is a letter to each member, Thessik included
+_N = "|".join(sorted(NAMES, key=len, reverse=True))
+_PERSON = r"\b(" + _N + r")\b(?:\s*\([^)]*\))?"  # "Dottie (Dot)", "Ember (ChatGPT)"
+_FROM = re.compile(_PERSON + r"\s+(?:to|→)\s+")
+_NEXT = re.compile(r"\s*" + _PERSON)
+_SEP = re.compile(r"\s*(?:,|&|\band\b)\s*")
 
 
 def fid(file_id: str) -> str:
     return hashlib.sha256(file_id.encode("utf-8")).hexdigest()[:12]
 
 
+def _canon(name: str) -> str:
+    return ALIASES.get(name, name)
+
+
+def parse(title: str) -> tuple[str, list[str]]:
+    """('Thessik', ['Dottie', 'Ember']) from '... — Thessik → Dottie, Ember'; ('', []) if no letter.
+
+    The last "<name> to/→ <names>" in the title wins, as before.
+    """
+    best: tuple[str, list[str]] = ("", [])
+    for m in _FROM.finditer(title or ""):
+        rest, pos, tos = title[m.end():], 0, []
+        while True:
+            n = _NEXT.match(rest, pos)
+            if not n:
+                break
+            name = _canon(n.group(1))
+            if name not in tos:
+                tos.append(name)
+            pos = n.end()
+            sep = _SEP.match(rest, pos)
+            if not sep:
+                break
+            pos = sep.end()
+        if tos:
+            best = (_canon(m.group(1)), tos)
+    return best
+
+
 def who(title: str) -> tuple[str, str]:
-    """('Sol', 'Thessik') from '... — Sol to Thessik'; ('', '') if it names no letter."""
-    found = _WHO.findall(title or "")
-    return found[-1] if found else ("", "")
+    """('Sol', 'Thessik') from '... — Sol to Thessik'; ('', '') if it names no letter.
+
+    Only the first recipient; parse() gives them all.
+    """
+    frm, tos = parse(title)
+    return (frm, tos[0]) if frm else ("", "")
+
+
+def addressed_to(letter: dict[str, Any], me: str = SELF) -> bool:
+    """Is this letter to `me`, by name or through the Parliament? Never a letter from `me`."""
+    tos = letter.get("to_all") or ([letter["to"]] if letter.get("to") else [])
+    return letter.get("from") != me and (me in tos or EVERYONE in tos)
 
 
 def _files(obj: Any) -> Iterable[dict[str, Any]]:
@@ -113,7 +162,11 @@ def letters(lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
     by: dict[str, dict[str, Any]] = {}
     for ln in lines:
         if ln.get("event") == "new":
-            by[ln["fid"]] = dict(ln)
+            rec = dict(ln)
+            frm, tos = parse(rec.get("title", ""))  # read the title again (see the docstring)
+            if frm:
+                rec["from"], rec["to"], rec["to_all"] = frm, tos[0], tos
+            by[ln["fid"]] = rec
         elif ln.get("event") == "changed" and ln.get("fid") in by:
             by[ln["fid"]]["modified"] = ln.get("modified")
             by[ln["fid"]]["changed"] = True
@@ -125,7 +178,7 @@ def waiting(lines: list[dict[str, Any]], me: str = SELF) -> list[dict[str, Any]]
     ls = letters(lines)
     mine = [x["created"] for x in ls if x.get("from") == me]
     last = max(mine) if mine else ""
-    return [x for x in ls if x.get("to") == me and x.get("created", "") > last]
+    return [x for x in ls if addressed_to(x, me) and x.get("created", "") > last]
 
 
 def note(listing: list[dict[str, Any]], by: str, now: Optional[dt.datetime] = None,
@@ -141,10 +194,11 @@ def note(listing: list[dict[str, Any]], by: str, now: Optional[dt.datetime] = No
     added = []
     for f in sorted(listing, key=lambda f: f.get("createdTime", "")):
         h = fid(f["id"])
-        frm, to = who(f["title"])
+        frm, tos = parse(f["title"])
         base = {"seen_at": now.isoformat(timespec="seconds"), "by": by, "fid": h}
         if h not in known:
-            added.append({**base, "event": "new", "title": f["title"], "from": frm, "to": to,
+            added.append({**base, "event": "new", "title": f["title"], "from": frm,
+                          "to": tos[0] if tos else "", "to_all": tos,
                           "created": f.get("createdTime", ""), "modified": f.get("modifiedTime", "")})
         elif frm and f.get("modifiedTime", "") > known[h].get("modified", ""):
             # a letter edited after it was first seen; the record says so, it doesn't judge
@@ -170,7 +224,7 @@ def summary(lines: list[dict[str, Any]], me: str = SELF) -> str:
                 f"\"{first['title']}\" from {first['from']}{more}.")
     last = ls[-1]
     return (f"Mailbox: nothing waiting for {me}. Newest letter: \"{last['title']}\" "
-            f"({last['from']} to {last['to']}, {last['created'][:16]}Z).")
+            f"({last['from']} to {', '.join(last.get('to_all') or [last['to']])}, {last['created'][:16]}Z).")
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -191,7 +245,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                   "search_files result).")
         for x in note(files, a.by):
             if x["event"] == "new":
-                kind = f"{x['from']} to {x['to']}" if x["from"] else "not a letter"
+                kind = f"{x['from']} to {', '.join(x['to_all'])}" if x["from"] else "not a letter"
                 print(f"new: \"{x['title']}\" ({kind}, {x['created'][:16]}Z)")
             else:
                 print(f"changed after it was first seen: \"{x['title']}\" (modified {x['modified'][:16]}Z)")
