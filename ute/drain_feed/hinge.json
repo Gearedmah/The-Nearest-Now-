@@ -1,0 +1,134 @@
+{
+ "hinge, alike, late": {
+  "both_move": 219,
+  "breaks": 0,
+  "never_repeats": 14,
+  "both_turn": 139,
+  "in_step": 47,
+  "still": 132,
+  "carries": 26,
+  "still_carries": 9,
+  "still_not_in_step": 114,
+  "hinge": 8,
+  "still_never_repeats": 3,
+  "hinge_never_repeats": 0,
+  "reach_when_still": [
+   0.024,
+   0.013,
+   0.049
+  ],
+  "reach_when_not_still": [
+   0.039,
+   0.019,
+   0.081
+  ]
+ },
+ "hinge, alike, other_start": {
+  "both_move": 219,
+  "breaks": 0,
+  "never_repeats": 19,
+  "both_turn": 132,
+  "in_step": 46,
+  "still": 136,
+  "carries": 26,
+  "still_carries": 10,
+  "still_not_in_step": 116,
+  "hinge": 8,
+  "still_never_repeats": 4,
+  "hinge_never_repeats": 0,
+  "reach_when_still": [
+   0.026,
+   0.014,
+   0.048
+  ],
+  "reach_when_not_still": [
+   0.033,
+   0.015,
+   0.069
+  ]
+ },
+ "hinge, differ, late": {
+  "both_move": 177,
+  "breaks": 0,
+  "never_repeats": 16,
+  "both_turn": 44,
+  "in_step": 41,
+  "still": 79,
+  "carries": 47,
+  "still_carries": 5,
+  "still_not_in_step": 69,
+  "hinge": 5,
+  "still_never_repeats": 5,
+  "hinge_never_repeats": 0,
+  "reach_when_still": [
+   0.029,
+   0.015,
+   0.045
+  ],
+  "reach_when_not_still": [
+   0.071,
+   0.025,
+   0.316
+  ]
+ },
+ "hinge, differ, other_start": {
+  "both_move": 178,
+  "breaks": 0,
+  "never_repeats": 23,
+  "both_turn": 45,
+  "in_step": 40,
+  "still": 78,
+  "carries": 40,
+  "still_carries": 5,
+  "still_not_in_step": 72,
+  "hinge": 5,
+  "still_never_repeats": 7,
+  "hinge_never_repeats": 1,
+  "reach_when_still": [
+   0.036,
+   0.021,
+   0.053
+  ],
+  "reach_when_not_still": [
+   0.058,
+   0.025,
+   0.247
+  ]
+ },
+ "unlinked, alike, late": {
+  "both_move": 244,
+  "breaks": 0,
+  "never_repeats": 19,
+  "both_turn": 154,
+  "in_step": 7
+ },
+ "unlinked, alike, other_start": {
+  "both_move": 244,
+  "breaks": 0,
+  "never_repeats": 18,
+  "both_turn": 154,
+  "in_step": 14
+ },
+ "unlinked, differ, late": {
+  "both_move": 118,
+  "breaks": 0,
+  "never_repeats": 15,
+  "both_turn": 33,
+  "in_step": 2
+ },
+ "unlinked, differ, other_start": {
+  "both_move": 118,
+  "breaks": 0,
+  "never_repeats": 17,
+  "both_turn": 33,
+  "in_step": 3
+ },
+ "verdict": {
+  "1_pin_still": false,
+  "2_room_for_new": false,
+  "3_carries": false,
+  "4_own_way": true,
+  "5_hinge": false,
+  "6_unlike_corners": true
+ }
+}

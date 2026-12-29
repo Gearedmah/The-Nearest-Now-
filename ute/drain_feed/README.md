@@ -247,3 +247,41 @@ head pulls the dot hardest too; a dot that listens evenly was not tried. The
 drains can differ by up to ten times. `pivot.png` shows one setting picked
 because the dot helps there. About this model only: a likeness to quarks, not
 evidence about them.
+
+## The dot as a hinge between two triangles (29 Dec 2026)
+
+Sean's answer to "steady, or room for something new?": the dot is a hinge, a pin
+that stays still while something swings on it. Two triangles, one on each side,
+share one quark dot. Marks first (`HINGE_PREDICTIONS.md`, 9ce8930), then
+`hinge.py` on 300 fresh settings. **Verdict: not a hinge; two of six marks held,
+one of them hollow.** Counts are first start / second start.
+
+| Mark | Result | |
+|---|---|---|
+| 1. Pin still, both sides moving: at least 150 | 132 / 136 | **missed**, narrowly |
+| 2. At least 15 more never repeat than with two separate dots | 14 against 19 / 19 against 18 | **missed** |
+| 3. A bump on one side reaches the other, in half of the still ones | 9 of 132 / 10 of 136 | **missed** |
+| 4. Half of the still ones are not in step | 114 of 132 / 116 of 136 | held |
+| 5. Still, carries and not in step at once: at least 75 | 8 / 8 | **missed** |
+| 6. Unlike corners keep at least half of mark 5 | 5 of 8 / 5 of 8 | held, but hollow: there was hardly anything to keep |
+
+**The catch.** A pin that is still tells each side almost nothing about the other.
+When the dot is still, a bump of 1 on one side moves the other by about 2 to 3% of
+its swing. This was the reason given beforehand for expecting 3 and 5 to fail.
+
+**"The inverse side" makes no difference here.** Flipped sign or arrows the other
+way round give the same hinge (shown in `test_hinge.py`), because the dot hears
+only a sum. An inverse side that matters needs a dot that hears more than that.
+
+**Seen, not predicted, so only a lead.** With unlike corners, both sides keep
+moving in 177 / 178 settings when they share a dot, against 118 / 118 with a dot
+each: sharing seems to keep a side going that would stop alone. With alike corners
+it is the other way (219 against 244). Sides also fall in step more often when
+linked (47 / 46 against 7 / 14). So something does cross, slowly; mark 3 looked
+only at the first six sides' time.
+
+**Choices that could have tipped it.** The dot averages six pulls, so each side
+moves it half as much as a dot of its own would be moved. Bump size, the six-side window and the
+10% line are mine. The two sides share every number except their drains. The quark
+pull was kept, and it is known to cost newness; a hinge with another pull was not
+tried. About this model only.
