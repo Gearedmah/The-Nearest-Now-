@@ -108,3 +108,38 @@ makes the swing more regular, and it keeps it from dying.
 
 **My guess was wrong:** I expected the overload version to pass all four.
 Same limits as above: about this model, not the physical world.
+
+## The triangle with I at the center (29 Dec 2026)
+
+Sean's shape: WAS, IS and WILL BE as corners, all running at once, joined by a
+persistent center, I. Six pass marks first (`TRIANGLE_PREDICTIONS.md`, e69b0a6,
+which also lists the readings taken where the shape left a choice), then
+`triangle.py`. **Verdict: three of six held.**
+
+| Pass mark (300 settings; first start / second start) | Result | |
+|---|---|---|
+| 1. At least 30 never repeat | 41 / 42 | held |
+| 2. At least half shared between starts | 37 of 41 | held |
+| 3. None runs away, under 30 rest | 0 away, but 67 / 67 rest | **missed** |
+| 4. None without the delays | 0 | held |
+| 5. Three stay three | corners differ in 2 of 41 / 2 of 42 | **missed** |
+| 6. I adds at least 20 to the plain ring | ring alone: 138 / 143, so I takes away about 100 | **missed** |
+
+A half-size step gave 42, 38 of them the same.
+
+**What I does.** It pulls the three corners together until they move as one,
+nearly always. The triangle then behaves like a single point listening to its
+own past. The plain ring, with no center, keeps three different corners and is
+the liveliest thing tried so far (138 of 300, all with corners that differ).
+
+**Other versions.** Everything only shares: all 300 go flat, as predicted.
+Levels off: nothing new, as predicted (all rest). No overload at I only: 280 run
+away; I had predicted "less that is new" and missed that. Old push-back added:
+297 run away. That one says little: the push was put in without the limit the
+feed has.
+
+**Limits.** All three corners were given the same drain and the same strength,
+which makes merging easier; corners that differ were not tried. The half and
+half split was my choice, and with it each side is half as strong as in the
+plain ring, so part of mark 6 may be that and not the center itself. Loops with
+delay and overload are known to do this. About this model, not the physical world.

@@ -1,0 +1,118 @@
+{
+ "triangle_with_I": {
+  "finer": {
+   "never_repeats": 42,
+   "of_those_corners_differ": 2,
+   "rests": 67,
+   "runs_away": 0,
+   "repeats_or_too_close": 191,
+   "largest_exponent": 0.019131582603682844
+  },
+  "late": {
+   "never_repeats": 41,
+   "of_those_corners_differ": 2,
+   "rests": 67,
+   "runs_away": 0,
+   "repeats_or_too_close": 192,
+   "largest_exponent": 0.01879891592913897
+  },
+  "other_start": {
+   "never_repeats": 42,
+   "of_those_corners_differ": 2,
+   "rests": 67,
+   "runs_away": 0,
+   "repeats_or_too_close": 191,
+   "largest_exponent": 0.017922366475666293
+  },
+  "no_delay": {
+   "never_repeats": 0,
+   "of_those_corners_differ": 0,
+   "rests": 210,
+   "runs_away": 0,
+   "repeats_or_too_close": 90,
+   "largest_exponent": 0.0004833071460673537
+  }
+ },
+ "ring_no_center": {
+  "late": {
+   "never_repeats": 138,
+   "of_those_corners_differ": 138,
+   "rests": 37,
+   "runs_away": 0,
+   "repeats_or_too_close": 125,
+   "largest_exponent": 0.15902554920622325
+  },
+  "other_start": {
+   "never_repeats": 143,
+   "of_those_corners_differ": 143,
+   "rests": 17,
+   "runs_away": 0,
+   "repeats_or_too_close": 140,
+   "largest_exponent": 0.14284415635210987
+  },
+  "no_delay": {
+   "never_repeats": 0,
+   "of_those_corners_differ": 0,
+   "rests": 81,
+   "runs_away": 0,
+   "repeats_or_too_close": 219,
+   "largest_exponent": 0.0006939862073276076
+  }
+ },
+ "center_only_shares": {
+  "late": {
+   "never_repeats": 0,
+   "of_those_corners_differ": 0,
+   "rests": 0,
+   "runs_away": 280,
+   "repeats_or_too_close": 20,
+   "largest_exponent": 0.002413962993232981
+  }
+ },
+ "all_only_share": {
+  "late": {
+   "never_repeats": 0,
+   "of_those_corners_differ": 0,
+   "rests": 300,
+   "runs_away": 0,
+   "repeats_or_too_close": 0,
+   "largest_exponent": 8.845863378655965e-07
+  }
+ },
+ "levels_off": {
+  "late": {
+   "never_repeats": 0,
+   "of_those_corners_differ": 0,
+   "rests": 300,
+   "runs_away": 0,
+   "repeats_or_too_close": 0,
+   "largest_exponent": -0.01999621524338982
+  }
+ },
+ "push_back": {
+  "late": {
+   "never_repeats": 0,
+   "of_those_corners_differ": 0,
+   "rests": 0,
+   "runs_away": 297,
+   "repeats_or_too_close": 3,
+   "largest_exponent": 0.00013843398521371842
+  }
+ },
+ "both_starts": 37,
+ "also_with_finer_step": 38,
+ "ring_both_starts": 126,
+ "by_delay": {
+  "0-10": "1/106",
+  "10-20": "11/92",
+  "20-30": "29/102"
+ },
+ "verdict": {
+  "1_at_least_30_each_start": true,
+  "2_half_shared": true,
+  "3_alive_not_away": false,
+  "4_stops_without_delay": true,
+  "5_three_stay_three": false,
+  "6_center_earns_its_place": false
+ }
+}
