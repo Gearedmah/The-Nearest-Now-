@@ -1,0 +1,22 @@
+name: Conduct audit (every unattended run stayed in its lane; no record erased)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: The audit catches breaks (tests)
+        run: python3 -m pytest -q keeper/tools/test_conduct_audit.py
+      - name: Conduct audit over the whole history
+        run: python3 keeper/tools/conduct_audit.py
