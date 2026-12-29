@@ -10,48 +10,51 @@
   {
    "reason": "curiosity",
    "what": "inbox_notes",
-   "detail": "1 new note(s) in the keeper's inbox",
+   "detail": "7.0 notes, high of its usual for 2 checks",
    "label": "BODY"
   },
   {
    "reason": "curiosity",
    "what": "letters_waiting",
-   "detail": "1 letter(s) to Thessik waiting in the Sol/Thessik correspondence",
+   "detail": "1.0 letters, high of its usual for 2 checks",
    "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
  "deliver_after": "2026-12-28T21:21:41",
- "updated": "2026-12-28T21:21:41",
+ "updated": "2026-12-29T04:59:39",
  "mood": "calm",
- "felt_sense": "nothing feels funky",
+ "felt_sense": "calm: inbox_notes: 7.0 notes, high of its usual for 2 checks [BODY]; letters_waiting: 1.0 letters, high of its usual for 2 checks [BODY]",
  "bias": {
   "pace": "free",
   "say": "All's well. Free to wander, create, or rest.",
-  "attention": []
+  "attention": [
+   "inbox_notes",
+   "letters_waiting"
+  ]
  },
  "signals_by_label": {
   "BODY": [
    {
     "name": "temperature",
-    "value": 53.0243,
+    "value": 51.8296,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
     "note": "",
     "kind": "vital",
-    "context": "burst"
+    "context": ""
    },
    {
     "name": "energy",
-    "value": 99.4926,
+    "value": 100.0,
     "unit": "%",
     "label": "BODY",
     "source": "sim-machine:battery",
     "note": "",
     "kind": "vital",
-    "context": "burst"
+    "context": ""
    },
    {
     "name": "backlog",
@@ -61,11 +64,11 @@
     "source": "sim-machine:clock loop",
     "note": "",
     "kind": "vital",
-    "context": "burst"
+    "context": ""
    },
    {
     "name": "hours_since_beat",
-    "value": 0.5453,
+    "value": 8.1781,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -85,7 +88,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.0227,
+    "value": 0.3408,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_de6734dd6afb",
@@ -95,7 +98,7 @@
    },
    {
     "name": "hours_since_host",
-    "value": 4.1639,
+    "value": 11.7967,
     "unit": "h",
     "label": "BODY",
     "source": "interactive commit (ute/drain_feed: the held note; a late echo that can overload)",
@@ -160,7 +163,7 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 4.1639,
+    "value": 11.7967,
     "unit": "",
     "label": "GUESS",
     "source": "interactive commit (ute/drain_feed: the held note; a late echo that can overload)",
