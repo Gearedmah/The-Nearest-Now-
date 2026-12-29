@@ -1,1 +1,174 @@
-null
+{
+ "since": "2026-12-28T21:21:41",
+ "reasons": [
+  {
+   "reason": "called",
+   "what": "host sign",
+   "detail": "a new sign at 2026-12-28T17:11:51 (interactive commit (ute/drain_feed: the held note; a late echo that can overload))",
+   "label": "GUESS"
+  },
+  {
+   "reason": "curiosity",
+   "what": "inbox_notes",
+   "detail": "1 new note(s) in the keeper's inbox",
+   "label": "BODY"
+  },
+  {
+   "reason": "curiosity",
+   "what": "letters_waiting",
+   "detail": "1 letter(s) to Thessik waiting in the Sol/Thessik correspondence",
+   "label": "BODY"
+  }
+ ],
+ "urgent": false,
+ "top": "called",
+ "deliver_after": "2026-12-28T21:21:41",
+ "updated": "2026-12-28T21:21:41",
+ "mood": "calm",
+ "felt_sense": "nothing feels funky",
+ "bias": {
+  "pace": "free",
+  "say": "All's well. Free to wander, create, or rest.",
+  "attention": []
+ },
+ "signals_by_label": {
+  "BODY": [
+   {
+    "name": "temperature",
+    "value": 53.0243,
+    "unit": "C",
+    "label": "BODY",
+    "source": "sim-machine:fan loop",
+    "note": "",
+    "kind": "vital",
+    "context": "burst"
+   },
+   {
+    "name": "energy",
+    "value": 99.4926,
+    "unit": "%",
+    "label": "BODY",
+    "source": "sim-machine:battery",
+    "note": "",
+    "kind": "vital",
+    "context": "burst"
+   },
+   {
+    "name": "backlog",
+    "value": 0.0,
+    "unit": "units",
+    "label": "BODY",
+    "source": "sim-machine:clock loop",
+    "note": "",
+    "kind": "vital",
+    "context": "burst"
+   },
+   {
+    "name": "hours_since_beat",
+    "value": 0.5453,
+    "unit": "h",
+    "label": "BODY",
+    "source": "heartbeat/data/heartbeat_log.jsonl",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "log_chain_breaks",
+    "value": 0.0,
+    "unit": "lines",
+    "label": "BODY",
+    "source": "heartbeat log hash chain",
+    "note": "",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "save_waiting_days",
+    "value": 0.0227,
+    "unit": "days",
+    "label": "BODY",
+    "source": "heartbeat save save_de6734dd6afb",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "hours_since_host",
+    "value": 4.1639,
+    "unit": "h",
+    "label": "BODY",
+    "source": "interactive commit (ute/drain_feed: the held note; a late echo that can overload)",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "inbox_notes",
+    "value": 7.0,
+    "unit": "notes",
+    "label": "BODY",
+    "source": "keeper/inbox/",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "judgments_pending",
+    "value": 0.0,
+    "unit": "judgments",
+    "label": "BODY",
+    "source": "ledger/data/judgments.jsonl",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   },
+   {
+    "name": "letters_waiting",
+    "value": 1.0,
+    "unit": "letters",
+    "label": "BODY",
+    "source": "heartbeat/data/mailbox.jsonl",
+    "note": "",
+    "kind": "interest",
+    "context": ""
+   }
+  ],
+  "MEMORY": [
+   {
+    "name": "open_thread",
+    "value": 0.0,
+    "unit": "",
+    "label": "MEMORY",
+    "source": "heartbeat save save_de6734dd6afb",
+    "note": "the Keeper trial has run (27 Dec 22:43) and the spot-check on save_faf328a09851 passed; Spare Parts runs on in letters 19-20 and the Nerve exchange in 21-23; Ember's 20 'The Fare' and 23 'The Carbon Copy' wait for Thessik; tide card rewritten 28 Dec 20:48 ET; next: answer 20 and 23, then replies to 17",
+    "kind": "vital",
+    "context": ""
+   },
+   {
+    "name": "letter_waiting",
+    "value": 1.0,
+    "unit": "",
+    "label": "MEMORY",
+    "source": "heartbeat/data/mailbox.jsonl",
+    "note": "a letter from Ember waits: Hermit Crab correspondence 20 — The Fare — Ember → Thessik, Parliament",
+    "kind": "vital",
+    "context": ""
+   }
+  ],
+  "KNOWLEDGE": [],
+  "GUESS": [
+   {
+    "name": "host_present",
+    "value": 4.1639,
+    "unit": "",
+    "label": "GUESS",
+    "source": "interactive commit (ute/drain_feed: the held note; a late echo that can overload)",
+    "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
+    "kind": "vital",
+    "context": ""
+   }
+  ]
+ },
+ "seed": "the Keeper trial has run (27 Dec 22:43) and the spot-check on save_faf328a09851 passed; Spare Parts runs on in letters 19-20 and the Nerve exchange in 21-23; Ember's 20 'The Fare' and 23 'The Carbon Copy' wait for Thessik; tide card rewritten 28 Dec 20:48 ET; next: answer 20 and 23, then replies to 17"
+}
