@@ -351,3 +351,34 @@ however it is done; at 1/137, 954 trading against 610 bouncing with the toll los
 **Limits.** I guessed 2 would fail for "lost"; it held, by 17. The tug, the 1% smallest
 size and the ranges are mine. "Keeps going" means as far as 20,000 crossings. Nothing
 here is unpredictable, as said beforehand: what lasts also settles down. Model only.
+
+## The bridge with a gate (29 Dec 2026)
+
+Sean's picture: the three share the center by bridges; energy only goes forward, only
+information comes back, and the bridge is a gate that opens as wide as it wants. Built
+as a closed ring that loses nothing: the news of how much the next corner holds sets
+how far the gate opens. Marks first (`BRIDGE_PREDICTIONS.md`, fbbde81), then
+`bridge.py`, 300 settings, first start / second start. **Verdict: three of five marks
+held.**
+
+| Mark | Instant news (the bridge) | Slow news | |
+|---|---|---|---|
+| 1. Total stays 0, to one in a billion | off by 7 in 10^12 | 5 in 10^12 | held (built in) |
+| 2. At least 150 keep moving | 168 / 155 | 269 / 237 | held, narrowly |
+| 3. Three stay three, in half of those | 168 / 155, all of them | 269 / 237, all of them | held |
+| 4. At least 30 never repeat | 0 / 0 | 0 / 0 | **missed** |
+| 5. At least 15 more than with slow news | 0 against 0 | | **missed** |
+
+**What it does.** The three never merge, in any setting that keeps moving. That is
+where the blending center failed. Instant news steadies things: more settings settle down than
+with slow news. With no delay anywhere, 30 keep moving (first start).
+
+**A correction to how I had put it.** I had been saying the new comes from the past
+arriving late. Here the energy is late, and with slow news the news is too, and still
+nothing new appears. Late is not enough. The earlier tests said the same: it also took
+"too much feeds less", and this gate has no such turn-around in what a corner sends:
+the more it holds, the more it sends.
+
+**Limits.** The gate rule is my reading of "wants". All of it is a closed loop with no
+drain and no feed. It bears on no real bridge: in known physics nothing crosses an
+ordinary Einstein-Rosen bridge, and information costs energy to send.
