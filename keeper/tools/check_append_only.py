@@ -25,6 +25,8 @@ PROTECTED = [
     "subconscious/data/acks.jsonl",
     "subconscious/data/seals.jsonl",
     "subconscious/data/totem_public_key.txt",
+    "lab/data/runs.jsonl",
+    "lab/reports/",
 ]
 
 
