@@ -489,3 +489,28 @@ rhythm. So what separates those two is still open.
 positive side everything ends in one loop, at 1; on the negative side there are three,
 at -1, -5 and -17. Long known, and it does show one rule behaving differently on the
 two sides of 0. Model only.
+
+## Time as the fourth part of the lock (29 Dec 2026)
+
+Why do some movers fall into a rhythm while others never repeat? My guess was timing: a
+trip that fits evenly into the beat. Sean: that makes it "kind of a 4D lock", with time
+in it. Marks first (`BEATS_PREDICTIONS.md`, ad09dcb), then `beats.py`, 300 fresh
+settings run four ways. **Verdict: my guess missed; the other four marks held.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. My guess: misfit of trip and beat sorts the movers, 0.65 | 0.40 (0.5 is a coin) | **missed** |
+| 2. The count of beats it can play at once sorts them, 0.72 | 0.84 | held |
+| 3. 0 or 1 beat: at most 25% never repeat; 8 or more: at least 65% | 3 of 56; 21 of 24 | held |
+| 4. Delay doubled against halved, same settings: 20 more | 102 against 71 | held |
+| 5. Corners alike against as they are: 15 more | 135 against 94 | held |
+
+**What it says.** Never repeating or a rhythm goes with how many wobbles can grow at
+once, counted at the balance point before anything runs: 3 of 56, 22 of 68, 19 of 35, 28
+of 35, 21 of 24 as the count goes up. Time is a cause: changing only the delay changes
+the answer, mostly toward the new when longer (49 became new, 18 stopped). Making the
+three drains alike also makes more of it (53 became new, 12 stopped).
+
+**Limits.** With the delay doubled the count sorts less well (0.76). 16 settings had no
+balance point found and are left out of the counting. That long delays let many wobbles
+grow and can lead to chaos is long known. Model only.
