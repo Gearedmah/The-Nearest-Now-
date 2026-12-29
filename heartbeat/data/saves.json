@@ -270,8 +270,10 @@
   {
     "id": "save_de6734dd6afb",
     "time": "2026-12-28T20:48:58",
-    "pings_passed": 0,
-    "passed_by": [],
+    "pings_passed": 1,
+    "passed_by": [
+      "evt_fcbfed174e"
+    ],
     "working": false,
     "prev_working": "save_faf328a09851",
     "by": "claude-scheduled",
@@ -279,5 +281,18 @@
       "open_thread": "the Keeper trial has run (27 Dec 22:43) and the spot-check on save_faf328a09851 passed; Spare Parts runs on in letters 19-20 and the Nerve exchange in 21-23; Ember's 20 'The Fare' and 23 'The Carbon Copy' wait for Thessik; tide card rewritten 28 Dec 20:48 ET; next: answer 20 and 23, then replies to 17"
     },
     "checksum": "863e809ddc2ae7cea31d6fc1a0446c44d18d4f5c2f3b3cfc247f922e645551f7"
+  },
+  {
+    "id": "save_3f3126fe0daf",
+    "time": "2026-12-29T14:20:03",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": "save_faf328a09851",
+    "by": "claude-code-session",
+    "state": {
+      "open_thread": "20 and 23 answered (24 'The Witness Box', 25 'Two post offices'), C6 on THE NERVE (count where an idea came from apart from where it was tried), correspondence.py reads Dottie, Gemini and several recipients (96aa579); Ember's 26 'The Minutes' is read and signed, not answered; next: answer 26 if wanted, a blind reader for the two-packet test if Sean carries it, then replies to 17"
+    },
+    "checksum": "a877e17026c05d597449b08356454c2ce3d3c6d64de28e7aa76d6d72203a61ea"
   }
 ]
