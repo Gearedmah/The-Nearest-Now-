@@ -450,3 +450,42 @@ corner is full steadies; it cannot stir.
 neighbor, and `test_foretell.py` caught it. The number uses all three together, so it did not
 change (largest difference 4 in 10^16), but the scored run had gone ahead with that
 test failing. Model only.
+
+## One hinge, a code each way (29 Dec 2026)
+
+Sean's guess at why some movers fall into a rhythm: adding from 0 and subtracting from
+0 go by different rules, so the gate needs a code for each way, sharing the hinge; the
+rules for the lock, "Riemann vs. Collatz". Built as one door per corner, used both ways
+and hinged at its balance point: the same code both ways (Riemann, mirrored) or a
+different one each way (Collatz, two rules). The names are borrowed; neither problem is
+tested. Marks first (`CODES_PREDICTIONS.md`, a8c4e46), then `codes.py`, 300 fresh
+settings, first start / second start. **Verdict: three of five marks held.**
+
+| Door | Still move | Never repeat | Share of the movers |
+|---|---|---|---|
+| none | 247 / 250 | 116 / 115 | 47% / 46% |
+| Riemann A (+0.3 both ways) | 246 / 249 | 125 / 122 | 51% / 49% |
+| Riemann B (-0.3 both ways) | 246 / 250 | 111 / 113 | 45% / 45% |
+| Collatz, stirring (-0.3 in, +0.3 out) | 275 / 276 | 117 / 121 | 43% / 44% |
+| Collatz, calming (+0.3 in, -0.3 out) | 181 / 181 | 78 / 82 | 43% / 45% |
+
+1. Totals to 0: held (built in).
+2. Riemann locks change the movers by 6 or fewer: held, by 1.
+3. Collatz locks change them by 15 or more: held, +28 and -66.
+4. Stirring Collatz gives 15 more that never repeat than either Riemann lock:
+   **missed** (117 against 125 and 111).
+5. Sean's guess, 10 points more of the movers never repeat: **missed** (43% against 51%
+   and 45%).
+
+**What is right in it.** Two codes at one hinge decide whether a corner can sit still.
+The same code both ways cannot: at the hinge it cancels exactly (`test_codes.py`).
+Changing only the difference between the codes moves it either way.
+
+**What is not.** It does not decide rhythm against never repeating. That share stayed
+between 43% and 51% whatever the lock. The extra movers it makes mostly fall into a
+rhythm. So what separates those two is still open.
+
+**On Collatz itself** (checked for starting numbers under 2,000, `test_codes.py`): on the
+positive side everything ends in one loop, at 1; on the negative side there are three,
+at -1, -5 and -17. Long known, and it does show one rule behaving differently on the
+two sides of 0. Model only.

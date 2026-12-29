@@ -1,0 +1,89 @@
+{
+ "none, first": {
+  "still_moves": 247,
+  "never_repeats": 116,
+  "share_of_movers": 0.46963562753036436,
+  "over_10_percent_apart": 116,
+  "worst_total": 2.7478019859472624e-13,
+  "lowest_value": 5.610101260784648e-06
+ },
+ "riemann_a, first": {
+  "still_moves": 246,
+  "never_repeats": 125,
+  "share_of_movers": 0.508130081300813,
+  "over_10_percent_apart": 125,
+  "worst_total": 2.7278179715040096e-13,
+  "lowest_value": 3.243106654907596e-06
+ },
+ "riemann_b, first": {
+  "still_moves": 246,
+  "never_repeats": 111,
+  "share_of_movers": 0.45121951219512196,
+  "over_10_percent_apart": 111,
+  "worst_total": 2.623457007189245e-13,
+  "lowest_value": 6.730150932638093e-06
+ },
+ "collatz_stirring, first": {
+  "still_moves": 275,
+  "never_repeats": 117,
+  "share_of_movers": 0.4254545454545455,
+  "over_10_percent_apart": 117,
+  "worst_total": 2.007283228522283e-13,
+  "lowest_value": 4.433624383565125e-08
+ },
+ "collatz_calming, first": {
+  "still_moves": 181,
+  "never_repeats": 78,
+  "share_of_movers": 0.430939226519337,
+  "over_10_percent_apart": 78,
+  "worst_total": 1.999511667349907e-13,
+  "lowest_value": 8.510393072620058e-05
+ },
+ "none, second": {
+  "still_moves": 250,
+  "never_repeats": 115,
+  "share_of_movers": 0.46,
+  "over_10_percent_apart": 115,
+  "worst_total": 2.802202914153895e-13,
+  "lowest_value": 6.4113611155987835e-06
+ },
+ "riemann_a, second": {
+  "still_moves": 249,
+  "never_repeats": 122,
+  "share_of_movers": 0.4899598393574297,
+  "over_10_percent_apart": 122,
+  "worst_total": 2.9043434324194095e-13,
+  "lowest_value": 3.344265759698824e-06
+ },
+ "riemann_b, second": {
+  "still_moves": 250,
+  "never_repeats": 113,
+  "share_of_movers": 0.452,
+  "over_10_percent_apart": 113,
+  "worst_total": 2.8388402739665253e-13,
+  "lowest_value": 6.212565457809929e-06
+ },
+ "collatz_stirring, second": {
+  "still_moves": 276,
+  "never_repeats": 121,
+  "share_of_movers": 0.4384057971014493,
+  "over_10_percent_apart": 121,
+  "worst_total": 1.9684254226604025e-13,
+  "lowest_value": 4.433626092295935e-08
+ },
+ "collatz_calming, second": {
+  "still_moves": 181,
+  "never_repeats": 82,
+  "share_of_movers": 0.4530386740331492,
+  "over_10_percent_apart": 82,
+  "worst_total": 2.1516122217235534e-13,
+  "lowest_value": 0.00010751465033181245
+ },
+ "verdict": {
+  "1_totals_to_zero": true,
+  "2_riemann_cannot_stir": true,
+  "3_collatz_can": true,
+  "4_more_new": false,
+  "5_seans_guess": false
+ }
+}
