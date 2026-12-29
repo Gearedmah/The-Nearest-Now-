@@ -1,0 +1,114 @@
+{
+ "overload": {
+  "finer": {
+   "never_repeats": 30,
+   "rests": 5,
+   "runs_away": 0,
+   "repeats_or_too_close": 265,
+   "largest_exponent": 0.02655148694008576
+  },
+  "late": {
+   "never_repeats": 28,
+   "rests": 5,
+   "runs_away": 0,
+   "repeats_or_too_close": 267,
+   "largest_exponent": 0.023567155007520192
+  },
+  "other_start": {
+   "never_repeats": 26,
+   "rests": 2,
+   "runs_away": 0,
+   "repeats_or_too_close": 272,
+   "largest_exponent": 0.018725489948462015
+  },
+  "no_delay": {
+   "never_repeats": 0,
+   "rests": 0,
+   "runs_away": 0,
+   "repeats_or_too_close": 300,
+   "largest_exponent": 0.0007395261452270996
+  }
+ },
+ "overload_no_will_be": {
+  "late": {
+   "never_repeats": 75,
+   "rests": 62,
+   "runs_away": 0,
+   "repeats_or_too_close": 163,
+   "largest_exponent": 0.03129075578884789
+  },
+  "other_start": {
+   "never_repeats": 77,
+   "rests": 62,
+   "runs_away": 0,
+   "repeats_or_too_close": 161,
+   "largest_exponent": 0.03047353616829264
+  },
+  "no_delay": {
+   "never_repeats": 0,
+   "rests": 300,
+   "runs_away": 0,
+   "repeats_or_too_close": 0,
+   "largest_exponent": 0.0
+  }
+ },
+ "levels_off": {
+  "late": {
+   "never_repeats": 0,
+   "rests": 18,
+   "runs_away": 0,
+   "repeats_or_too_close": 282,
+   "largest_exponent": 0.00011358551394752906
+  },
+  "other_start": {
+   "never_repeats": 0,
+   "rests": 18,
+   "runs_away": 0,
+   "repeats_or_too_close": 282,
+   "largest_exponent": 0.00012314954061321134
+  },
+  "no_delay": {
+   "never_repeats": 0,
+   "rests": 0,
+   "runs_away": 0,
+   "repeats_or_too_close": 300,
+   "largest_exponent": 0.00013690591515839784
+  }
+ },
+ "plain": {
+  "late": {
+   "never_repeats": 0,
+   "rests": 18,
+   "runs_away": 282,
+   "repeats_or_too_close": 0,
+   "largest_exponent": 1.5598633495983334e-17
+  },
+  "other_start": {
+   "never_repeats": 0,
+   "rests": 18,
+   "runs_away": 282,
+   "repeats_or_too_close": 0,
+   "largest_exponent": 1.5598633495983334e-17
+  },
+  "no_delay": {
+   "never_repeats": 0,
+   "rests": 0,
+   "runs_away": 300,
+   "repeats_or_too_close": 0,
+   "largest_exponent": null
+  }
+ },
+ "overload_both_starts": 22,
+ "overload_late_and_finer": 27,
+ "overload_by_delay": {
+  "0-10": "6/95",
+  "10-20": "5/106",
+  "20-30": "17/99"
+ },
+ "verdict": {
+  "1_at_least_30": false,
+  "2_both_starts": false,
+  "3_alive_not_away": true,
+  "4_stops_without_delay": true
+ }
+}

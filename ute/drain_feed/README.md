@@ -80,3 +80,31 @@ evidence for the UTE as physics. The delay and the overload were put in by hand.
 inherited history informs what comes next. It does not help R-05 (no physical
 scale): the delay is one more number nobody has explained. It does not touch
 claims that failed against observation.
+
+## WAS is what IS used to be (29 Dec 2026)
+
+The held note with nothing bolted on: WAS(t) = IS(t − T) inside the triad's own
+equations. Four pass marks were written first (`WAS_IS_PREDICTIONS.md`,
+2341042); then `was_is.py`. **Verdict: missed two of four, narrowly.** By the
+rule set beforehand, the held note does not rescue the model in its own terms.
+
+| Pass mark (overload version, 300 settings) | Result | |
+|---|---|---|
+| 1. At least 30 never repeat | 28 | **missed** |
+| 2. At least 30 from each start, half of them shared | 28 and 26; 22 shared | **missed** (the count; the sharing passed) |
+| 3. None runs away, under 30 go to rest | 0 away; 5 and 2 at rest | held |
+| 4. None never repeats without the delay | 0; all 300 repeat | held (nearly free, as said beforehand) |
+
+A run at half the step gave 30, 27 of them the same settings. That was a check
+on the numbers, not a second try at the mark. So the true share is about 9 or
+10 in 100: real, and not zero, but under the bar as written.
+
+**Other versions.** Levels off: nothing new, 0 of 300. Plain: nothing new
+either; 282 of 300 run away.
+
+**WILL BE taken out** (extra question, no pass mark): 75 of 300 never repeat,
+but 62 go to rest instead of 5. So the third part is not what makes the new. It
+makes the swing more regular, and it keeps it from dying.
+
+**My guess was wrong:** I expected the overload version to pass all four.
+Same limits as above: about this model, not the physical world.
