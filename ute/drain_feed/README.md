@@ -143,3 +143,11 @@ which makes merging easier; corners that differ were not tried. The half and
 half split was my choice, and with it each side is half as strong as in the
 plain ring, so part of mark 6 may be that and not the center itself. Loops with
 delay and overload are known to do this. About this model, not the physical world.
+
+**Checked afterwards: the center or only the weaker sides?** (`triangle_half_ring.py`,
+added after seeing the results, so exploratory.) The ring with half-strength
+sides and nothing in place of I: 65 / 60 never repeat, corners differing in 64
+of 65 and 60 of 60. So of the drop from 138 / 143 to 41 / 42, most (about 73 to
+83) comes from halving the sides, and I accounts for about 18 to 24 more. This
+corrects "I takes away about 100" above. The merging is I's doing: without it
+the corners stay different. Mark 6 is missed either way.

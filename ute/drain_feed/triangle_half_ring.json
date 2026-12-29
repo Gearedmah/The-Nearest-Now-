@@ -1,0 +1,14 @@
+{
+ "late": {
+  "never_repeats": 65,
+  "of_those_corners_differ": 64,
+  "rests": 149,
+  "runs_away": 0
+ },
+ "other_start": {
+  "never_repeats": 60,
+  "of_those_corners_differ": 60,
+  "rests": 63,
+  "runs_away": 0
+ }
+}
