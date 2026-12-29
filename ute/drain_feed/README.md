@@ -200,3 +200,50 @@ because that is what I listens to. The marks (1.5, a quarter, 0.8) are mine. The
 drains differ by up to ten times; closer ones would merge more. "Best guess" is
 two standard methods, and a cleverer one could explain more of I, not less.
 About this model, not the physical world.
+
+## The dot as a pivot (29 Dec 2026)
+
+Sean's next reading: the dot is the pivot everything turns around, with a pull
+like the one holding quarks in, or like a moving magnet that is strongest at its
+head. Marks first (`PIVOT_PREDICTIONS.md`, 90204b0), then `pivot.py` on 300 fresh
+settings. Counts are first start / second start. **Verdict: quark dot missed (one
+of three marks held), moving head missed (none of three), quiet outside held.**
+
+| Mark | Needed | Result | |
+|---|---|---|---|
+| 1a. Quark dot: turns around a still dot | 75 | 168 / 153 | held |
+| 1b. Turns in 30 more than with no dot | +30 | 215 against 131 (+84) / 196 against 205 (-9) | **missed**, second start |
+| 1c. Corners that differ: at least half of 1a | 84 / 77 | 61 / 57 | **missed** |
+| 2a. Moving head: sweeps with a still dot | 75 | 72 / 46 | **missed** |
+| 2b. Sweeps in 30 more than with no dot | +30 | 84 against 121 / 55 against 111 | **missed** |
+| 2c. Corners that differ: at least half of 2a | 36 / 23 | 16 / 14 | **missed** |
+| 3. Sum quiet in half, quark dot | 84 / 77 | 145 / 128 | held |
+| 3. Sum quiet in half, moving head | 36 / 23 | 59 / 35 | held |
+
+**What the quark dot does.** It makes turning dependable. The ring with no dot
+also turns, but how often depends on where it starts (131 or 205); with the quark
+dot it is about the same either way (215 or 196). The dot does not make the
+turning; the ring can do that alone.
+
+**The price.** Settings that never repeat fall from 130 / 137 to 12 / 12. The
+turning it gives is regular, going round the same way again. The moving head keeps
+more (88 / 83) but turns less.
+
+**The head did not help.** An even pull of the same total size turns more (168 /
+152 against 146 / 121) and sweeps more (140 / 131 against 84 / 55).
+
+**Is 3 separate?** Hardly. With the quark dot the sum is quiet in 152 of 215 that
+turn and 6 of 45 that move without turning. Quiet and turning mostly come
+together, as said beforehand. It is quiet less often in the ring when that turns
+(61 of 131 / 102 of 205), so the dot adds some quiet.
+
+**Direction.** The turning nearly always runs against the arrows (210 of 215). The
+sides are what runs one way in this model, so the dot does not choose it.
+
+**Choices that could have tipped it.** The dot is pulled back by the corners and
+listens at the slow rate r, which helps it look still. Loose range, pull and
+sharpness are my numbers. "Strongest" was taken as largest size, up or down. The
+head pulls the dot hardest too; a dot that listens evenly was not tried. The
+drains can differ by up to ten times. `pivot.png` shows one setting picked
+because the dot helps there. About this model only: a likeness to quarks, not
+evidence about them.
