@@ -1,0 +1,78 @@
+{
+ "all together, first, step 0.01": {
+  "still_moves": 215,
+  "never_repeats": 104,
+  "of_those_over_10_percent_apart": 104,
+  "middle_distance_apart": 0.8424754929703183,
+  "worst_total": 3.9268588380991787e-13,
+  "lowest_value": 8.33992592079611e-05
+ },
+ "all together, first, step 0.02": {
+  "still_moves": 215,
+  "never_repeats": 108,
+  "of_those_over_10_percent_apart": 108,
+  "middle_distance_apart": 0.8497089105443618,
+  "worst_total": 2.1116441928370477e-13,
+  "lowest_value": 8.339910512316329e-05
+ },
+ "all together, second, step 0.02": {
+  "still_moves": 216,
+  "never_repeats": 111,
+  "of_those_over_10_percent_apart": 111,
+  "middle_distance_apart": 0.8532737420534945,
+  "worst_total": 1.9484414082171497e-13,
+  "lowest_value": 0.00015550988029742755
+ },
+ "without passing, first, step 0.02": {
+  "still_moves": 0,
+  "never_repeats": 0,
+  "of_those_over_10_percent_apart": 0,
+  "middle_distance_apart": null,
+  "worst_total": null,
+  "lowest_value": 2.3456709e-316
+ },
+ "without hump, first, step 0.02": {
+  "still_moves": 94,
+  "never_repeats": 0,
+  "of_those_over_10_percent_apart": 0,
+  "middle_distance_apart": null,
+  "worst_total": 1.7619239400801234e-13,
+  "lowest_value": 2.4e-322
+ },
+ "without late, first, step 0.02": {
+  "still_moves": 35,
+  "never_repeats": 0,
+  "of_those_over_10_percent_apart": 0,
+  "middle_distance_apart": null,
+  "worst_total": 1.6076029396572267e-13,
+  "lowest_value": 0.0017014533256091507
+ },
+ "without gate, first, step 0.02": {
+  "still_moves": 241,
+  "never_repeats": 113,
+  "of_those_over_10_percent_apart": 113,
+  "middle_distance_apart": 0.8434996471089048,
+  "worst_total": 1.7330581414398694e-13,
+  "lowest_value": 1.7474139484560758e-06
+ },
+ "without gate, second, step 0.02": {
+  "still_moves": 241,
+  "never_repeats": 105,
+  "of_those_over_10_percent_apart": 105,
+  "middle_distance_apart": 0.8549616023332801,
+  "worst_total": 1.971756091734278e-13,
+  "lowest_value": 2.472104857605933e-06
+ },
+ "same_verdict_at_half_step": 286,
+ "never_repeats_from_both_starts": 98,
+ "verdict": {
+  "1_totals_to_zero": true,
+  "2_lasts": true,
+  "3_new": true,
+  "4_three_stay_three": true,
+  "5_passing_earns_it": true,
+  "5_hump_earns_it": true,
+  "5_late_earns_it": true,
+  "5_gate_earns_it": false
+ }
+}

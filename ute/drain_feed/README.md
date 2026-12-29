@@ -382,3 +382,37 @@ the more it holds, the more it sends.
 **Limits.** The gate rule is my reading of "wants". All of it is a closed loop with no
 drain and no feed. It bears on no real bridge: in known physics nothing crosses an
 ordinary Einstein-Rosen bridge, and information costs energy to send.
+
+## All the pieces together (29 Dec 2026)
+
+Sean asked to "try and fix it however you can think of to fix it". The three corners
+share one store in the center: all they lose goes in, all they get comes out. Late news
+of the last corner, a hump (too much means less) and a gate set how much each one gets.
+Designs were tried on 100 practice settings first; then the marks
+(`TOGETHER_PREDICTIONS.md`, 5890dfd), then `together.py` once on 300 fresh settings.
+Counts are first start / second start. **Verdict: all four main marks held, and three
+of the four pieces earned their place.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. Totals to 0, nothing below zero | off by at most 2 in 10^13 | held (built in) |
+| 2. At least 150 still move at the end | 215 / 216 | held |
+| 3. At least 60 never repeat | 108 / 111 | held |
+| 4. Of those, 90% keep the corners over 10% apart | all of them; middle distance 85% | held |
+| 5a. Without passing the loss on | 0 never repeat, 0 still move | earned |
+| 5b. Without the hump | 0 never repeat | earned |
+| 5c. Without the late news | 0 never repeat | earned |
+| 5d. Without the gate | 113 / 105 never repeat | **missed**: it does nothing for this |
+
+**What it adds.** The triangle made something new, but its drain went nowhere and its
+feed came from nowhere. Here the books close and it is still new: in this model,
+lasting and new do not need an outside supply. And a shared center need not blend the
+three: sharing a store kept them apart, where sharing an average had merged them.
+
+**Limits.** This was tuned on practice settings, so it confirms a design; it was not a
+blind guess. About a third never repeat, not all. Half the step size gives the same
+verdict for 286 of 300 settings (104 against 108). The literal trade of places is not
+in it, only passing the loss on. Energy crosses the center at once, which known physics
+does not allow; news takes time. "New" means it never repeats and small differences
+grow: the rules are fixed, so it is not new in the sense of coming from outside them.
+Model only: it says nothing yet about quarks or the universe.
