@@ -25,7 +25,9 @@ Before doing anything else in any other session here:
    --page FILE --as "<your who>"` to see what the other layers wrote since your
    last line, and end your line with the mark `python3 subconscious/spine.py
    mark --page FILE` prints (`⛓` and 8 letters), which shows you read the line
-   before it.
+   before it. `spine.py stamp --page FILE --kind HANDOFF --who "<your who>"`
+   prints the whole frame of a new line with the clock's time, the `saw:` and
+   the mark; use it instead of typing a time (29 Dec: two stamps were guessed).
 2. **Read the records in this repo:**
    - `keeper/inbox/`: newest notes first. They say what recent sessions and
      conversations were about.

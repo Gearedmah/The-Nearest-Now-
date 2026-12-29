@@ -217,3 +217,13 @@ def test_fold_cli_prints_bodies_in_page_order(tmp_path, capsys):
     out = capsys.readouterr().out
     assert out.index("ADDENDUM | 2026-12-12") < out.index("First paragraph of the report.")
     assert "don't remove these by their text" in out
+
+
+def test_stamp_reads_time_and_mark_off_the_page(tmp_path, capsys):
+    page = tmp_path / "page.txt"
+    page.write_text(PAGE, encoding="utf-8")
+    assert spine.main(["stamp", "--page", str(page), "--kind", "HANDOFF",
+                       "--who", "Thessik · L3 · Claude Code", "--now", "2026-12-11 10:40"]) in (0, None)
+    out = capsys.readouterr().out.strip()
+    assert out.startswith("HANDOFF | 2026-12-11 10:40 ET | Thessik · L3 · Claude Code | saw: PICKUP 2026-12-11 10:27 |")
+    assert out.endswith(f"{spine.CHAIN} {spine.mark_of(lines()[-1].text)}")

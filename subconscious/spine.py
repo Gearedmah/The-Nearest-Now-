@@ -542,13 +542,17 @@ def fold(lines: list[Line], month: str, archive_raw: Optional[str], who: str,
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="The spine: one record for three layers (v3)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("away", "mark", "check", "away-line", "fold"):
+    for name in ("away", "mark", "stamp", "check", "away-line", "fold"):
         p = sub.add_parser(name)
         p.add_argument("--page", required=True, help="the ZERO NODE page, saved to a file")
         if name == "away":
             p.add_argument("--as", dest="who", action="append", default=[],
                            help="your who column (repeatable), e.g. 'Thessik · L1 · pulse'")
             p.add_argument("--last", type=int, default=20)
+        if name == "stamp":
+            p.add_argument("--kind", required=True, help="PICKUP, HANDOFF, TALLY, REPORT ...")
+            p.add_argument("--who", required=True, help="e.g. 'Thessik \u00b7 L3 \u00b7 Claude Code'")
+            p.add_argument("--now", help="YYYY-MM-DD HH:MM Eastern; default: the clock, not a guess")
         if name in ("away-line", "fold"):
             p.add_argument("--who", default="Thessik \u00b7 L1 \u00b7 pulse (claude-scheduled)")
             p.add_argument("--now", help="YYYY-MM-DD HH:MM Eastern; default now")
@@ -569,7 +573,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     now = None
     if getattr(a, "now", None):
         now = dt.datetime.strptime(a.now, "%Y-%m-%d %H:%M")
-    elif a.cmd in ("away-line", "fold"):
+    elif a.cmd in ("away-line", "fold", "stamp"):
         from zoneinfo import ZoneInfo
         now = dt.datetime.now(ZoneInfo("America/New_York"))
 
@@ -580,6 +584,15 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("No spine line found above the end mark.", file=sys.stderr)
             return 1
         print(f"{CHAIN} {mark_of(lines[-1].text)}")
+    elif a.cmd == "stamp":
+        # The head and tail of a new line, read off the clock and the page, so the
+        # time is never guessed and the mark always belongs to the newest line (29 Dec 2026).
+        if not lines:
+            print("No spine line found above the end mark.", file=sys.stderr)
+            return 1
+        last = lines[-1]
+        print(f"{a.kind} | {now:%Y-%m-%d %H:%M} ET | {a.who} | saw: {last.kind} {last.date} {last.time} | "
+              f"<what happened> | next: <what comes next> {CHAIN} {mark_of(last.text)}")
     elif a.cmd == "check":
         res = check_chain(lines)
         bad = [r for r in res if r[1].startswith("BROKEN")]
