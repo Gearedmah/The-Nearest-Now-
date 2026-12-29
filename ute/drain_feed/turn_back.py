@@ -25,6 +25,6 @@ def balance(s, tries=40):
 
 
 def turn_back(s, c=None):
-    c = balance(s) if c is None else c; r = c**s["n"]; y = (c/s["w"])**s["m"]
+    c = balance(s) if c is None else c; r = c[[2, 0, 1]]**s["n"]; y = (c/s["w"])**s["m"]
     k = ((s["n"] - 1)*r - 1)/(1 + r)/(1 + s["m"]*y/(1 + y)); p = k.prod(0)
     return np.cbrt(p), k

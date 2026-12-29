@@ -416,3 +416,37 @@ in it, only passing the loss on. Energy crosses the center at once, which known 
 does not allow; news takes time. "New" means it never repeats and small differences
 grow: the rules are fixed, so it is not new in the sense of coming from outside them.
 Model only: it says nothing yet about quarks or the universe.
+
+## One number that foretells it (29 Dec 2026)
+
+What sets apart the settings of `together.py` that never repeat? One number, worked out
+from the balance point before anything is run: how hard the loop turns back, times how
+late the news is (`turn_back.py`). Marks first (`FORETELL_PREDICTIONS.md`, 47a995b),
+then `foretell.py`. **Verdict: four of five marks held.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. Right in at least 80% of 300 fresh settings | 245, 82% (always saying "repeats or settles" gets 63%) | held |
+| 2. Sorts at least 0.85 | 0.88 | held |
+| 3. Beats the best single knob by 0.05 | 0.88 against 0.80 | held |
+| 4. Under 1, at most 5% never repeat | 2 of 113 | held |
+| 5. Outside the range it was found in, sorts at least 0.75 | 0.72 | **missed** |
+
+**Why did 5 fail?** The number really foretells something else: whether a setting can
+sit still. That it sorts at 0.99 on the fresh settings and 0.998 outside (not a scored
+mark; a loop that turns hard and late cannot hold still is long known). Outside, 293 of
+300 keep moving, so that no longer tells them apart. Moving is needed for never
+repeating, but some movers fall into a rhythm, and this number cannot see which. As a
+yes-or-no call it was right only 146 times of 300 there: it said "new" for 268, and 115 were.
+
+**Why did the gate fail?** Asked after the fact, with the number alone (120 fresh
+settings, no runs). Holding a corner back when it is full also softens the turning back.
+Shut early (at 1), 0 of 120 pass the cutoff. Shut at 4, 62 do; with no gate, 66. So a
+tight gate stops what makes the new, and a loose one hardly acts. That agrees with
+practice, where a gate at 1 gave none that never repeat. A gate that shuts when the
+corner is full steadies; it cannot stir.
+
+**A slip, fixed.** The per-corner list in `turn_back.py` was paired with the wrong
+neighbor, and `test_foretell.py` caught it. The number uses all three together, so it did not
+change (largest difference 4 in 10^16), but the scored run had gone ahead with that
+test failing. Model only.

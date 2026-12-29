@@ -1,0 +1,53 @@
+{
+ "fresh": {
+  "no_balance_found": 1,
+  "never_repeats": 111,
+  "still_moves": 212,
+  "right": 245,
+  "called_new": 131,
+  "called_new_and_was": 94,
+  "sorts": 0.882691201840138,
+  "n_alone_sorts": 0.7964631297964632,
+  "under_1": 113,
+  "under_1_never_repeats": 2,
+  "sorts_moving_from_still": 0.9901443343386471,
+  "by_number": {
+   "0-0.5": "1/58",
+   "0.5-1": "1/55",
+   "1-1.5": "15/55",
+   "1.5-2": "23/36",
+   "2-2.5": "25/35",
+   "2.5-3": "20/24",
+   "3-99": "26/36"
+  }
+ },
+ "outside": {
+  "no_balance_found": 0,
+  "never_repeats": 116,
+  "still_moves": 293,
+  "right": 146,
+  "called_new": 268,
+  "called_new_and_was": 115,
+  "sorts": 0.7185625937031485,
+  "n_alone_sorts": 0.5407140179910045,
+  "under_1": 17,
+  "under_1_never_repeats": 0,
+  "sorts_moving_from_still": 0.9980497318381277,
+  "by_number": {
+   "0-0.5": "0/4",
+   "0.5-1": "0/13",
+   "1-1.5": "1/15",
+   "1.5-2": "10/50",
+   "2-2.5": "10/44",
+   "2.5-3": "12/21",
+   "3-99": "83/153"
+  }
+ },
+ "verdict": {
+  "1_right_80_percent": true,
+  "2_sorts": true,
+  "3_beats_n": true,
+  "4_quiet_under_1": true,
+  "5_holds_outside": false
+ }
+}
