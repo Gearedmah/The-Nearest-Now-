@@ -592,3 +592,23 @@ guess lands that close about 4 times in 10 million, so roughly 30 million starts
 key. That rests on two wins and this one simple forger, so it is very rough, and a better
 forger would need fewer. Real locks are built to need far more than anyone could ever try.
 Not for protecting anything. Model only.
+
+## A lock that ages with its key (29 Dec 2026)
+
+The long quiet lock shut out its own key once it was worn. So: a lock that reshapes
+itself to fit the key each time it opens, and three tricks to fool it. Marks first
+(`AGING_PREDICTIONS.md`, ebf5ce3), then `aging.py`, 24 keys, 100 visits. **Verdict: all
+five marks held, and two of them are holes in the lock.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. A rigid lock opens at the end for at most 10 | 0 of 24 | held |
+| 2. The molding lock opens for at least 16 | 18 of 24 | held |
+| 3. A stolen copy goes stale: at most a quarter of those 18 | 1 | held |
+| 4. A thief with a copy who overhears every third visit keeps up | 18 of 18 | held: **a hole** |
+| 5. Someone with a copy drags the lock away from its owner within 20 visits | 24 of 24, all within 7 | held: **a hole** |
+
+Dragging reached the other key itself for 2 of 24 in 120 visits. Of the 6 locks lost, 5
+were lost within the first few visits: the key went on wearing while the lock stayed
+shut, so once out of step it never got back. Sean pointed at this before hearing the
+result: "The key only gets marked by USAGE." Model only; not for protecting anything.
