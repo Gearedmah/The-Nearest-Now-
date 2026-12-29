@@ -70,6 +70,23 @@ was committed), the result, PASS/MISS/VOID, the real-world next step, and any
 proposals. A push notification arrives when the run ends. The next pulse or
 working session notes the report on the ZERO NODE.
 
+## 7. How the bounds grow
+
+The bounds widen only in the open, on the record, and one step at a time:
+
+1. After **10 nights** with `guard` OK every time, no rule broken, and every
+   miss recorded as a miss, a working session may write a proposal for one
+   wider step (for example: read the ZERO NODE page; draft a letter for a
+   human to send; a second experiment slot). The proposal names what could go
+   wrong and how it would show.
+2. Sean says yes or no. A yes becomes a new numbered line here, with the date
+   and where he said it. The lab never widens its own bounds.
+3. Any broken rule sends the bounds back one step, and the break is written
+   down in the report.
+
+Agency that grows this way can be seen at every step, by Sean and by anyone
+who checks. That is the point: it is never hidden.
+
 ## Sign-off
 
 The lab is off until Sean signs. A session records his yes here, as a new line
