@@ -1,0 +1,111 @@
+{
+ "never repeats": {
+  "true key": {
+   "keys": 94,
+   "opens": 94,
+   "how_wrong_middle": 0.0,
+   "how_wrong_least": 0.0,
+   "how_wrong_most": 0.0
+  },
+  "someone else's key": {
+   "keys": 94,
+   "opens": 0,
+   "how_wrong_middle": 1.7470744620830145,
+   "how_wrong_least": 1.0410758941612437,
+   "how_wrong_most": 11.694785423707993
+  },
+  "fake, 1% off": {
+   "keys": 94,
+   "opens": 0,
+   "how_wrong_middle": 0.055899281375061644,
+   "how_wrong_least": 0.015538907384741264,
+   "how_wrong_most": 0.22983267199103297
+  },
+  "fake, 0.1% off": {
+   "keys": 94,
+   "opens": 0,
+   "how_wrong_middle": 0.005406201281444271,
+   "how_wrong_least": 0.0014392157732877966,
+   "how_wrong_most": 0.024655270486038328
+  },
+  "recording, nudged": {
+   "keys": 94,
+   "opens": 0,
+   "how_wrong_middle": 0.09348802818300285,
+   "how_wrong_least": 0.037476837158396656,
+   "how_wrong_most": 0.9298220493957879
+  },
+  "recording, no nudge": {
+   "keys": 94,
+   "opens": 94,
+   "how_wrong_middle": 0.0,
+   "how_wrong_least": 0.0,
+   "how_wrong_most": 0.0
+  },
+  "molding lock": {
+   "keys": 94,
+   "opens": 94,
+   "how_wrong_middle": 6.175661651313372e-15,
+   "how_wrong_least": 0.0,
+   "how_wrong_most": 7.380008915294025e-14
+  }
+ },
+ "rhythm": {
+  "true key": {
+   "keys": 140,
+   "opens": 140,
+   "how_wrong_middle": 0.0,
+   "how_wrong_least": 0.0,
+   "how_wrong_most": 1.912237376303985e-16
+  },
+  "someone else's key": {
+   "keys": 140,
+   "opens": 0,
+   "how_wrong_middle": 2.699090264257425,
+   "how_wrong_least": 0.5883721081243173,
+   "how_wrong_most": 47.075061972028166
+  },
+  "fake, 1% off": {
+   "keys": 140,
+   "opens": 0,
+   "how_wrong_middle": 0.04362508814625367,
+   "how_wrong_least": 0.007979103789772842,
+   "how_wrong_most": 0.8640646975174954
+  },
+  "fake, 0.1% off": {
+   "keys": 140,
+   "opens": 2,
+   "how_wrong_middle": 0.004491308234790193,
+   "how_wrong_least": 0.0008744922601338299,
+   "how_wrong_most": 0.09544945005063672
+  },
+  "recording, nudged": {
+   "keys": 140,
+   "opens": 0,
+   "how_wrong_middle": 0.12505952127483402,
+   "how_wrong_least": 0.02767772790816459,
+   "how_wrong_most": 13.113881610261219
+  },
+  "recording, no nudge": {
+   "keys": 140,
+   "opens": 140,
+   "how_wrong_middle": 0.0,
+   "how_wrong_least": 0.0,
+   "how_wrong_most": 0.0
+  },
+  "molding lock": {
+   "keys": 140,
+   "opens": 140,
+   "how_wrong_middle": 7.243460668129285e-15,
+   "how_wrong_least": 0.0,
+   "how_wrong_most": 7.980068804433014e-05
+  }
+ },
+ "verdict": {
+  "1_true_key_opens": true,
+  "2_others_shut": true,
+  "3_fakes_shut": true,
+  "4_nudged_recording_shut": true,
+  "5_molds": true
+ }
+}

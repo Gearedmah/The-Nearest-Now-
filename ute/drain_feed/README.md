@@ -514,3 +514,33 @@ three drains alike also makes more of it (53 became new, 12 stopped).
 **Limits.** With the delay doubled the count sorts less well (0.76). 16 settings had no
 balance point found and are left out of the counting. That long delays let many wobbles
 grow and can lead to chaos is long known. Model only.
+
+## A key you can't fake (29 Dec 2026)
+
+Sean: the lock should mold around one key and "check to see, like, what the key is made
+of", and "it would need a sync". Built from two copies of the model: the lock hears one
+corner of the key, predicts it, and opens only if the two fall into step (within 0.1%).
+Marks first (`KEY_PREDICTIONS.md`, d425fbf), then `key.py`, on the 94 never-repeating
+settings of the last test. **Verdict: all five marks held.**
+
+| Who is at the door | Opens | |
+|---|---|---|
+| 1. The true key | 94 of 94 | held |
+| 2. Someone else's key | 0 | held |
+| 3. A careful fake, every drain wrong by 1% / by 0.1% | 0 / 0 | held |
+| 4. A perfect recording, while the lock nudges | 0 | held |
+| (the same recording with no nudge, known beforehand) | 94 | |
+| 5. A lock 20% wrong in one number molds to the key | 94 | held |
+
+**What it says.** Being made of the same numbers is what counts, not looking alike: the
+lock and key start in different places and still fall into step. A recording looks
+perfect but cannot answer back.
+
+**It does not need never repeating** (not scored): on 140 keys that fall into a rhythm
+the counts are the same but for two 0.1% fakes that got in.
+
+**Limits.** No noise at all here; any real signal has some, and 0.1% would then be too
+strict. Every number but one was already known to the molding lock. **It is not safe:** a
+forger who can listen can mold a copy the same way, and locks of this kind have often
+been broken. Never use it to protect anything. Copies falling into step through one
+shared signal is known since 1990. Model only.
