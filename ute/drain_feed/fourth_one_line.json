@@ -1,0 +1,42 @@
+{
+ "alike, late": {
+  "keep_moving": 233,
+  "all_pairs_match_08": 191,
+  "all_pairs_match_099": 189,
+  "middle_and_quarters": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "alike, other_start": {
+  "keep_moving": 233,
+  "all_pairs_match_08": 191,
+  "all_pairs_match_099": 187,
+  "middle_and_quarters": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "differ, late": {
+  "keep_moving": 199,
+  "all_pairs_match_08": 35,
+  "all_pairs_match_099": 3,
+  "middle_and_quarters": [
+   0.45,
+   0.24,
+   0.68
+  ]
+ },
+ "differ, other_start": {
+  "keep_moving": 198,
+  "all_pairs_match_08": 35,
+  "all_pairs_match_099": 3,
+  "middle_and_quarters": [
+   0.45,
+   0.24,
+   0.68
+  ]
+ }
+}

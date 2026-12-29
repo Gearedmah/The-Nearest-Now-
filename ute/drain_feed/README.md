@@ -151,3 +151,52 @@ of 65 and 60 of 60. So of the drop from 138 / 143 to 41 / 42, most (about 73 to
 83) comes from halving the sides, and I accounts for about 18 to 24 more. This
 corrects "I takes away about 100" above. The merging is I's doing: without it
 the corners stay different. Mark 6 is missed either way.
+
+## Is I a fourth emerging state? (29 Dec 2026)
+
+Two tests of Sean's reading of the triangle. Marks first
+(`FOURTH_PREDICTIONS.md`, 465061c), then `fourth.py`. **Verdict: both missed.**
+Only settings that never repeat are judged. Counts are first start / second start.
+
+**Test 1, does it arise with no center?** Needed: half of 138 / 143.
+
+| Mark | Result | |
+|---|---|---|
+| 1. Average swings 1.5 times as strongly as when the lines are slid apart | 8 / 2 | **missed** |
+| 2. Its own past predicts it better than any corner's does that corner | 120 / 35 | first start only |
+| 3. Both together | 8 / 2 | **missed** |
+
+The average is usually no stronger than luck (middle value 0.91), and from the
+second start weaker (0.39): the corners partly cancel. From that start they
+rather take turns, one following the next (match 0.71 when slid, against -0.33).
+From the first start they do not (0.03). Half-strength sides: 5 of 65.
+
+**Test 2, with I back and each corner given its own drain.** Only 15 / 15
+settings never repeat, under the 20 set as the least to judge by, so mark 4 is
+missed on that alone. The counts are thin.
+
+| Mark | Result | |
+|---|---|---|
+| 1. Present WAS, IS, WILL BE leave a quarter of I unexplained | 5 / 4 of 15 | **under half** |
+| 2. Knowing I cuts the error one side ahead by 10% | 14 / 15 of 15 | held |
+| 3. One line, not identical, still moving | 3 / 3 of 15 | **under half** |
+| 4. All together in half, and at least 20 settings | 3 / 3 of 15 | **missed** |
+
+So I can mostly be worked out from the three as they are now. It is harder to
+work out than a corner is (middle value 0.21 / 0.06 unexplained, against 0.09 /
+0.05). Knowing it does help say what comes next (error down 46% / 51%), but the
+corners' average from a moment ago helps as much (47% / 52%). In this model I
+works as a memory of the three, not as a new state.
+
+**One line? Mostly because the corners were alike** (`fourth_one_line.py`, added
+after the results, so exploratory). Of all settings that keep moving, repeating
+or not, all three pairs match at 0.8 or more in 191 of 233 with corners alike,
+and in 35 of 199 (35 of 198 from the other start) once their drains differ. This
+corrects "the merging is I's doing" above: it takes I **and** corners that are the
+same.
+
+**Choices that could have tipped it.** "Shared motion" was the plain average,
+because that is what I listens to. The marks (1.5, a quarter, 0.8) are mine. The
+drains differ by up to ten times; closer ones would merge more. "Best guess" is
+two standard methods, and a cleverer one could explain more of I, not less.
+About this model, not the physical world.
