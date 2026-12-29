@@ -1,0 +1,25 @@
+{
+ "listens, run 200, 128 answers": "0/8",
+ "picks, run 200, 32 answers": "0/16",
+ "listens, run 200, 32 answers": "0/16",
+ "listens, run 50, 8 answers": "4/24",
+ "listens, run 50, 16 answers": "11/24",
+ "listens, run 50, 32 answers": "12/24",
+ "near 0.003, run 200, 32 answers": "14/24",
+ "near 0.01, run 200, 32 answers": "11/24",
+ "near 0.03, run 200, 32 answers": "6/24",
+ "near 0.1, run 200, 32 answers": "2/24",
+ "true, run 50, 20 answers": "24/24",
+ "worn 0.0001, run 50, 20 answers": "23/24",
+ "worn 0.00001, run 50, 20 answers": "24/24",
+ "true, run 200, 20 answers": "24/24",
+ "worn 0.0001, run 200, 20 answers": "5/24",
+ "worn 0.00001, run 200, 20 answers": "17/24",
+ "verdict": {
+  "1_true_opens": true,
+  "2_short_broken": true,
+  "3_long_stands": true,
+  "4_wears_well": false,
+  "5_only_the_search": false
+ }
+}

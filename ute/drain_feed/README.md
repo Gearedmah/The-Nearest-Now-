@@ -567,3 +567,28 @@ it blurs the lock (at 5%, fakes 1% off pass half the time; fakes 5% off, 1 of 94
 
 **Limits.** The 11 keys not forged are not shown to be safe: this forger is simple and
 stops after three tries. It was told the kind of model and the ranges. Model only.
+
+## A key that never sings (29 Dec 2026)
+
+The answer to the forger: the key keeps quiet. Each time the lock asks a new question (a
+random starting point), both run from it in private, and the key says only where its
+first corner ended up. Marks first (`QUIET_PREDICTIONS.md`, 45ef8a7), then `quiet.py`, on
+the first 24 keys of `forger.py`. **Verdict: three of five marks held.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. The true key opens, both lengths | 24 of 24, 24 of 24 | held (built in) |
+| 2. Short private run (50): the forger opens 12 of 24 with 32 answers | 12 (11 with 16, 4 with 8) | held: **broken** |
+| 3. Long run (200): at most 1 | 0 of 16 with 32 answers, 0 of 16 with 10,000 guesses to pick from, 0 of 8 with 128 answers | held: **stood** |
+| 4. A true key worn by 0.01% opens the long lock 90% of the time | 5 of 24 (17 worn by 0.001%) | **missed** |
+| 5. Started within 3% of every number, the forger opens 12 of 24 | 6 (14 within 0.3%, 11 within 1%, 2 within 10%) | **missed** |
+
+**What it says.** How long the key runs in private decides it, not how many answers are
+overheard. What stops the forger (small mistakes grow) also stops a slightly worn true
+key: the safer, the more brittle.
+
+**How safe is that?** Not very. Starting within 10% of every number won 2 of 24. A random
+guess lands that close about 4 times in 10 million, so roughly 30 million starts per
+key. That rests on two wins and this one simple forger, so it is very rough, and a better
+forger would need fewer. Real locks are built to need far more than anyone could ever try.
+Not for protecting anything. Model only.
