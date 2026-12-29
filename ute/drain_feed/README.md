@@ -544,3 +544,26 @@ strict. Every number but one was already known to the molding lock. **It is not 
 forger who can listen can mold a copy the same way, and locks of this kind have often
 been broken. Never use it to protect anything. Copies falling into step through one
 shared signal is known since 1990. Model only.
+
+## Breaking the key (29 Dec 2026)
+
+`key.py` made a lock no fake opened. Then I played the forger: knowing the kind of model
+and the usual ranges but none of a key's six numbers, and only listening to its one
+corner. Marks first (`FORGER_PREDICTIONS.md`, b35d602), then `forger.py`. **Verdict: the
+key can be faked. Three of five marks held.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. The forger opens at least 20 of 40 | 29 | held: **the lock is broken** |
+| 2. At least 95% of the copies it trusts open | 29 of 29 | held |
+| 3. With 1% noise, 95% of fakes 1% off stay out | none of 94 got in | held |
+| 4. With 5% noise, the same | 48 of 94 got in | **missed** |
+| 5. Hearing with 1% noise, the forger still opens 12 of 24 | 11 | **missed**, by one |
+
+**What it says.** A key that sings where others can hear gives itself away: everything it
+is made of is in the tune. Testing what a key is made of stops careless fakes and
+recordings, not a patient listener. Noise cuts both ways: it slows the forger some, and
+it blurs the lock (at 5%, fakes 1% off pass half the time; fakes 5% off, 1 of 94).
+
+**Limits.** The 11 keys not forged are not shown to be safe: this forger is simple and
+stops after three tries. It was told the kind of model and the ranges. Model only.

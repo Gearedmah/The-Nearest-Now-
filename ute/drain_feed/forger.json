@@ -1,0 +1,42 @@
+{
+ "keys": 94,
+ "noise": {
+  "0.001": {
+   "door": 0.0015432418929176722,
+   "fakes in, 1% off": 0,
+   "fakes in, 5% off": 0,
+   "fakes in, 20% off": 0
+  },
+  "0.01": {
+   "door": 0.015417137646849589,
+   "fakes in, 1% off": 0,
+   "fakes in, 5% off": 0,
+   "fakes in, 20% off": 0
+  },
+  "0.05": {
+   "door": 0.08388623041996614,
+   "fakes in, 1% off": 48,
+   "fakes in, 5% off": 1,
+   "fakes in, 20% off": 0
+  }
+ },
+ "forger": {
+  "tried": 40,
+  "opens": 29,
+  "trusts": 29,
+  "trusted_and_opens": 29
+ },
+ "forger, 1% noise": {
+  "tried": 24,
+  "opens": 11,
+  "trusts": 13,
+  "trusted_and_opens": 11
+ },
+ "verdict": {
+  "1_forger_breaks_it": true,
+  "2_knows_when": true,
+  "3_stands_1_percent": true,
+  "4_stands_5_percent": false,
+  "5_noise_does_not_stop_forger": false
+ }
+}
