@@ -285,3 +285,36 @@ moves it half as much as a dot of its own would be moved. Bump size, the six-sid
 10% line are mine. The two sides share every number except their drains. The quark
 pull was kept, and it is known to cost newness; a hinge with another pull was not
 tried. About this model only.
+
+## The snap (29 Dec 2026)
+
+Sean's words: tighter and tighter, it snaps, reassembles, "collapses back into
+something smaller", with a half-life that "never runs out". Added to the hinge: the
+dot winds up as the two sides turn, lets go at 2 turns with a push outward on both
+sides, and each push is half the one before. A second version, my addition, goes
+back to full size once the push is under 1%. Marks first (`SNAP_PREDICTIONS.md`,
+8ffcb17), then `snap.py` on 300 fresh settings. **Verdict: both versions missed,
+one of five marks each.** Counts are first start / second start.
+
+| Mark | Half-life | Starts over | Plain hinge | |
+|---|---|---|---|---|
+| 1. Pin still between snaps: at least 150 | 147 / 140 | 152 / 140 | 140 / 142 | **missed**, narrowly |
+| 2. A bump crosses, in half of the still ones | 47 / 55 | 51 / 56 | 14 / 29 | **missed**, but up from the hinge |
+| 3. At least 15 more never repeat than the hinge | 24 / 24 | 25 / 24 | 24 / 25 | **missed**: no change |
+| 4. At least 15 more than with random snaps | 24 / 22 with random | 24 / 23 with random | | **missed**: no change |
+| 5. Of those that ever snap, half still do after 2100 | 199 of 239 / 195 of 244 | 199 of 239 / 199 of 244 | | held, nearly free |
+
+**What the snap does.** It carries: a bump on one side reaches the other two to three
+times as often as in the plain hinge, with the pin about as still as before. It does
+not make anything new. That was expected for half-life, not for starting over.
+
+**Limits.** The middle setting snapped only 7 times, and starting over needs an
+eighth snap, so in about half the settings the second version never got to start
+over: it was hardly a different test. The gain in carrying was not a scored comparison
+and was not checked with random snaps.
+
+**It does not balance.** Raised by Sean's own rule during the run (A + B - C has to be
+0): each snap takes the same 2 turns to wind but gives half as much as the last, and
+nothing in the model says where the rest goes. A next version should keep a ledger:
+wound up, minus let go, minus left over, equals 0 at every step. Not the physical
+world; model only.
