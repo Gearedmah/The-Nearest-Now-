@@ -1,0 +1,82 @@
+{
+ "lost, swap": {
+  "life_middle_and_quarters": [
+   87.0,
+   29.75,
+   247.75
+  ],
+  "past_5000": 0,
+  "still_going_at_cap": 0,
+  "settle_into_a_pattern": 0,
+  "no_pattern_found": 0,
+  "pattern_lengths_middle": null
+ },
+ "lost, mirror": {
+  "life_middle_and_quarters": [
+   74.5,
+   25.0,
+   188.5
+  ],
+  "past_5000": 0,
+  "still_going_at_cap": 0,
+  "settle_into_a_pattern": 0,
+  "no_pattern_found": 0,
+  "pattern_lengths_middle": null
+ },
+ "passed, swap": {
+  "life_middle_and_quarters": [
+   20000.0,
+   20000.0,
+   20000.0
+  ],
+  "past_5000": 285,
+  "still_going_at_cap": 285,
+  "settle_into_a_pattern": 276,
+  "no_pattern_found": 9,
+  "pattern_lengths_middle": 2.0
+ },
+ "passed, mirror": {
+  "life_middle_and_quarters": [
+   156.5,
+   41.5,
+   456.25
+  ],
+  "past_5000": 10,
+  "still_going_at_cap": 8,
+  "settle_into_a_pattern": 0,
+  "no_pattern_found": 9,
+  "pattern_lengths_middle": null
+ },
+ "worst_ledger_error": 8.548717289613705e-15,
+ "swap_lives_longer": {
+  "lost": 167,
+  "passed": 282
+ },
+ "mirror_lives_longer": {
+  "lost": 49,
+  "passed": 5
+ },
+ "exact_tolls": {
+  "1/2": {
+   "lost, swap": 7.0,
+   "lost, mirror": 7.0,
+   "passed, swap": 13.5,
+   "passed, mirror": 8.0
+  },
+  "1/137": {
+   "lost, swap": 954.0,
+   "lost, mirror": 609.5,
+   "passed, swap": 20000.0,
+   "passed, mirror": 1159.5
+  }
+ },
+ "verdict": {
+  "1_totals_to_zero": true,
+  "2_not_a_reflection": {
+   "lost": true,
+   "passed": true
+  },
+  "3_keeps_going": true,
+  "4_something_new": false
+ }
+}

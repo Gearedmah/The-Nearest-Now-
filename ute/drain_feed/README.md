@@ -318,3 +318,36 @@ and was not checked with random snaps.
 nothing in the model says where the rest goes. A next version should keep a ledger:
 wound up, minus let go, minus left over, equals 0 at every step. Not the physical
 world; model only.
+
+## The swap (29 Dec 2026)
+
+Sean: at the mirror "another particle pops across, not a reflection ... they swap",
+get lighter, and keep crossing; "how many times that one can cross back and forth
+would be its life". A new, smaller model with no triangles: two bits of light, a
+mirror, a steady tug that turns them back, and a toll at each crossing. Marks first
+(`SWAP_PREDICTIONS.md`, f9c65f0), then `swap.py`, 300 settings. **Verdict: three of
+four marks held.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. Start − both bits − tolls = 0 at every crossing | off by at most 9 parts in 10^15 (rounding) | held (built in) |
+| 2. Trading lives 10% longer than bouncing, in at least 150 | toll lost: 167. Toll passed to the other: 282 | held for both |
+| 3. Passed, trading: at least 150 still cross after 5,000 | 285 | held |
+| 4. Passed, trading: at least 30 never settle into a pattern | 9 (276 settle; the usual pattern is strict turns) | **missed** |
+
+Middle life in crossings (stopped at 20,000): toll lost, 87 trading and 75 bouncing;
+toll passed, **20,000 or more trading and 157 bouncing**. So passing the toll on is not
+enough by itself, and neither is trading: it takes both.
+
+**Why, as I read it.** When they only bounce, the bit on the quicker side crosses more
+often, pays more often, and wears out. Trading sides shares that out. With alike sides,
+a trade and a reflection are exactly the same thing (`test_swap.py`); the difference
+needs two sides that differ.
+
+**At exact tolls** (first 60 settings, middle life): at 1/2, 7 to 14 crossings
+however it is done; at 1/137, 954 trading against 610 bouncing with the toll lost, and
+20,000 or more against 1,160 with it passed on.
+
+**Limits.** I guessed 2 would fail for "lost"; it held, by 17. The tug, the 1% smallest
+size and the ranges are mine. "Keeps going" means as far as 20,000 crossings. Nothing
+here is unpredictable, as said beforehand: what lasts also settles down. Model only.
