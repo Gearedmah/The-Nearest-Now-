@@ -654,3 +654,42 @@ to another model. The tests above stay as they are, with their limits. Nothing m
 be built to break locks, toy or real. What carries back to the theory: copies made of the
 same numbers fall into step; time is part of the lock; half each and marked only by use
 keeps the owner in step while copies go stale.
+
+## The door, the hallway and the cheater (29 Dec 2026)
+
+From Sean's talk with another session ("Yes, send all three"): two rooms and a door that
+opens on pressure, a shared hallway that is "ours", and unlocked doors kept by agreement.
+Marks first (`ROOMS_PREDICTIONS.md`, 1b30aaf), then `rooms.py`, 300 settings, one run, no
+practice. Total kept to 5e-13 every way. **Verdict: 1 of 5 marks held.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. Pressure door good in 15+ more settings than shut, open and random | 93 vs shut 0, open 109, random 83 | **missed** |
+| 2. Hallway good in 15+ more than pressure door | 33 vs 93 | **missed** |
+| 3. Hallway carries a bump to B in 15+ more | 16 vs 83 | **missed** |
+| 4. Answering a cheater in kind good in 15+ more than not answering | 23 vs 53 | **missed** |
+| 5. Answering in kind at least halves the cheater's lead | 0.178 → −0.029 of the total | held (largely by construction) |
+
+"Good" means the rooms end even (within 10% of the total) **and** both still move.
+
+**Why did they fail? Evening out and moving pull against each other.**
+
+| Door | Even | Moving |
+|---|---|---|
+| Shut | 0 | 16 |
+| Random (open 9% of the time) | 84 | 200 |
+| Pressure (open 9% of the time) | **165** | 126 |
+| Always open | 167 | 194 |
+
+- At the same open time, the pressure door evens the rooms twice as often as a random door:
+  it opens when it matters. But it also stills the rooms, and the always-open door does
+  both better. This part held as my own guess said (1 fails against always open).
+- The hallway did worst: it soaked up part of the store, so the rooms had less to run on
+  (47 still moving), and a bump had a longer, slower way to go. That the hallway did not
+  help is partly how it was built: a store, not a place where the two rooms meet.
+- Answering in kind wiped out the cheater's gain (5 held) but the rooms then swung back and
+  forth, taking and giving back, and ended even less often (23 vs 53). Cheating, answered or
+  not, kept far more rooms moving (255 and 284 of 300 vs 126): being taken from stirs.
+
+Model only. The hallway here is my own simple reading of "ours"; a different one (where
+the hallway also takes part in the motion, not only holds) might do better.

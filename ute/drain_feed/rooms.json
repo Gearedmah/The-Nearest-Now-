@@ -1,0 +1,53 @@
+{
+ "good": {
+  "random": 83,
+  "shut": 0,
+  "open": 109,
+  "pressure": 93,
+  "hallway": 33,
+  "pressure, bumped": 93,
+  "hallway, bumped": 33,
+  "cheater, no answer": 53,
+  "cheater, answered in kind": 23
+ },
+ "moving": {
+  "random": 200,
+  "shut": 16,
+  "open": 194,
+  "pressure": 126,
+  "hallway": 47,
+  "pressure, bumped": 126,
+  "hallway, bumped": 47,
+  "cheater, no answer": 255,
+  "cheater, answered in kind": 284
+ },
+ "even": {
+  "random": 84,
+  "shut": 0,
+  "open": 167,
+  "pressure": 165,
+  "hallway": 85,
+  "pressure, bumped": 165,
+  "hallway, bumped": 85,
+  "cheater, no answer": 56,
+  "cheater, answered in kind": 23
+ },
+ "pressure_open_share": 0.09036346666666667,
+ "random_open_share": 0.08943273333333333,
+ "bump_felt_in_B": {
+  "pressure": 83,
+  "hallway": 16
+ },
+ "cheater_B_lead": {
+  "cheater, no answer": 0.17820139772542617,
+  "cheater, answered in kind": -0.028896849034522252
+ },
+ "worst_total_drift": 5.044853423896711e-13,
+ "verdict": {
+  "1_pressure_door_wins": false,
+  "2_hallway_better": false,
+  "3_hallway_carries": false,
+  "4_answer_in_kind_helps": false,
+  "5_cheating_pays_less": true
+ }
+}
