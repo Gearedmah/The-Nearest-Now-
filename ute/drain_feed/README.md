@@ -639,3 +639,11 @@ half the time. A wider circle or a longer private run should make it harder.
 spoken aloud. A thief who uses a fresh copy first takes the lock, though the owner finds
 out at once. The halves are random, not irrational: a computer cannot hold an irrational
 number. Model only; not for protecting anything.
+
+**A correction to "Half a notch each" (29 Dec 2026).** I wrote that nobody can steer the
+lock because the other side's half is random. That holds only if neither half is heard
+before both are set. Whoever speaks second can hear the first half and pick their own to
+land wherever they like: `notch(t, a, goal - t - a)` is `goal`. `notch.py` drew both halves
+at random and never tried this. Sean's question found it: "Isn't that one of the keys
+behind the whole having two people turn the key at the same time?" The usual fix: both
+seal their half first, then both open. Not built or tested here.
