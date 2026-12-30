@@ -10,22 +10,22 @@
   {
    "reason": "curiosity",
    "what": "inbox_notes",
-   "detail": "7.0 notes, high of its usual for 6 checks",
+   "detail": "7.0 notes, high of its usual for 7 checks",
    "label": "BODY"
   },
   {
    "reason": "curiosity",
    "what": "letters_waiting",
-   "detail": "1.0 letters, high of its usual for 6 checks",
+   "detail": "1.0 letters, high of its usual for 7 checks",
    "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
  "deliver_after": "2026-12-29T22:43:38",
- "updated": "2026-12-30T06:16:21",
+ "updated": "2026-12-30T13:42:00",
  "mood": "calm",
- "felt_sense": "calm: inbox_notes: 7.0 notes, high of its usual for 6 checks [BODY]; letters_waiting: 1.0 letters, high of its usual for 6 checks [BODY]",
+ "felt_sense": "calm: inbox_notes: 7.0 notes, high of its usual for 7 checks [BODY]; letters_waiting: 1.0 letters, high of its usual for 7 checks [BODY]",
  "bias": {
   "pace": "free",
   "say": "All's well. Free to wander, create, or rest.",
@@ -38,7 +38,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 51.7579,
+    "value": 55.0,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -68,7 +68,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 9.4047,
+    "value": 16.8322,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -88,7 +88,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.3919,
+    "value": 0.7013,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_3e3a58abde55",
@@ -98,7 +98,7 @@
    },
    {
     "name": "hours_since_host",
-    "value": 9.1569,
+    "value": 16.5844,
     "unit": "h",
     "label": "BODY",
     "source": "interactive commit (ute/drain_feed: a hallway that moves; 0 of 4, a living middl)",
@@ -163,7 +163,7 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 9.1569,
+    "value": 16.5844,
     "unit": "",
     "label": "GUESS",
     "source": "interactive commit (ute/drain_feed: a hallway that moves; 0 of 4, a living middl)",
