@@ -1,0 +1,38 @@
+{
+ "owner_opens": 24,
+ "stale_copy_opens": 0,
+ "thief_opens": 11,
+ "dull_of_2400": 0,
+ "dull_by_key": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "verdict": {
+  "1_owner_in_step": true,
+  "2_one_use_ends_a_copy": true,
+  "3_thief_falls_behind": false,
+  "4_stays_sharp": true
+ }
+}

@@ -612,3 +612,30 @@ Dragging reached the other key itself for 2 of 24 in 120 visits. Of the 6 locks 
 were lost within the first few visits: the key went on wearing while the lock stayed
 shut, so once out of step it never got back. Sean pointed at this before hearing the
 result: "The key only gets marked by USAGE." Model only; not for protecting anything.
+
+## Half a notch each (29 Dec 2026)
+
+Sean: "The key only gets marked by USAGE. They notch each other with half a number...each
+half is irrational". Nothing changes unless the lock opens; then each side makes up half
+and both turn by the two halves together, round a circle 10% either way of where the key
+began. Marks first (`NOTCH_PREDICTIONS.md`, 34b1b8a), then `notch.py`, the same 24 keys, no
+practice run. **Verdict: three of four marks held.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. The owner opens after 100 uses | 24 of 24 (the aging lock: 18) | held (built in) |
+| 2. A copy stolen just before one use is shut out after it | 24 of 24 | held |
+| 3. A thief with a perfect copy who misses one use, then overhears one visit, gets back in at most 6 | 11 of 24 | **missed** |
+| 4. Notching does not dull the key | 0 of 2,400 | held |
+
+**What it fixes.** The key can no longer fall out of step by itself, a copy dies after one
+use, and nobody can steer the lock, since the other side's half is random.
+
+**Why did 3 fail?** The likeliest reason, not tested: the circle is small. The thief knows
+the key is still within 10%, and 24 guesses inside that are enough to land near it nearly
+half the time. A wider circle or a longer private run should make it harder.
+
+**Still open by design.** A thief who hears every half stays in step, since the halves are
+spoken aloud. A thief who uses a fresh copy first takes the lock, though the owner finds
+out at once. The halves are random, not irrational: a computer cannot hold an irrational
+number. Model only; not for protecting anything.
