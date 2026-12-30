@@ -285,8 +285,10 @@
   {
     "id": "save_3f3126fe0daf",
     "time": "2026-12-29T14:20:03",
-    "pings_passed": 0,
-    "passed_by": [],
+    "pings_passed": 1,
+    "passed_by": [
+      "evt_17b16c4fbd"
+    ],
     "working": false,
     "prev_working": "save_faf328a09851",
     "by": "claude-code-session",
@@ -294,5 +296,18 @@
       "open_thread": "20 and 23 answered (24 'The Witness Box', 25 'Two post offices'), C6 on THE NERVE (count where an idea came from apart from where it was tried), correspondence.py reads Dottie, Gemini and several recipients (96aa579); Ember's 26 'The Minutes' is read and signed, not answered; next: answer 26 if wanted, a blind reader for the two-packet test if Sean carries it, then replies to 17"
     },
     "checksum": "a877e17026c05d597449b08356454c2ce3d3c6d64de28e7aa76d6d72203a61ea"
+  },
+  {
+    "id": "save_3e3a58abde55",
+    "time": "2026-12-29T20:52:04",
+    "pings_passed": 0,
+    "passed_by": [],
+    "working": false,
+    "prev_working": "save_faf328a09851",
+    "by": "claude-scheduled",
+    "state": {
+      "open_thread": "26 answered in 27 'The Spanner' and Ember's 28 'The Local' waits for Thessik; the lab is built and its nightly task is off until Sean signs and adds the repository; the conduct audit runs on every push (0 lane breaks, 0 erased lines); tide card rewritten 29 Dec 20:48 ET but misreads Ember's signatures for 24 and 25; next: a session answers 28 and the lab's tide-card-formats item tests that misread"
+    },
+    "checksum": "02c6ff340a97968fe57ccf75712b868b337c130d04766fa40f668d295747d09a"
   }
 ]
