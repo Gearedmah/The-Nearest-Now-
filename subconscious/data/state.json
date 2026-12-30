@@ -1,60 +1,60 @@
 {
  "version": "0.2.1",
- "last_tick": "2026-12-29T18:29:50",
+ "last_tick": "2026-12-29T22:43:38",
  "last_mood": "calm",
  "ill": [],
- "acks_applied": 19,
+ "acks_applied": 20,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 54.10072411567086,
-    "var": 1.980697810387471,
-    "n": 63
+    "mean": 54.19719573080379,
+    "var": 1.8663889820859318,
+    "n": 64
    },
    "energy": {
-    "mean": 99.98490831954744,
-    "var": 0.2991549880499586,
-    "n": 63
+    "mean": 99.9864174875927,
+    "var": 0.26925998753866215,
+    "n": 64
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 63
+    "n": 64
    },
    "hours_since_beat": {
-    "mean": 11.728188025742575,
-    "var": 53.33784839371562,
-    "n": 69
+    "mean": 10.741313667612761,
+    "var": 56.76935254295124,
+    "n": 70
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 69
+    "n": 70
    },
    "save_waiting_days": {
-    "mean": 2.2135585478660813,
-    "var": 4.264018825270377,
-    "n": 61
+    "mean": 1.9999503782646584,
+    "var": 4.248272993827571,
+    "n": 62
    },
    "hours_since_host": {
-    "mean": 66.95353739124407,
-    "var": 3144.368569397156,
-    "n": 69
+    "mean": 60.41935031878633,
+    "var": 3214.192118738305,
+    "n": 70
    },
    "inbox_notes": {
-    "mean": 6.031448860760712,
-    "var": 0.0635373815363256,
-    "n": 69
+    "mean": 6.041134372153104,
+    "var": 0.0721891116832474,
+    "n": 70
    },
    "judgments_pending": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 58
+    "n": 59
    },
    "letters_waiting": {
-    "mean": 0.042474711305229486,
-    "var": 0.0406706102047669,
-    "n": 58
+    "mean": 0.052049964192177195,
+    "var": 0.04934076541977027,
+    "n": 59
    },
    "temperature@burst": {
     "mean": 48.54778303191081,
@@ -80,92 +80,92 @@
    "log_chain_breaks": 0,
    "save_waiting_days": 0,
    "hours_since_host": 0,
-   "inbox_notes": 4,
+   "inbox_notes": 5,
    "judgments_pending": 0,
-   "letters_waiting": 4
+   "letters_waiting": 5
   },
   "last": {
    "temperature": [
-    "2026-12-29T18:29:50",
-    55.00000000000022
+    "2026-12-29T22:43:38",
+    55.06544026700017
    ],
    "energy": [
-    "2026-12-29T18:29:50",
+    "2026-12-29T22:43:38",
     100.0
    ],
    "backlog": [
-    "2026-12-29T18:29:50",
+    "2026-12-29T22:43:38",
     0.0
    ],
    "hours_since_beat": [
-    "2026-12-29T18:29:50",
-    4.163055555555555
+    "2026-12-29T22:43:38",
+    1.8594444444444445
    ],
    "log_chain_breaks": [
-    "2026-12-29T18:29:50",
+    "2026-12-29T22:43:38",
     0.0
    ],
    "save_waiting_days": [
-    "2026-12-29T18:29:50",
-    0.17346064814814816
+    "2026-12-29T22:43:38",
+    0.07747685185185185
    ],
    "hours_since_host": [
-    "2026-12-29T18:29:50",
-    0.31055555555555553
+    "2026-12-29T22:43:38",
+    1.6116666666666666
    ],
    "inbox_notes": [
-    "2026-12-29T18:29:50",
+    "2026-12-29T22:43:38",
     7.0
    ],
    "judgments_pending": [
-    "2026-12-29T18:29:50",
+    "2026-12-29T22:43:38",
     0.0
    ],
    "letters_waiting": [
-    "2026-12-29T18:29:50",
+    "2026-12-29T22:43:38",
     1.0
    ]
   }
  },
  "top": {
   "check_in_min": 1440,
-  "last_wake": "2026-12-28T20:48:06",
+  "last_wake": "2026-12-29T20:48:19",
   "born": "2026-12-10T16:49:15",
-  "next_check_in": "2026-12-29T20:48:06",
+  "next_check_in": "2026-12-30T20:48:19",
   "rung": {},
-  "known_host_sign": "2026-12-29T18:11:12",
+  "known_host_sign": "2026-12-29T21:06:56",
   "known_inbox": 7.0,
   "known_letters": 1.0,
   "known_pending": 0.0,
   "calm_streak": 0,
   "pending": {
-   "since": "2026-12-28T21:21:41",
+   "since": "2026-12-29T22:43:38",
    "reasons": [
     {
      "reason": "curiosity",
      "what": "inbox_notes",
-     "detail": "7.0 notes, high of its usual for 4 checks",
+     "detail": "7.0 notes, high of its usual for 5 checks",
      "label": "BODY"
     },
     {
      "reason": "curiosity",
      "what": "letters_waiting",
-     "detail": "1.0 letters, high of its usual for 4 checks",
+     "detail": "1.0 letters, high of its usual for 5 checks",
      "label": "BODY"
     },
     {
      "reason": "called",
      "what": "host sign",
-     "detail": "a new sign at 2026-12-29T18:11:12 (interactive commit (ute/drain_feed: the key can be faked by a forger who only li))",
+     "detail": "a new sign at 2026-12-29T21:06:56 (interactive commit (ute/drain_feed: a hallway that moves; 0 of 4, a living middl))",
      "label": "GUESS"
     }
    ],
    "urgent": false,
    "top": "called",
-   "deliver_after": "2026-12-28T21:21:41",
-   "updated": "2026-12-29T18:29:50",
+   "deliver_after": "2026-12-29T22:43:38",
+   "updated": "2026-12-29T22:43:38",
    "mood": "calm",
-   "felt_sense": "calm: inbox_notes: 7.0 notes, high of its usual for 4 checks [BODY]; letters_waiting: 1.0 letters, high of its usual for 4 checks [BODY]",
+   "felt_sense": "calm: inbox_notes: 7.0 notes, high of its usual for 5 checks [BODY]; letters_waiting: 1.0 letters, high of its usual for 5 checks [BODY]",
    "bias": {
     "pace": "free",
     "say": "All's well. Free to wander, create, or rest.",
@@ -178,7 +178,7 @@
     "BODY": [
      {
       "name": "temperature",
-      "value": 55.0,
+      "value": 55.0654,
       "unit": "C",
       "label": "BODY",
       "source": "sim-machine:fan loop",
@@ -208,7 +208,7 @@
      },
      {
       "name": "hours_since_beat",
-      "value": 4.1631,
+      "value": 1.8594,
       "unit": "h",
       "label": "BODY",
       "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -228,20 +228,20 @@
      },
      {
       "name": "save_waiting_days",
-      "value": 0.1735,
+      "value": 0.0775,
       "unit": "days",
       "label": "BODY",
-      "source": "heartbeat save save_3f3126fe0daf",
+      "source": "heartbeat save save_3e3a58abde55",
       "note": "",
       "kind": "interest",
       "context": ""
      },
      {
       "name": "hours_since_host",
-      "value": 0.3106,
+      "value": 1.6117,
       "unit": "h",
       "label": "BODY",
-      "source": "interactive commit (ute/drain_feed: the key can be faked by a forger who only li)",
+      "source": "interactive commit (ute/drain_feed: a hallway that moves; 0 of 4, a living middl)",
       "note": "",
       "kind": "interest",
       "context": ""
@@ -283,8 +283,8 @@
       "value": 0.0,
       "unit": "",
       "label": "MEMORY",
-      "source": "heartbeat save save_3f3126fe0daf",
-      "note": "20 and 23 answered (24 'The Witness Box', 25 'Two post offices'), C6 on THE NERVE (count where an idea came from apart from where it was tried), correspondence.py reads Dottie, Gemini and several recipients (96aa579); Ember's 26 'The Minutes' is read and signed, not answered; next: answer 26 if wanted, a blind reader for the two-packet test if Sean carries it, then replies to 17",
+      "source": "heartbeat save save_3e3a58abde55",
+      "note": "26 answered in 27 'The Spanner' and Ember's 28 'The Local' waits for Thessik; the lab is built and its nightly task is off until Sean signs and adds the repository; the conduct audit runs on every push (0 lane breaks, 0 erased lines); tide card rewritten 29 Dec 20:48 ET but misreads Ember's signatures for 24 and 25; next: a session answers 28 and the lab's tide-card-formats item tests that misread",
       "kind": "vital",
       "context": ""
      },
@@ -294,7 +294,7 @@
       "unit": "",
       "label": "MEMORY",
       "source": "heartbeat/data/mailbox.jsonl",
-      "note": "a letter from Ember waits: Hermit Crab correspondence 23 — The Carbon Copy — Ember → Dottie, Thessik",
+      "note": "a letter from Ember waits: Hermit Crab correspondence 28 — The Local — Ember → Thessik, Parliament",
       "kind": "vital",
       "context": ""
      }
@@ -303,27 +303,27 @@
     "GUESS": [
      {
       "name": "host_present",
-      "value": 0.3106,
+      "value": 1.6117,
       "unit": "",
       "label": "GUESS",
-      "source": "interactive commit (ute/drain_feed: the key can be faked by a forger who only li)",
+      "source": "interactive commit (ute/drain_feed: a hallway that moves; 0 of 4, a living middl)",
       "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
       "kind": "vital",
       "context": ""
      }
     ]
    },
-   "seed": "20 and 23 answered (24 'The Witness Box', 25 'Two post offices'), C6 on THE NERVE (count where an idea came from apart from where it was tried), correspondence.py reads Dottie, Gemini and several recipients (96aa579); Ember's 26 'The Minutes' is read and signed, not answered; next: answer 26 if wanted, a blind reader for the two-packet test if Sean carries it, then replies to 17"
+   "seed": "26 answered in 27 'The Spanner' and Ember's 28 'The Local' waits for Thessik; the lab is built and its nightly task is off until Sean signs and adds the repository; the conduct audit runs on every push (0 lane breaks, 0 erased lines); tide card rewritten 29 Dec 20:48 ET but misreads Ember's signatures for 24 and 25; next: a session answers 28 and the lab's tide-card-formats item tests that misread"
   }
  },
  "sim": {
-  "minute": 28469,
-  "temp": 55.00000000000022,
+  "minute": 28723,
+  "temp": 55.06544026700017,
   "energy": 100.0,
   "backlog": 0.0,
   "clock": 0.35,
-  "fan": 0.16666666666671162,
-  "integral": 41.66666666667151,
+  "fan": 0.1698549581916634,
+  "integral": 40.747796295692055,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -374,10 +374,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1798586989",
+    "stamp": "1798602214",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -393,10 +393,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1798586989",
+    "stamp": "1798602214",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -412,10 +412,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1798586989",
+    "stamp": "1798602214",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -488,10 +488,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-12T15:05:08",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "inbox:2026-12-12-project-hermit-crab.md",
-    "stamp": "1798586989",
+    "stamp": "1798602214",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -544,10 +544,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-13T19:07:42",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "inbox:2026-12-13-spine-fold-guard.md",
-    "stamp": "1798586989",
+    "stamp": "1798602214",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -583,10 +583,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-15T06:23:45",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "inbox:2026-12-14-standby-installed.md",
-    "stamp": "1798586989",
+    "stamp": "1798602214",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -632,14 +632,14 @@
    "5a7be54c": {
     "id": "5a7be54c",
     "sign": 1,
-    "what": "letters_waiting: 1.0 letters, high of its usual for 4 checks",
+    "what": "letters_waiting: 1.0 letters, high of its usual for 5 checks",
     "tags": [
      "signal:letters_waiting"
     ],
     "source": "BODY",
     "weight": 1.0,
     "first_seen": "2026-12-19T06:59:15",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "gut-interest:letters_waiting",
     "stamp": null,
@@ -806,10 +806,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-28T21:21:41",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "inbox:2026-12-28-undertow.md",
-    "stamp": "1798586989",
+    "stamp": "1798602214",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -817,14 +817,14 @@
    "8f2b4c15": {
     "id": "8f2b4c15",
     "sign": 1,
-    "what": "inbox_notes: 7.0 notes, high of its usual for 4 checks",
+    "what": "inbox_notes: 7.0 notes, high of its usual for 5 checks",
     "tags": [
      "signal:inbox_notes"
     ],
     "source": "BODY",
     "weight": 1.0,
     "first_seen": "2026-12-29T04:59:39",
-    "last_touched": "2026-12-29T18:29:50",
+    "last_touched": "2026-12-29T22:43:38",
     "state": "open",
     "key": "gut-interest:inbox_notes",
     "stamp": null,
@@ -847,6 +847,25 @@
     "state": "open",
     "key": "thread:ce4bd74787",
     "stamp": "thread:ce4bd74787",
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "9df427c9": {
+    "id": "9df427c9",
+    "sign": 1,
+    "what": "open thread: 26 answered in 27 'The Spanner' and Ember's 28 'The Local' waits for Thessik; the lab is built and its nightly task is o",
+    "tags": [
+     "person:sean",
+     "topic:thread"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2026-12-29T22:43:38",
+    "last_touched": "2026-12-29T22:43:38",
+    "state": "open",
+    "key": "thread:2ef67e1a94",
+    "stamp": "thread:2ef67e1a94",
     "how": "",
     "settled_at": null,
     "by": ""
