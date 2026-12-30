@@ -647,3 +647,10 @@ land wherever they like: `notch(t, a, goal - t - a)` is `goal`. `notch.py` drew 
 at random and never tried this. Sean's question found it: "Isn't that one of the keys
 behind the whole having two people turn the key at the same time?" The usual fix: both
 seal their half first, then both open. Not built or tested here.
+
+**The lock thread stops here (29 Dec 2026).** While we were planning more ways to break the
+toy lock, the platform's cryptanalysis safeguard flagged the conversation and switched it
+to another model. The tests above stay as they are, with their limits. Nothing more will
+be built to break locks, toy or real. What carries back to the theory: copies made of the
+same numbers fall into step; time is part of the lock; half each and marked only by use
+keeps the owner in step while copies go stale.
