@@ -693,3 +693,26 @@ practice. Total kept to 5e-13 every way. **Verdict: 1 of 5 marks held.**
 
 Model only. The hallway here is my own simple reading of "ours"; a different one (where
 the hallway also takes part in the motion, not only holds) might do better.
+
+## A hallway that moves (29 Dec 2026)
+
+The still hallway did worst, perhaps because it only held. So the hallway got its own
+moving part, the same loop as a room. Marks first (`MOVING_HALL_PREDICTIONS.md`, fdde133),
+`moving_hall.py`, one run. **Verdict: 0 of 4 marks held. It did worse than the still one.**
+
+| | Plain door | Still hallway | Moving hallway |
+|---|---|---|---|
+| Good | 93 | 33 | **13** |
+| Rooms both moving | 126 | 47 | **29** |
+| Bump from A felt in B | 83 | 16 | **6** |
+
+Looked at after the scored run, not marked: the moving hallway ends holding about 31% of
+the total (median), room A 42%, room B 25%. B, at the far end of two doors, starves, and in
+271 of 300 a room has stopped.
+
+**Why did it fail?** A middle that is alive keeps for itself. A hallway with its own motion
+draws from both rooms like a third room; it does not pass things on. In this model "ours"
+helped least when it had a life of its own, and a plain door between two rooms did best.
+What might help instead (not tested): a hallway that holds nothing and only passes
+through, which is just the door again; or a hallway that gives back what it takes, the
+"lost half passed on" that `together.py` needed. Model only.
