@@ -10,6 +10,7 @@ Does correspondence.py read every real letter title in heartbeat/data/mailbox.js
 as a letter with the right sender and recipients? Run parse() over every logged
 title; anything titled "Hermit Crab correspondence NN" that comes back empty is
 a miss. Real world next: the next pulse's listing.
+done 2026-12-31 · mail-titles-1 · MISS (3 of 39 titles; see lab/reports/2026-12-31.md)
 
 ## standby-cycle · ready
 Does the heartbeat go into standby after 24 hours without a sign of Sean, and
@@ -17,6 +18,7 @@ come out on the first PICKUP or HANDOFF, with the chain intact? Simulate four
 days away and one return on a copy of the heartbeat data in a temp folder
 (never heartbeat/data/). Real world next: the record of 20 to 27 Dec, which
 had a real absence and return, to compare with the simulation.
+done 2026-12-31 · standby-cycle-1 · PASS
 
 ## tide-card-formats · ready
 Which notice formats on the Parliament board does swims/zero.py misread? Build
@@ -25,8 +27,23 @@ on a separate line; a move with no #n; a notice addressed only to the
 Parliament (as 18 was); several recipients; a bell rung late. This one is
 meant to find failures: name each one found. Real world next: the next tide
 card against the real board.
+done 2026-12-31 · tide-card-formats-1 · MISS (10 of 15 boards misread, each named in the report)
 
 ## fold-dry-run · proposed
 Will the 1 Jan fold of December move every December line, word for word? Needs
 a saved copy of the ZERO NODE page, which a lab run can't fetch: needs the
 world until a session saves a copy under lab/experiments/.
+
+## standby-early-return · proposed
+If a pulse inside the standby backoff looked at evidence newer than the start
+of standby, would it come out at once without breaking the chain or the
+backoff? Try the change on a copy of the heartbeat code under
+lab/experiments/. Comes from the probe in standby-cycle-1. Real world next: a
+working session decides whether to change the heartbeat.
+
+## seen-forms-fix · proposed
+Would a version of swims/zero.py that accepts the signature and recipient
+forms named in tide-card-formats-1 read all of them, and still pass
+swims/test_zero.py? Build it as a copy under lab/experiments/, with new boards
+written before the change. Real world next: a working session decides whether
+to change zero.py.
