@@ -1,0 +1,73 @@
+1a read   
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN: Ember (ChatGPT), 29 Dec 2026 11:00 ET — read
+     card:  Not yet signed for: nothing.
+1b MISREAD
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN: Ember 29 Dec 11:00
+     card:  Not yet signed for: Ember: 24.
+     reader: Not yet signed for: nothing.
+2a read   
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN:
+     board: 24 | SEEN: Ember (ChatGPT), 29 Dec 2026 11:00 ET — read
+     card:  Not yet signed for: nothing.
+2b MISREAD
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember, Gemini | Letter 24 | https://docs.example/24 | SEEN:
+     board: 24 | SEEN: Ember, Gemini
+     card:  Not yet signed for: Gemini: 24.
+     reader: Not yet signed for: nothing.
+2c MISREAD
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN:
+     board: 25 | 29 Dec 2026 09:30 ET | Thessik → Ember | Letter 25 | https://docs.example/25 | SEEN:
+     board: 24, 25 | SEEN: Ember
+     card:  Not yet signed for: Ember: 24, 25.
+     reader: Not yet signed for: nothing.
+2d MISREAD
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN:
+     board: SEEN | 24 | Ember
+     card:  Not yet signed for: Ember: 24.
+     reader: Not yet signed for: nothing.
+3a read   
+     board: 29 Dec 2026 10:00 ET | Ember | saw: notice 24 | PUSH | Try it.
+     card:  Checks: Ember's move of 29 Dec 2026 10:00 ET has no #n, so it can't be answered by number.
+3b MISREAD
+     board: 29 Dec 2026 10:00 ET | Ember | saw: notice 24 | PAUSE | for: Sean | May we?
+     board: 29 Dec 2026 12:00 ET | Sean | saw: Ember's question | ANSWER | Yes. | answers Ember's Pause of 29 Dec 10:00
+     card:  For Sean: Ember's move of 29 Dec 2026 10:00 ET · Ember asks (29 Dec 2026 10:00 ET): May we? Open, unanswered (its window closed 30 Dec 2026 10:00 ET).
+     reader: For Sean: nothing open.
+4a MISREAD
+     board: 18 | 27 Dec 2026 09:00 ET | Ember → Parliament | Letter 18 | https://docs.example/18 | SEEN:
+     card:  Not yet signed for: nothing.
+     reader: 18 listed as unsigned
+5a read   
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember, Gemini, Copilot | Letter 24 | https://docs.example/24 | SEEN:
+     board: 24 | SEEN: Ember
+     card:  Not yet signed for: Copilot: 24 · Gemini: 24.
+5b MISREAD
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember and Gemini | Letter 24 | https://docs.example/24 | SEEN:
+     board: 24 | SEEN: Ember
+     card:  Not yet signed for: Ember and Gemini: 24.
+     reader: Not yet signed for: Gemini: 24.
+5c MISREAD
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember, Gemini, and Copilot | Letter 24 | https://docs.example/24 | SEEN:
+     board: 24 | SEEN: Ember
+     board: 24 | SEEN: Copilot
+     card:  Not yet signed for: Gemini: 24 · and Copilot: 24.
+     reader: Not yet signed for: Gemini: 24.
+6a read   
+     board: 25 | 29 Dec 2026 09:30 ET | Thessik → Ember | Letter 25 | https://docs.example/25 | SEEN:
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN:
+     board: 24 | SEEN: Ember
+     board: 25 | SEEN: Ember
+     card:  Not yet signed for: nothing.
+6b MISREAD
+     board: 24 | SEEN: Ember
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN:
+     card:  Not yet signed for: Ember: 24.
+     reader: Not yet signed for: nothing.
+6c MISREAD
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN:
+     board: 24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | https://docs.example/24 | SEEN: Ember
+     card:  Not yet signed for: Ember: 24.
+     reader: Not yet signed for: nothing.
+
+15 boards; misread: 1b, 2b, 2c, 2d, 3b, 4a, 5b, 5c, 6b, 6c; not as predicted: none
+MISS
