@@ -1311,7 +1311,21 @@ class Heartbeat:
         if self.host_state.liveness == "STANDBY" and self.host_state.next_retry_at:
             retry_dt = dt.datetime.fromisoformat(self.host_state.next_retry_at)
             if now < retry_dt:
-                return "STANDBY_WAIT"
+                # The backoff spares a person from being asked every 30 minutes; it must not
+                # hide a sign they already gave. Evidence newer than the moment standby began
+                # is looked at now (found by the lab, standby-cycle-1, 31 Dec 2026).
+                seen = getattr(self.host, "seen_at", None)
+                try:
+                    entered = dt.datetime.fromisoformat(self.host_state.standby_entered_at or "")
+                    fresh = seen is not None and seen > entered
+                except (TypeError, ValueError):
+                    fresh = False
+                if not fresh:
+                    return "STANDBY_WAIT"
+                self.log.record(now, "STANDBY_EVIDENCE",
+                                f"a sign of the host ({seen.isoformat()}) is newer than standby "
+                                f"({self.host_state.standby_entered_at}); looking now, not at the retry",
+                                seen_at=seen.isoformat())
 
         token, reply, v = self._check_host(now)
         if not v:

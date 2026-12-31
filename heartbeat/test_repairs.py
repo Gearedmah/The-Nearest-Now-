@@ -523,3 +523,28 @@ class TestKeptBehaviour(Base):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+# ---------------- 31 Dec 2026: the lab found fresh evidence ignored inside the standby backoff ----------------
+class TestStandbyLooksAtFreshEvidence(Base):
+    def _in_standby(self):
+        hb = self.fresh(FakeMind(seed=1), host=EvidenceHost(None), seed=1)
+        hb.tick_host(t(20, 47))
+        self.assertEqual(hb.host_state.liveness, "STANDBY")
+        return hb
+
+    def test_a_sign_after_standby_began_is_looked_at_inside_the_backoff(self):
+        hb = self._in_standby()
+        hb.host = EvidenceHost(t(20, 55), via="PICKUP")  # 8 minutes after standby began
+        hb.tick_host(t(21, 0))  # inside the 30-minute backoff
+        self.assertEqual(hb.host_state.liveness, "ALIVE")
+        self.assertTrue(events(hb, "STANDBY_EVIDENCE"))
+        self.assertTrue(events(hb, "HOST_RETURNED"))
+
+    def test_older_or_no_evidence_still_waits(self):
+        hb = self._in_standby()
+        hb.host = EvidenceHost(t(8), via="old commit")  # before standby began
+        self.assertEqual(hb.tick_host(t(21, 0)), "STANDBY_WAIT")
+        hb.host = EvidenceHost(None)
+        self.assertEqual(hb.tick_host(t(21, 5)), "STANDBY_WAIT")
+        self.assertFalse(events(hb, "STANDBY_EVIDENCE"))
