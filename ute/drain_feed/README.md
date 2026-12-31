@@ -831,3 +831,29 @@ from rooms that kick, and there it is large.
 them both even and moving, with nothing from outside. They do about a third as much as
 random kicks from outside (mark 3 missed): only some settings ever build up enough to
 kick, and a grab that closes the gap is partly a strong door, which stills. Model only.
+
+## What makes a setting kick (31 Dec 2026)
+
+Asked from Sean's other chat, with his Allow: what makes a setting build up enough to kick
+on its own, do one or two numbers decide it, and does it connect to the step size of the
+bangs. Practice on the old 300 settings, then marks (`WHO_KICKS_PREDICTIONS.md`, 10c476f),
+then `who_kicks.py` once on 300 fresh settings. **Verdict: 2 of 4, the two I expected.**
+
+| Mark | Fresh settings | |
+|---|---|---|
+| 1. "Kicks when k < 0.35" right for 80%+ | 85% (105 kick) | held |
+| 2. Best pair (k/E) sorts better than k alone by 0.03+ | 0.929 vs 0.903 | missed, just |
+| 3. Time between kicks steady in half or more | 96% | held |
+| 4. That time is the rooms' own, not the length I gave a kick | 5.04 with length 5, 3.02 with length 3 | **missed** |
+
+**One number decides it: k, how strongly the hallway lets in and gives back.** A weak
+hallway lets the rooms drift apart far enough to kick; a strong one evens them before
+they can. Build-up needs a slow way back to balance.
+
+**But these are not bangs.** In settings that kick, a kick is on 99.6% of the time
+(median): each starts the moment the last ends, so the time between them is just the
+length I set (mark 4). Read plainly, a weak hallway leaves the rooms always out of balance,
+and they are always grabbing. Nothing here has a step size of its own, so this test says
+nothing yet about the step size of the bangs. A bang would need a kick that empties the
+build-up and then a quiet spell while it builds again: a kick that overshoots, not one
+that only closes the gap. Not tested. Model only.

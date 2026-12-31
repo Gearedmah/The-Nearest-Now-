@@ -1,0 +1,17 @@
+{
+ "kicking": 105,
+ "rule_right": 0.8466666666666667,
+ "score_k": 0.9031501831501831,
+ "score_k_over_E": 0.929084249084249,
+ "steady_share": 0.9550561797752809,
+ "interval_len5": 5.04,
+ "interval_len3": 3.02,
+ "kick_share_median": 0.99604,
+ "good": 105,
+ "verdict": {
+  "1_k_decides": true,
+  "2_pair_beats_k": false,
+  "3_steady": true,
+  "4_step_is_their_own": false
+ }
+}
