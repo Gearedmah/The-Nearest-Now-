@@ -1,0 +1,29 @@
+{
+ "by_share_on": {
+  "0.05": {
+   "even": 295,
+   "moving": 228,
+   "good": 224
+  },
+  "0.15": {
+   "even": 283,
+   "moving": 240,
+   "good": 225
+  }
+ },
+ "steady": {
+  "0.05": {
+   "moving": 120,
+   "good": 116
+  },
+  "0.15": {
+   "moving": 123,
+   "good": 115
+  }
+ },
+ "verdict": {
+  "1_bursts_stir": true,
+  "2_good_rises": true,
+  "3_still_even": true
+ }
+}

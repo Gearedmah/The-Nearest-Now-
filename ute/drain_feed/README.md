@@ -763,3 +763,23 @@ break the evening (231, needed under 150): the giving hallway soaks it up and ha
 tilt is steady. A steady push is just a new balance point; a burst is a kick. So what
 stirred the rooms was most likely the rhythm of the taking, not its amount. That guess is
 untested: the next test would be the same total taken in bursts. Model only.
+
+## Bursts or steady (31 Dec 2026)
+
+`tilt.py` left a guess: the cheater stirred the rooms by taking in bursts, not by how much.
+So: the same average unfairness, taken in bursts. Marks first (`BURST_PREDICTIONS.md`,
+cf6be05), `burst.py`, one run. **Verdict: 3 of 3.**
+
+| Same average taken | Steady: moving / good | **In bursts: moving / good / even** |
+|---|---|---|
+| Like tilt 0.01 (on 5% of the time) | 120 / 116 | **228 / 224 / 295** |
+| Like tilt 0.03 (on 15% of the time) | 123 / 115 | **240 / 225 / 283** |
+
+With the giving hallway sharing and the unfairness coming in bursts, the rooms stay even
+**and** keep moving: good nearly doubles, from 116 to 224 of 300. The first time in these
+room tests that both held together.
+
+**Limits.** The bursts start at random, so part of the motion is simply being pushed from
+outside: a kicked thing moves. That alone is not surprising. What the test does show is
+that the same amount, given steadily, does almost nothing, and given in bursts, a lot. In
+this model, how the unfairness comes matters far more than how much. Model only.
