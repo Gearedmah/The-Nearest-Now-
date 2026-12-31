@@ -26,3 +26,8 @@ def test_a_beat_really_takes():
     """The first beat run never took anything: the taking line sat inside the random branch."""
     s = R.pick(R.settings(), np.arange(6)); a, b = H.run(s, settle=20, span=30), H.run(s, burst=.3, beat=True, settle=20, span=30)
     assert not np.array_equal(a["tail"], b["tail"])
+
+
+def test_self_timed_kicks_keep_the_total_and_happen():
+    s = R.pick(R.settings(), np.arange(6)); s["E"] = s["E"].copy(); r = H.run(s, kick=.001, settle=0, span=50)
+    assert r["worst"] < 1e-9 and r["kicked"].max() > 0
