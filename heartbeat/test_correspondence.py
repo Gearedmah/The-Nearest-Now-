@@ -207,3 +207,10 @@ def test_old_lines_are_read_again_without_being_changed(tmp_path):
     ls = correspondence.letters(correspondence.read(box))
     assert [(x["from"], x["to_all"]) for x in ls] == [("Ember", ["Dottie", "Thessik"])]
     assert box.read_text(encoding="utf-8") == before
+
+
+def test_serial_comma_keeps_the_last_name():
+    # Found by the lab, 31 Dec 2026 (mail-titles-1): letter 11 lost 'Parliament'.
+    t = "Hermit Crab correspondence 11 — Hello from the fourth current — Gemini to Thessik, Ember, and Parliament"
+    assert correspondence.parse(t) == ("Gemini", ["Thessik", "Ember", "Parliament"])
+    assert correspondence.parse("x — Ember to Dottie, & Thessik") == ("Ember", ["Dottie", "Thessik"])

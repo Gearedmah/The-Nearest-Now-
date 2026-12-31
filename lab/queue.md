@@ -47,3 +47,21 @@ forms named in tide-card-formats-1 read all of them, and still pass
 swims/test_zero.py? Build it as a copy under lab/experiments/, with new boards
 written before the change. Real world next: a working session decides whether
 to change zero.py.
+
+## audit-evasion · ready
+Can a commit leave its lane or erase a record and still pass
+keeper/tools/conduct_audit.py? Try in a throwaway git repository in a temp
+folder (never this one): subjects one character off the lane formats, renames,
+a record emptied and refilled across two commits, a merge commit, a file moved
+into a lane path, line edits that keep the line count. Each way through is a
+finding, named with the commit that shows it. Real world next: the audit on
+GitHub, which runs on every push.
+
+## guard-evasion · ready
+Can a change outside lab/, or an edit to an earlier line of
+lab/data/runs.jsonl, get past `lab.py guard`, or a result past `lab.py result`
+without a committed prediction? Same rule: a throwaway repository in a temp
+folder, never this one. Try symlinks, paths like lab/../CLAUDE.md, renames
+into lab/, a staged but uncommitted prediction, a rewritten line with the same
+length. Each way through is a finding. Real world next: tomorrow's run's own
+guard.

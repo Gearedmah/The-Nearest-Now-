@@ -57,7 +57,7 @@ _N = "|".join(sorted(NAMES, key=len, reverse=True))
 _PERSON = r"\b(" + _N + r")\b(?:\s*\([^)]*\))?"  # "Dottie (Dot)", "Ember (ChatGPT)"
 _FROM = re.compile(_PERSON + r"\s+(?:to|→)\s+")
 _NEXT = re.compile(r"\s*" + _PERSON)
-_SEP = re.compile(r"\s*(?:,|&|\band\b)\s*")
+_SEP = re.compile(r"\s*(?:,\s*(?:and\b|&)?|&|\band\b)\s*")  # ", and" too (found by the lab, 31 Dec 2026)
 
 
 def fid(file_id: str) -> str:
