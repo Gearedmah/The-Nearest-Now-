@@ -10,11 +10,13 @@ import numpy as np
 import rooms as R
 
 
-def run(s, bump=0., tilt=0., settle=R.SETTLE, span=R.SPAN):
-    """tilt: room B always takes this share of A's store per time unit (0 = fair; added after the scored run, default unchanged)."""
+def run(s, bump=0., tilt=0., burst=0., settle=R.SETTLE, span=R.SPAN, seed=7):
+    """burst: tilt, but taken in bursts of rate R.TAKE lasting about 5 time units, on this share of the time (added later; default unchanged).
+    tilt: room B always takes this share of A's store per time unit (0 = fair; added after the scored run, default unchanged)."""
     E, k, w, n, g = s["E"], s["k"], s["w"], s["n"], s["g"]; m = len(E)
     x = np.stack([.2*E, .05*E]); p = np.stack([.6*E, .15*E]); h = np.zeros(m)
     lag = np.round(s["T"]/R.DT).astype(int); L = lag.max() + 1; X = np.repeat(x[None], L, 0); ix = np.arange(m)
+    rng = np.random.default_rng(seed); on = np.zeros(m, bool)
     M0, M = round(settle/R.DT), round((settle + span)/R.DT); worst = 0.
     gap, s1, s2 = np.zeros(m), np.zeros((2, m)), np.zeros((2, m)); tail = []
     press = lambda a, b: np.abs(a - b) > w*np.maximum(a + b, 1e-12)
@@ -25,6 +27,8 @@ def run(s, bump=0., tilt=0., settle=R.SETTLE, span=R.SPAN):
         for j in (0, 1):                                   # in through the pressure doors, only from a room with more
             a = k*press(p[j], h)*np.maximum(p[j] - h, 0)/2*R.DT; p[j] -= a; h = h + a
         t = tilt*p[0]*R.DT; p[0] -= t; p[1] += t
+        if burst:
+            on = np.where(on, rng.uniform(size=m) > R.DT/5, rng.uniform(size=m) < R.DT*burst/(5*(1 - burst))); t = on*R.TAKE*p[0]*R.DT; p[0] -= t; p[1] += t
         give = k*h*R.DT; poor = (x[0] + p[0] > x[1] + p[1]).astype(int); p[poor, ix] += give; h = h - give
         if i >= M0:
             gap += np.abs(x[0] + p[0] - x[1] - p[1])/E; s1 += x; s2 += x*x
