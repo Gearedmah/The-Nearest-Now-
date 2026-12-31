@@ -1,0 +1,36 @@
+{
+ "by_tilt": {
+  "0.001": {
+   "even": 294,
+   "moving": 123,
+   "good": 119
+  },
+  "0.003": {
+   "even": 294,
+   "moving": 119,
+   "good": 116
+  },
+  "0.01": {
+   "even": 294,
+   "moving": 120,
+   "good": 116
+  },
+  "0.03": {
+   "even": 283,
+   "moving": 123,
+   "good": 115
+  },
+  "0.1": {
+   "even": 231,
+   "moving": 129,
+   "good": 99
+  }
+ },
+ "best_tilt": 0.001,
+ "verdict": {
+  "1_stirs": false,
+  "2_stays_even": false,
+  "3_good_rises": false,
+  "4_too_much_breaks": false
+ }
+}

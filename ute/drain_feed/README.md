@@ -742,3 +742,24 @@ rose from 93 to 116. My own guess (near the plain door) was wrong on the good co
 stills. It kept slightly fewer rooms moving than the plain door, and a bump had a slower
 path. The good count rose only because nearly every moving room was also even.
 Model only.
+
+## A little unfairness (31 Dec 2026)
+
+Three tests said the more evenly rooms share, the more they still, and rooms that were
+taken from kept moving. So: the giving hallway plus a steady tilt, room B always taking a
+share of A's store. Marks first (`TILT_PREDICTIONS.md`, 893be24), `tilt.py`, one run.
+**Verdict: 0 of 4.**
+
+| Tilt | 0 (fair) | 0.001 | 0.003 | 0.01 | 0.03 | 0.1 |
+|---|---|---|---|---|---|---|
+| Even | 297 | 294 | 294 | 294 | 283 | 231 |
+| Moving | 116 | 123 | 119 | 120 | 123 | 129 |
+| Good | 116 | 119 | 116 | 116 | 115 | 99 |
+
+A steady tilt barely stirs (at most 129 moving, needed 141), and even a large one does not
+break the evening (231, needed under 150): the giving hallway soaks it up and hands it back.
+
+**Why did it fail?** The cheater in `rooms.py` took in bursts, on and off at random. This
+tilt is steady. A steady push is just a new balance point; a burst is a kick. So what
+stirred the rooms was most likely the rhythm of the taking, not its amount. That guess is
+untested: the next test would be the same total taken in bursts. Model only.
