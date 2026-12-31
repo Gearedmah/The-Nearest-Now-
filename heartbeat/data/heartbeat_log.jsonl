@@ -229,3 +229,4 @@
 {"id": "evt_b26fc6a20a", "time": "2026-12-30T21:31:57", "event": "HOST_WAKE", "message": "HOST WAKE 2/3 -> FAILED", "attempt": 2, "h": "97efe0af62687ab7"}
 {"id": "evt_ae14ce7dd9", "time": "2026-12-30T21:31:57", "event": "HOST_WAKE", "message": "HOST WAKE 3/3 -> FAILED", "attempt": 3, "h": "2efd1a27ab25af2f"}
 {"id": "evt_909735dcd9", "time": "2026-12-30T21:31:57", "event": "HOST_UNREACHABLE", "message": "host unreachable; entering STANDBY (backoff 30m); AI held, state saved as save_3e3a58abde55", "backoff_min": 30, "snapshot": "save_3e3a58abde55", "h": "e3e62b4188ab5e3d"}
+{"id": "evt_cd88d057ad", "time": "2026-12-31T02:32:14", "event": "PULSE_LATE", "message": "pulse arrived at 02:32, outside awake hours (07:00 to 23:00); skipped, nothing answered", "h": "0e53ebeb6efc2ec3"}
