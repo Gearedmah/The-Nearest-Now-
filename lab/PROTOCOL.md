@@ -91,3 +91,11 @@ who checks. That is the point: it is never hidden.
 
 The lab is off until Sean signs. A session records his yes here, as a new line
 naming the date and where he said it, and then turns the scheduled task on.
+
+SIGNED · 30 Dec 2026, 22:32 ET · Sean Battle, in another Claude chat, whose
+text he sent with his Allow to the heartbeat-home session: "Sign-off for the
+nightly lab: yes, as lab/PROTOCOL.md on main stands now. The lab may run each
+night by itself and may change and push only files under lab/. It may not touch
+the heartbeat, keeper, ledger or subconscious records, or any other file." He
+asked that the scheduled task stay off until the repository is added on its
+page, so it is not turned on with this line.
