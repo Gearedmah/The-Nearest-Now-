@@ -16,3 +16,7 @@ def test_tilt_keeps_the_total_and_zero_tilt_changes_nothing():
 def test_bursts_keep_the_total_and_zero_changes_nothing():
     s = R.pick(R.settings(), np.arange(6)); a, b = H.run(s, settle=20, span=30), H.run(s, burst=0., settle=20, span=30)
     assert H.run(s, burst=.3, settle=20, span=30)["worst"] < 1e-9 and np.array_equal(a["tail"], b["tail"])
+
+
+def test_a_beat_keeps_the_total():
+    assert H.run(R.pick(R.settings(), np.arange(6)), burst=.3, beat=True, settle=20, span=30)["worst"] < 1e-9
