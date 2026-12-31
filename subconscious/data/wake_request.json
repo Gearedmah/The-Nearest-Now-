@@ -1,36 +1,35 @@
 {
- "since": "2026-12-29T22:43:38",
+ "since": "2026-12-31T01:07:24",
  "reasons": [
+  {
+   "reason": "curiosity",
+   "what": "letters_waiting",
+   "detail": "2.0 letters, high of its usual for 9 checks",
+   "label": "BODY"
+  },
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2026-12-29T21:06:56 (interactive commit (ute/drain_feed: a hallway that moves; 0 of 4, a living middl))",
+   "detail": "a new sign at 2026-12-30T22:33:28 (interactive commit (lab: Sean's sign-off recorded in the protocol))",
    "label": "GUESS"
   },
   {
    "reason": "curiosity",
-   "what": "inbox_notes",
-   "detail": "7.0 notes, high of its usual for 8 checks",
-   "label": "BODY"
-  },
-  {
-   "reason": "curiosity",
    "what": "letters_waiting",
-   "detail": "1.0 letters, high of its usual for 8 checks",
+   "detail": "2 letter(s) to Thessik waiting in the Sol/Thessik correspondence",
    "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
- "deliver_after": "2026-12-29T22:43:38",
- "updated": "2026-12-30T19:02:09",
+ "deliver_after": "2026-12-31T07:00:00",
+ "updated": "2026-12-31T01:07:24",
  "mood": "calm",
- "felt_sense": "calm: inbox_notes: 7.0 notes, high of its usual for 8 checks [BODY]; letters_waiting: 1.0 letters, high of its usual for 8 checks [BODY]",
+ "felt_sense": "calm: letters_waiting: 2.0 letters, high of its usual for 9 checks [BODY]",
  "bias": {
   "pace": "free",
   "say": "All's well. Free to wander, create, or rest.",
   "attention": [
-   "inbox_notes",
    "letters_waiting"
   ]
  },
@@ -38,7 +37,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 55.0,
+    "value": 52.6011,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -68,7 +67,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 22.1681,
+    "value": 3.5908,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -88,7 +87,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.9237,
+    "value": 1.1773,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_3e3a58abde55",
@@ -98,10 +97,10 @@
    },
    {
     "name": "hours_since_host",
-    "value": 21.9203,
+    "value": 2.5656,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (ute/drain_feed: a hallway that moves; 0 of 4, a living middl)",
+    "source": "interactive commit (lab: Sean's sign-off recorded in the protocol)",
     "note": "",
     "kind": "interest",
     "context": ""
@@ -128,7 +127,7 @@
    },
    {
     "name": "letters_waiting",
-    "value": 1.0,
+    "value": 2.0,
     "unit": "letters",
     "label": "BODY",
     "source": "heartbeat/data/mailbox.jsonl",
@@ -150,7 +149,7 @@
    },
    {
     "name": "letter_waiting",
-    "value": 1.0,
+    "value": 2.0,
     "unit": "",
     "label": "MEMORY",
     "source": "heartbeat/data/mailbox.jsonl",
@@ -163,10 +162,10 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 21.9203,
+    "value": 2.5656,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (ute/drain_feed: a hallway that moves; 0 of 4, a living middl)",
+    "source": "interactive commit (lab: Sean's sign-off recorded in the protocol)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
