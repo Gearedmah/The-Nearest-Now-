@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""A hallway that hands back what it takes, to the room with less. See GIVING_HALL_PREDICTIONS.md.
+
+    python3 giving_hall.py     # under a minute; writes giving_hall.json
+"""
+import json
+
+import numpy as np
+
+import rooms as R
+
+
+def run(s, bump=0., settle=R.SETTLE, span=R.SPAN):
+    E, k, w, n, g = s["E"], s["k"], s["w"], s["n"], s["g"]; m = len(E)
+    x = np.stack([.2*E, .05*E]); p = np.stack([.6*E, .15*E]); h = np.zeros(m)
+    lag = np.round(s["T"]/R.DT).astype(int); L = lag.max() + 1; X = np.repeat(x[None], L, 0); ix = np.arange(m)
+    M0, M = round(settle/R.DT), round((settle + span)/R.DT); worst = 0.
+    gap, s1, s2 = np.zeros(m), np.zeros((2, m)), np.zeros((2, m)); tail = []
+    press = lambda a, b: np.abs(a - b) > w*np.maximum(a + b, 1e-12)
+    for i in range(M):
+        if i == M0 and bump: x[0] += bump*E; p[0] -= bump*E
+        X[i % L] = x; o = X[(i - lag) % L, :, ix].T; make = .5*p*o/(1 + o**n); back = g*x
+        x, p = x + R.DT*(make - back), p + R.DT*(back - make)
+        for j in (0, 1):                                   # in through the pressure doors, only from a room with more
+            a = k*press(p[j], h)*np.maximum(p[j] - h, 0)/2*R.DT; p[j] -= a; h = h + a
+        give = k*h*R.DT; poor = (x[0] + p[0] > x[1] + p[1]).astype(int); p[poor, ix] += give; h = h - give
+        if i >= M0:
+            gap += np.abs(x[0] + p[0] - x[1] - p[1])/E; s1 += x; s2 += x*x
+            if i >= M - round(100/R.DT) and i % 50 == 0: tail.append(x[1].copy())
+        if i % 500 == 0: worst = max(worst, float(np.abs((x.sum(0) + p.sum(0) + h)/E - 1).max()))
+    K = M - M0; moving = (np.sqrt(np.maximum(s2/K - (s1/K)**2, 0)) > 1e-3*E).all(0); even = gap/K
+    return dict(good=(even < .1) & moving, moving=moving, even=even < .1, held=h/E, worst=worst, tail=np.array(tail))
+
+
+def main():
+    s = R.settings(); a, b = run(s), run(s, bump=R.BUMP)
+    felt = int((np.abs(b["tail"] - a["tail"]).max(0) > 1e-4*s["E"]).sum())
+    out = dict(good=int(a["good"].sum()), moving=int(a["moving"].sum()), even=int(a["even"].sum()), bump_felt_in_B=felt,
+               hallway_holds_median=float(np.median(a["held"])), worst_total_drift=max(a["worst"], b["worst"]))
+    out["verdict"] = {"1_good": out["good"] >= 108, "2_moving": out["moving"] >= 141, "3_bump": felt >= 98,
+                      "4_beats_still_hallway": out["good"] >= 48 and out["moving"] >= 62 and felt >= 31}
+    (R.HERE/"giving_hall.json").write_text(json.dumps(out, indent=1) + "\n"); print(json.dumps(out))
+
+
+if __name__ == "__main__":
+    main()
