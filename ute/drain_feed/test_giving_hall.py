@@ -20,3 +20,9 @@ def test_bursts_keep_the_total_and_zero_changes_nothing():
 
 def test_a_beat_keeps_the_total():
     assert H.run(R.pick(R.settings(), np.arange(6)), burst=.3, beat=True, settle=20, span=30)["worst"] < 1e-9
+
+
+def test_a_beat_really_takes():
+    """The first beat run never took anything: the taking line sat inside the random branch."""
+    s = R.pick(R.settings(), np.arange(6)); a, b = H.run(s, settle=20, span=30), H.run(s, burst=.3, beat=True, settle=20, span=30)
+    assert not np.array_equal(a["tail"], b["tail"])

@@ -783,3 +783,27 @@ room tests that both held together.
 outside: a kicked thing moves. That alone is not surprising. What the test does show is
 that the same amount, given steadily, does almost nothing, and given in bursts, a lot. In
 this model, how the unfairness comes matters far more than how much. Model only.
+
+## Bursts on a beat (31 Dec 2026)
+
+Sean: "Go ahead, test the bursts on a beat". The same bursts as `burst.py`, on a regular
+beat instead of at random. Marks first (`BEAT_PREDICTIONS.md`, 2851594), `beat.py`.
+
+**A bug, found in the first scored run.** It came back exactly equal to the fair run (good
+116, even 297 at both shares). The taking line sat inside the random branch, so on a beat
+nothing was ever taken. The test only checked the total, which a run that takes nothing
+also keeps. Fixed (the line now runs for both), with a test that fails without the fix.
+`burst.py` rerun after the fix gives the same numbers as before (224 and 225), so that
+result stands. The buggy beat run is recorded here; the numbers below are from the rerun.
+
+**Verdict (rerun): 2 of 3, as I guessed.**
+
+| On | Random bursts: moving / good | **On a beat: moving / good / even** |
+|---|---|---|
+| 5% of the time | 228 / 224 | **232 / 228 / 295** |
+| 15% of the time | 240 / 225 | **236 / 220 / 281** |
+
+A beat stirs as well as random bursts (1 held), keeps them even (3 held), but does no
+better (2 missed). So in this model it is being kicked at all, in bursts, that matters;
+whether the kicks keep time does not. Limit: a regular kick can make the rooms move in step
+with it, so this "moving" may be the beat's motion rather than the rooms' own. Model only.

@@ -1,0 +1,29 @@
+{
+ "by_share_on": {
+  "0.05": {
+   "even": 295,
+   "moving": 232,
+   "good": 228
+  },
+  "0.15": {
+   "even": 281,
+   "moving": 236,
+   "good": 220
+  }
+ },
+ "random": {
+  "0.05": {
+   "moving": 228,
+   "good": 224
+  },
+  "0.15": {
+   "moving": 240,
+   "good": 225
+  }
+ },
+ "verdict": {
+  "1_beat_stirs_as_well": true,
+  "2_beat_does_better": false,
+  "3_still_even": true
+ }
+}

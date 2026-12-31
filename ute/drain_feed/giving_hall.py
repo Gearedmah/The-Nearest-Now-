@@ -30,7 +30,8 @@ def run(s, bump=0., tilt=0., burst=0., beat=False, settle=R.SETTLE, span=R.SPAN,
         t = tilt*p[0]*R.DT; p[0] -= t; p[1] += t
         if burst:
             if beat: on = np.full(m, (i*R.DT) % (5/burst) < 5)
-            else: on = np.where(on, rng.uniform(size=m) > R.DT/5, rng.uniform(size=m) < R.DT*burst/(5*(1 - burst))); t = on*R.TAKE*p[0]*R.DT; p[0] -= t; p[1] += t
+            else: on = np.where(on, rng.uniform(size=m) > R.DT/5, rng.uniform(size=m) < R.DT*burst/(5*(1 - burst)))
+            t = on*R.TAKE*p[0]*R.DT; p[0] -= t; p[1] += t
         give = k*h*R.DT; poor = (x[0] + p[0] > x[1] + p[1]).astype(int); p[poor, ix] += give; h = h - give
         if i >= M0:
             gap += np.abs(x[0] + p[0] - x[1] - p[1])/E; s1 += x; s2 += x*x
