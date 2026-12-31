@@ -1,0 +1,40 @@
+
+== four days away, return by PICKUP
+2026-12-31T20:47:00 ALIVE    {'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+2027-01-01T20:47:00 STANDBY  {'HOST_WAKE': 3, 'HOST_UNREACHABLE': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-02T20:47:00 STANDBY  {'HOST_WAKE': 3, 'STANDBY_BACKOFF': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-03T20:47:00 STANDBY  {'HOST_WAKE': 3, 'STANDBY_BACKOFF': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-04T20:47:00 STANDBY  {'HOST_WAKE': 3, 'STANDBY_BACKOFF': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-05T20:47:00 ALIVE    {'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+since day 0: {'HOST_WAKE': 12, 'HOST_UNREACHABLE': 1, 'STANDBY_BACKOFF': 3, 'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1}
+chain problems: none; original 231 lines kept: True; lines added: 20
+
+== four days away, return by HANDOFF
+2026-12-31T20:47:00 ALIVE    {'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+2027-01-01T20:47:00 STANDBY  {'HOST_WAKE': 3, 'HOST_UNREACHABLE': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-02T20:47:00 STANDBY  {'HOST_WAKE': 3, 'STANDBY_BACKOFF': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-03T20:47:00 STANDBY  {'HOST_WAKE': 3, 'STANDBY_BACKOFF': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-04T20:47:00 STANDBY  {'HOST_WAKE': 3, 'STANDBY_BACKOFF': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-05T20:47:00 ALIVE    {'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+since day 0: {'HOST_WAKE': 12, 'HOST_UNREACHABLE': 1, 'STANDBY_BACKOFF': 3, 'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1}
+chain problems: none; original 231 lines kept: True; lines added: 20
+
+== threshold: last stamp 31 Dec 20:48, pulse 1 Jan 20:47
+2026-12-31T20:47:00 ALIVE    {'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+2027-01-01T20:47:00 ALIVE    {'HOST_PING_OK': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+chain problems: none; original 231 lines kept: True; lines added: 4
+
+== threshold: last stamp 31 Dec 20:46, pulse 1 Jan 20:47
+2026-12-31T20:47:00 ALIVE    {'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+2027-01-01T20:47:00 STANDBY  {'HOST_WAKE': 3, 'HOST_UNREACHABLE': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+chain problems: none; original 231 lines kept: True; lines added: 6
+
+== PROBE (outside the pass mark): PICKUP inside the backoff
+2026-12-31T20:47:00 ALIVE    {'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+2027-01-01T20:47:00 STANDBY  {'HOST_WAKE': 3, 'HOST_UNREACHABLE': 1} | HOST STANDBY: the AI is held until the host returns; nothing to answer.
+2027-01-01T21:00:00 STANDBY  {} | HOST STANDBY_WAIT: the AI is held until the host returns; nothing to answer.
+2027-01-01T21:18:00 ALIVE    {'HOST_RETURNED': 1, 'SESSION_CHALLENGE': 1} | CHALLENGE (attempt 1):
+chain problems: none; original 231 lines kept: True; lines added: 8
+
+heartbeat/data byte-identical: True
+PASS
