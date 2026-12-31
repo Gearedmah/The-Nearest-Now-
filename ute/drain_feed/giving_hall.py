@@ -10,7 +10,7 @@ import numpy as np
 import rooms as R
 
 
-def run(s, bump=0., tilt=0., burst=0., beat=False, kick=0., settle=R.SETTLE, span=R.SPAN, seed=7):
+def run(s, bump=0., tilt=0., burst=0., beat=False, kick=0., kick_len=5., settle=R.SETTLE, span=R.SPAN, seed=7):
     """kick: the rooms time their own bursts: when the rooms' totals differ by more than this share of the
     total, the poorer room takes from the richer at rate R.TAKE for 5 time units (added later; default unchanged).
     beat: with burst, the bursts come on a regular beat (5 time units on, every 5/burst) instead of at random.
@@ -19,7 +19,7 @@ def run(s, bump=0., tilt=0., burst=0., beat=False, kick=0., settle=R.SETTLE, spa
     E, k, w, n, g = s["E"], s["k"], s["w"], s["n"], s["g"]; m = len(E)
     x = np.stack([.2*E, .05*E]); p = np.stack([.6*E, .15*E]); h = np.zeros(m)
     lag = np.round(s["T"]/R.DT).astype(int); L = lag.max() + 1; X = np.repeat(x[None], L, 0); ix = np.arange(m)
-    rng = np.random.default_rng(seed); on = np.zeros(m, bool); left = np.zeros(m); grab = np.zeros(m, int); kicked = np.zeros(m)
+    rng = np.random.default_rng(seed); on = np.zeros(m, bool); left = np.zeros(m); grab = np.zeros(m, int); kicked = np.zeros(m); last = np.full(m, -1.); n_i, s_i, s2_i = np.zeros(m), np.zeros(m), np.zeros(m)
     M0, M = round(settle/R.DT), round((settle + span)/R.DT); worst = 0.
     gap, s1, s2 = np.zeros(m), np.zeros((2, m)), np.zeros((2, m)); tail = []
     press = lambda a, b: np.abs(a - b) > w*np.maximum(a + b, 1e-12)
@@ -36,7 +36,8 @@ def run(s, bump=0., tilt=0., burst=0., beat=False, kick=0., settle=R.SETTLE, spa
             t = on*R.TAKE*p[0]*R.DT; p[0] -= t; p[1] += t
         if kick:
             A, B = x[0] + p[0], x[1] + p[1]; start = (left <= 0) & (np.abs(A - B) > kick*E); grab = np.where(start, np.where(A < B, 0, 1), grab)
-            left = np.where(start, 5., left - R.DT); live = left > 0; kicked += live
+            gapt = i*R.DT - last; ok = start & (last >= 0); n_i += ok; s_i += ok*gapt; s2_i += ok*gapt**2; last = np.where(start, i*R.DT, last)
+            left = np.where(start, kick_len, left - R.DT); live = left > 0; kicked += live
             t = live*R.TAKE*p[1 - grab, ix]*R.DT; p[1 - grab, ix] -= t; p[grab, ix] += t
         give = k*h*R.DT; poor = (x[0] + p[0] > x[1] + p[1]).astype(int); p[poor, ix] += give; h = h - give
         if i >= M0:
@@ -44,7 +45,7 @@ def run(s, bump=0., tilt=0., burst=0., beat=False, kick=0., settle=R.SETTLE, spa
             if i >= M - round(100/R.DT) and i % 50 == 0: tail.append(x[1].copy())
         if i % 500 == 0: worst = max(worst, float(np.abs((x.sum(0) + p.sum(0) + h)/E - 1).max()))
     K = M - M0; moving = (np.sqrt(np.maximum(s2/K - (s1/K)**2, 0)) > 1e-3*E).all(0); even = gap/K
-    return dict(good=(even < .1) & moving, moving=moving, even=even < .1, held=h/E, kicked=kicked/M, worst=worst, tail=np.array(tail))
+    return dict(good=(even < .1) & moving, moving=moving, even=even < .1, held=h/E, kicked=kicked/M, gaps=(n_i, s_i, s2_i), worst=worst, tail=np.array(tail))
 
 
 def main():

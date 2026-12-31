@@ -31,3 +31,8 @@ def test_a_beat_really_takes():
 def test_self_timed_kicks_keep_the_total_and_happen():
     s = R.pick(R.settings(), np.arange(6)); s["E"] = s["E"].copy(); r = H.run(s, kick=.001, settle=0, span=50)
     assert r["worst"] < 1e-9 and r["kicked"].max() > 0
+
+
+def test_kick_length_is_used():
+    s = R.pick(R.settings(), np.arange(6)); a, b = H.run(s, kick=.001, kick_len=5., settle=0, span=50), H.run(s, kick=.001, kick_len=2., settle=0, span=50)
+    assert not np.array_equal(a["kicked"], b["kicked"])
