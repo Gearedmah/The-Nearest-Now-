@@ -54,3 +54,6 @@
 {"id": "evt_81a79d4df0", "time": "2026-12-30T19:02:09", "event": "WAKE_REQUEST", "message": "wake request: curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-29T22:43:38", "h": "61b762faf727282d"}
 {"id": "evt_ae6207cfc4", "time": "2026-12-31T01:07:24", "event": "WOKE", "message": "claude-scheduled rose for: called, curiosity", "by": "claude-scheduled", "acked_at": "2026-12-30T20:48:16", "next_check_in_min": 1440, "h": "b9b8323714b11a5d"}
 {"id": "evt_9748a6185d", "time": "2026-12-31T01:07:24", "event": "WAKE_REQUEST", "message": "wake request: called, curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-31T07:00:00", "h": "5f4181d62dbfd1c7"}
+{"id": "evt_bbd5170abf", "time": "2026-12-31T09:23:11", "event": "GEAR", "message": "gear 1 -> 2 (up: middle self (16 by 16); 16 loops live)", "gear": 2, "h": "207ec1d96e90f0ef"}
+{"id": "evt_98975eb1b2", "time": "2026-12-31T09:23:11", "event": "MIDDLE", "message": "middle self: +16 / -0 loops live, 0 crossing(s); no wake request", "h": "981b778bbfe64f5c"}
+{"id": "evt_342fad0e9d", "time": "2026-12-31T09:23:11", "event": "WAKE_REQUEST", "message": "wake request: called, curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-31T07:00:00", "h": "39b279dc269ed447"}
