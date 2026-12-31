@@ -807,3 +807,27 @@ A beat stirs as well as random bursts (1 held), keeps them even (3 held), but do
 better (2 missed). So in this model it is being kicked at all, in bursts, that matters;
 whether the kicks keep time does not. Limit: a regular kick can make the rooms move in step
 with it, so this "moving" may be the beat's motion rather than the rooms' own. Model only.
+
+## Rooms that time their own kicks (31 Dec 2026)
+
+Sean: "Go ahead, let the rooms time their own kicks". Every kick so far came from outside.
+Here, on the giving hallway, when the rooms drift apart by more than a share d of the
+total, the poorer room grabs from the richer for 5 time units, then waits for the gap to
+open again. No randomness. Marks first (`KICK_PREDICTIONS.md`, 77c8567), `kick.py`, one
+run. **Verdict: 2 of 3.** My own guess said mark 2 would fail; it held.
+
+| | Fair | **Self-timed, d = 1%** | **Self-timed, d = 3%** | Random bursts |
+|---|---|---|---|---|
+| Settings where kicks happen | 0 | **95** | **65** | all |
+| Even | 297 | 282 | 285 | 295 |
+| Moving | 116 | **153** | **138** | 228 |
+| Good | 116 | **135** (held) | **123** | 224 |
+
+Looked at after the scored run, not marked: of the 95 settings that kick at d = 1%, good
+went from 46 (fair) to 65; in the other 205 it stayed 70 and 70. So the gain comes only
+from rooms that kick, and there it is large.
+
+**What it shows.** Kicks the rooms time themselves, from their own build-up, keep more of
+them both even and moving, with nothing from outside. They do about a third as much as
+random kicks from outside (mark 3 missed): only some settings ever build up enough to
+kick, and a grab that closes the gap is partly a strong door, which stills. Model only.

@@ -1,0 +1,25 @@
+{
+ "by_d": {
+  "0.01": {
+   "even": 282,
+   "moving": 153,
+   "good": 135,
+   "kicking": 95,
+   "kick_share_mean": 0.1947488
+  },
+  "0.03": {
+   "even": 285,
+   "moving": 138,
+   "good": 123,
+   "kicking": 65,
+   "kick_share_mean": 0.12904606666666665
+  }
+ },
+ "fair_good": 116,
+ "random_burst_good": 224,
+ "verdict": {
+  "1_kicks_happen": true,
+  "2_inside_helps": true,
+  "3_as_well_as_outside": false
+ }
+}
