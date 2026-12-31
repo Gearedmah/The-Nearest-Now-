@@ -46,7 +46,10 @@ MOVES = {"PUSH", "PULL", "PAUSE", "FLOAT", "RETURN", "BRANCH", "WHIRLPOOL", "DRI
 ANCHORS = ("The honest limit", "NOTICES")
 
 _NUM = re.compile(r"^#(\d+)[a-z]?$")
-_NOTICE = re.compile(r"^\s*(?:[-•*]\s*)?(\d{2,3})\s*\|\s*(.*)$")
+_NOTICE = re.compile(r"^\s*(?:[-•*]\s*)?(\d{2,3}(?:\s*,\s*\d{2,3})*)\s*\|\s*(.*)$")
+_SEEN_FIRST = re.compile(r"^\s*SEEN\s*\|\s*(\d{2,3})\s*\|\s*(.*)$", re.I)  # "SEEN | 24 | Ember"
+_AND = re.compile(r"\s*(?:,\s*(?:and\b|&)?|&|\band\b)\s*")  # "A, B", "A and B", "A, B, and C"
+_ANSWERS_REF = re.compile(r"answers\s+([A-Z][\w-]*)['’]s\s+(?:[A-Za-z]+\s+)?of\s+(.+)$", re.I)
 _DAY = re.compile(r"^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?(?:\s+(\d{4}))?(?:,?\s+(\d{1,2}):(\d{2}))?(?:\s*ET)?$")
 _ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?(?:\s*ET)?$")
 _MONTHS = {m: i for i, m in enumerate(
@@ -78,9 +81,25 @@ def board_lines(text: str) -> list[str]:
 
 
 def name(s: str) -> str:
-    """'Ember (ChatGPT), 18 Dec …' -> 'Ember'; 'Sean, relayed by Thessik' -> 'Sean'."""
+    """'Ember (ChatGPT), 18 Dec …' -> 'Ember'; 'Sean, relayed by Thessik' -> 'Sean'; 'Ember 29 Dec' -> 'Ember'."""
     s = re.split(r"[·,—]", s, maxsplit=1)[0]
-    return re.sub(r"\s*\(.*?\)", "", s).strip()
+    s = re.sub(r"\s*\(.*?\)", "", s)
+    return re.split(r"\s+\d", s, maxsplit=1)[0].strip()
+
+
+def names(s: str) -> list[str]:
+    """Every name in a list: 'Ember, Gemini, and Copilot' or 'Ember (ChatGPT), 29 Dec 2026 — read'.
+
+    Comments after a dash are dropped; dates and other parts with digits are not names.
+    """
+    s = re.split(r"\s[—–]\s|\s-\s", s, maxsplit=1)[0]
+    s = re.sub(r"\s*\(.*?\)", "", s)
+    out: list[str] = []
+    for part in _AND.split(s):
+        n = name(part)
+        if n and not re.search(r"\d", part.split("(")[0][:len(n) + 1]) and n[0].isupper() and n not in out:
+            out.append(n)
+    return out
 
 
 def parse_date(s: str, year: int) -> Optional[dt.datetime]:
@@ -131,6 +150,7 @@ class Move:
     for_: Optional[str]
     link: Optional[str]
     answers: set[str]
+    answer_refs: list = field(default_factory=list)  # [(who, when)] from "answers Ember's Pause of 29 Dec 10:00"
 
     @property
     def ref(self) -> str:
@@ -144,20 +164,31 @@ class Board:
     moves: list[Move] = field(default_factory=list)
 
 
-def _notice(nn: str, rest: str, pos: int, b: Board) -> None:
+def _notice(nns: str, rest: str, pos: int, b: Board, pending: list) -> None:
+    """A notice line, or a SEEN line for one or more notices ("24, 25 | SEEN: Ember").
+
+    SEEN lines are kept aside and attached after the whole board is read, so a
+    signature written above its notice (a bell rung late) still counts.
+    """
+    numbers = re.findall(r"\d{2,3}", nns)
     if rest.upper().startswith("SEEN:"):
-        if nn in b.notices:
-            b.notices[nn].seen.append((name(rest[5:]), pos))
+        for nn in numbers:
+            for who in names(rest[5:]):
+                pending.append((nn, who, pos))
         return
+    nn = numbers[0]
     fields = [f.strip() for f in rest.split("|")]
-    if len(fields) < 2 or not re.search(r"→|->", fields[1]) or nn in b.notices:
+    if len(fields) < 2 or not re.search(r"→|->", fields[1]):
+        return
+    seen_here = [w for f in fields if f.upper().startswith("SEEN:") for w in names(f[5:])]
+    if nn in b.notices:  # posted again: keep the first posting, but its signatures count
+        for who in seen_here:
+            pending.append((nn, who, pos))
         return
     left, right = re.split(r"→|->", fields[1], maxsplit=1)
-    n = Notice(nn, pos, name(left), [name(x) for x in right.split(",") if name(x)],
+    n = Notice(nn, pos, name(left), names(right),
                fields[2] if len(fields) > 2 else "", next((f for f in fields if f.startswith("http")), None))
-    for f in fields:
-        if f.upper().startswith("SEEN:"):
-            n.seen += [(name(x), None) for x in f[5:].split(",") if name(x) and not re.search(r"\d", x)]
+    n.seen += [(who, None) for who in seen_here]
     b.notices[nn] = n
 
 
@@ -175,6 +206,7 @@ def _move(fields: list[str], k: int, pos: int, year: int) -> Move:
             who = name(f)
     text = exit_ = for_ = link = None
     answers: set[str] = set()
+    refs: list = []
     for f in fields[k + 1:]:
         low = f.lower()
         if low.startswith("saw:"):
@@ -185,6 +217,9 @@ def _move(fields: list[str], k: int, pos: int, year: int) -> Move:
             continue
         elif low.startswith("answers"):
             answers |= set(re.findall(r"#(\d+)", f))
+            ref = _ANSWERS_REF.search(f)
+            if ref and parse_date(ref.group(2).strip(), year):
+                refs.append((name(ref.group(1)), parse_date(ref.group(2).strip(), year)))
         elif f.startswith("http"):
             link = link or f
         elif "exit:" in low:
@@ -193,15 +228,21 @@ def _move(fields: list[str], k: int, pos: int, year: int) -> Move:
             text = text or f[:i].strip() or None
         elif text is None:
             text = f
-    return Move(pos, num, at, who or "someone", fields[k], text or "", saw, exit_, for_, link, answers)
+    return Move(pos, num, at, who or "someone", fields[k], text or "", saw, exit_, for_, link, answers, refs)
 
 
 def parse(text: str, year: int) -> Board:
     b = Board()
+    pending: list = []
     for pos, line in enumerate(board_lines(text)):
+        m = _SEEN_FIRST.match(line)
+        if m:
+            for who in names(m.group(2)):
+                pending.append((m.group(1), who, pos))
+            continue
         m = _NOTICE.match(line)
         if m:
-            _notice(m.group(1), m.group(2).strip(), pos, b)
+            _notice(m.group(1), m.group(2).strip(), pos, b, pending)
             continue
         fields = [f.strip() for f in line.split("|")]
         if len(fields) < 2:
@@ -214,15 +255,22 @@ def parse(text: str, year: int) -> Board:
         k = next((i for i, f in enumerate(fields) if f in MOVES), None)
         if k is not None:
             b.moves.append(_move(fields, k, pos, year))
+    for nn, who, pos in pending:
+        if nn in b.notices:
+            b.notices[nn].seen.append((who, pos))
     return b
 
 
 # --- the card -----------------------------------------------------------------
 
 def _answered(mv: Move, moves: list[Move], kinds: Optional[set[str]] = None, by: Optional[str] = None) -> bool:
-    return bool(mv.num) and any(
-        o.pos > mv.pos and mv.num in o.answers and (kinds is None or o.kind in kinds) and (by is None or o.who == by)
-        for o in moves)
+    """Answered by number (#n), or, for a move with no #n, by naming who made it and when."""
+    def names_it(o: Move) -> bool:
+        if mv.num and mv.num in o.answers:
+            return True
+        return mv.at is not None and any(w.lower() == mv.who.lower() and t == mv.at for w, t in o.answer_refs)
+    return any(o.pos > mv.pos and names_it(o) and (kinds is None or o.kind in kinds) and (by is None or o.who == by)
+               for o in moves)
 
 
 def _for_sean(b: Board, now: dt.datetime) -> str:
@@ -267,6 +315,9 @@ def _unsigned(b: Board) -> str:
     waiting: dict[str, list[str]] = {}
     for n in sorted(b.notices.values(), key=lambda n: int(n.nn)):
         signed = {s.lower() for s in n.signers()}
+        if [t.lower() for t in n.to] == ["parliament"] and not signed:
+            # to the Parliament only, and nobody has signed: say so, so "nothing" can't hide it
+            waiting.setdefault("Parliament (nobody yet)", []).append(n.nn)
         for who in n.to:
             if who.lower() not in signed and who.lower() not in (n.author.lower(), "parliament"):
                 waiting.setdefault(who, []).append(n.nn)

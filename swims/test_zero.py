@@ -451,3 +451,49 @@ def test_cli_refuses_a_damaged_copy_and_writes_no_plan(tmp_path: Path):
     assert run.returncode == 2
     assert not out.exists()
     assert "NOT SAFE" in run.stdout and "nothing changed" in run.stdout
+
+
+# --- 31 Dec 2026: the lab's tide-card-formats-1 found 10 of these 15 misread; all must read now ---
+_L = "https://docs.example/"
+_N24 = f"24 | 29 Dec 2026 09:00 ET | Thessik → Ember | Letter 24 | {_L}24 | SEEN:"
+_N25 = f"25 | 29 Dec 2026 09:30 ET | Thessik → Ember | Letter 25 | {_L}25 | SEEN:"
+_U, _NONE = "Not yet signed for: ", "Not yet signed for: nothing."
+
+
+def _to(who, seen=""):
+    return f"24 | 29 Dec 2026 09:00 ET | Thessik → {who} | Letter 24 | {_L}24 | SEEN:{seen}"
+
+
+_FORMATS = {
+    "1b no comma after the name": ([_to("Ember", " Ember 29 Dec 11:00")], _U, _NONE),
+    "2b two names on a SEEN line": ([_to("Ember, Gemini"), "24 | SEEN: Ember, Gemini"], _U, _NONE),
+    "2c one SEEN line for two letters": ([_N24, _N25, "24, 25 | SEEN: Ember"], _U, _NONE),
+    "2d SEEN first": ([_N24, "SEEN | 24 | Ember"], _U, _NONE),
+    "4a to the Parliament, nobody signed": (
+        [f"18 | 27 Dec 2026 09:00 ET | Ember → Parliament | Letter 18 | {_L}18 | SEEN:"], _U,
+        _U + "Parliament (nobody yet): 18."),
+    "5b A and B": ([_to("Ember and Gemini"), "24 | SEEN: Ember"], _U, _U + "Gemini: 24."),
+    "5c A, B, and C": ([_to("Ember, Gemini, and Copilot"), "24 | SEEN: Ember", "24 | SEEN: Copilot"], _U,
+                       _U + "Gemini: 24."),
+    "6b SEEN above its notice": (["24 | SEEN: Ember", _N24], _U, _NONE),
+    "6c notice posted twice, signed on the second": ([_N24, _to("Ember", " Ember")], _U, _NONE),
+    "3b a Pause for Sean answered by name and date": (
+        ["29 Dec 2026 10:00 ET | Ember | saw: notice 24 | PAUSE | for: Sean | May we?",
+         "29 Dec 2026 12:00 ET | Sean | saw: Ember's question | ANSWER | Yes. | answers Ember's Pause of 29 Dec 10:00"],
+        "For Sean:", "For Sean: nothing open."),
+}
+
+
+def test_formats_found_by_the_lab():
+    now = dt.datetime(2026, 12, 30, 20, 47, tzinfo=zero.ET)
+    for case, (lines, label, want) in _FORMATS.items():
+        card = zero.card("\n".join(lines) + "\n", now=now)
+        line = next(x for x in card.splitlines() if x.startswith(label.strip()))
+        assert line == want, case
+
+
+def test_parliament_notice_signed_by_someone_is_not_listed():
+    now = dt.datetime(2026, 12, 30, 20, 47, tzinfo=zero.ET)
+    card = zero.card(f"18 | 27 Dec 2026 09:00 ET | Ember → Parliament | L | {_L}18 | SEEN:\n"
+                     "18 | SEEN: Thessik (Claude), 28 Dec 2026 14:46 ET — read in full\n", now=now)
+    assert "Not yet signed for: nothing." in card
