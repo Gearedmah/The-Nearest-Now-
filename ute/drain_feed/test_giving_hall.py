@@ -6,3 +6,8 @@ import rooms as R
 
 def test_the_total_is_kept():
     assert H.run(R.pick(R.settings(), np.arange(6)), settle=20, span=30)["worst"] < 1e-9
+
+
+def test_tilt_keeps_the_total_and_zero_tilt_changes_nothing():
+    s = R.pick(R.settings(), np.arange(6)); a, b = H.run(s, settle=20, span=30), H.run(s, tilt=0., settle=20, span=30)
+    assert H.run(s, tilt=.05, settle=20, span=30)["worst"] < 1e-9 and np.array_equal(a["tail"], b["tail"])

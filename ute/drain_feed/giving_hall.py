@@ -10,7 +10,8 @@ import numpy as np
 import rooms as R
 
 
-def run(s, bump=0., settle=R.SETTLE, span=R.SPAN):
+def run(s, bump=0., tilt=0., settle=R.SETTLE, span=R.SPAN):
+    """tilt: room B always takes this share of A's store per time unit (0 = fair; added after the scored run, default unchanged)."""
     E, k, w, n, g = s["E"], s["k"], s["w"], s["n"], s["g"]; m = len(E)
     x = np.stack([.2*E, .05*E]); p = np.stack([.6*E, .15*E]); h = np.zeros(m)
     lag = np.round(s["T"]/R.DT).astype(int); L = lag.max() + 1; X = np.repeat(x[None], L, 0); ix = np.arange(m)
@@ -23,6 +24,7 @@ def run(s, bump=0., settle=R.SETTLE, span=R.SPAN):
         x, p = x + R.DT*(make - back), p + R.DT*(back - make)
         for j in (0, 1):                                   # in through the pressure doors, only from a room with more
             a = k*press(p[j], h)*np.maximum(p[j] - h, 0)/2*R.DT; p[j] -= a; h = h + a
+        t = tilt*p[0]*R.DT; p[0] -= t; p[1] += t
         give = k*h*R.DT; poor = (x[0] + p[0] > x[1] + p[1]).astype(int); p[poor, ix] += give; h = h - give
         if i >= M0:
             gap += np.abs(x[0] + p[0] - x[1] - p[1])/E; s1 += x; s2 += x*x
