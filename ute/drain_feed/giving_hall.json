@@ -1,0 +1,14 @@
+{
+ "good": 116,
+ "moving": 116,
+ "even": 297,
+ "bump_felt_in_B": 64,
+ "hallway_holds_median": 0.11801963115071572,
+ "worst_total_drift": 1.4445111773397912e-12,
+ "verdict": {
+  "1_good": true,
+  "2_moving": false,
+  "3_bump": false,
+  "4_beats_still_hallway": true
+ }
+}

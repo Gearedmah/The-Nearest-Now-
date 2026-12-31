@@ -716,3 +716,29 @@ helped least when it had a life of its own, and a plain door between two rooms d
 What might help instead (not tested): a hallway that holds nothing and only passes
 through, which is just the door again; or a hallway that gives back what it takes, the
 "lost half passed on" that `together.py` needed. Model only.
+
+## A hallway that gives back (30 Dec 2026)
+
+The moving hallway kept for itself. So this one keeps nothing for long: rooms with more
+let into it through pressure doors, and it hands what it holds back to whichever room has
+less. Marks first (`GIVING_HALL_PREDICTIONS.md`, dcb7855), `giving_hall.py`, one run.
+**Verdict: 2 of 4 marks held.**
+
+| | Plain door | Still hallway | Moving hallway | **Giving hallway** |
+|---|---|---|---|---|
+| Rooms end even | 165 | 85 | 93 | **297** |
+| Both rooms still moving | 126 | 47 | 29 | **116** |
+| Good (both) | 93 | 33 | 13 | **116** (held) |
+| Bump from A felt in B | 83 | 16 | 6 | **64** |
+
+Marks 1 (good) and 4 (beats the still hallway) held; 2 (moving) and 3 (bump) missed. It
+holds a little: about 12% of the total, median, at the end.
+
+**What it shows.** The best "ours" so far is one that takes only from a room with more and
+gives only to a room with less. It evened the rooms in 297 of 300, nearly all, and good
+rose from 93 to 116. My own guess (near the plain door) was wrong on the good count.
+
+**Why 2 and 3 failed.** The same pull as before: the more evenly it shares, the more it
+stills. It kept slightly fewer rooms moving than the plain door, and a bump had a slower
+path. The good count rose only because nearly every moving room was also even.
+Model only.
