@@ -36,3 +36,8 @@ def test_self_timed_kicks_keep_the_total_and_happen():
 def test_kick_length_is_used():
     s = R.pick(R.settings(), np.arange(6)); a, b = H.run(s, kick=.001, kick_len=5., settle=0, span=50), H.run(s, kick=.001, kick_len=2., settle=0, span=50)
     assert not np.array_equal(a["kicked"], b["kicked"])
+
+
+def test_an_overshooting_kick_stops_by_itself_and_keeps_the_total():
+    s = R.pick(R.settings(), np.arange(6)); r = H.run(s, kick=.001, over=.5, settle=0, span=50)
+    assert r["worst"] < 1e-9 and 0 < r["kicked"].max() < 1

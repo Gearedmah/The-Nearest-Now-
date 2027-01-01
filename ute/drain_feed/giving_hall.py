@@ -10,8 +10,10 @@ import numpy as np
 import rooms as R
 
 
-def run(s, bump=0., tilt=0., burst=0., beat=False, kick=0., kick_len=5., settle=R.SETTLE, span=R.SPAN, seed=7):
-    """kick: the rooms time their own bursts: when the rooms' totals differ by more than this share of the
+def run(s, bump=0., tilt=0., burst=0., beat=False, kick=0., kick_len=5., over=0., rate=R.TAKE, settle=R.SETTLE, span=R.SPAN, seed=7):
+    """over: with kick, a kick has no set length: it runs until the grabbing room is ahead by over*kick of the
+    total (past even), then stops; the next starts when the gap passes kick again. rate: how fast a kick takes.
+    kick: the rooms time their own bursts: when the rooms' totals differ by more than this share of the
     total, the poorer room takes from the richer at rate R.TAKE for 5 time units (added later; default unchanged).
     beat: with burst, the bursts come on a regular beat (5 time units on, every 5/burst) instead of at random.
     burst: tilt, but taken in bursts of rate R.TAKE lasting about 5 time units, on this share of the time (added later; default unchanged).
@@ -37,8 +39,11 @@ def run(s, bump=0., tilt=0., burst=0., beat=False, kick=0., kick_len=5., settle=
         if kick:
             A, B = x[0] + p[0], x[1] + p[1]; start = (left <= 0) & (np.abs(A - B) > kick*E); grab = np.where(start, np.where(A < B, 0, 1), grab)
             gapt = i*R.DT - last; ok = start & (last >= 0); n_i += ok; s_i += ok*gapt; s2_i += ok*gapt**2; last = np.where(start, i*R.DT, last)
-            left = np.where(start, kick_len, left - R.DT); live = left > 0; kicked += live
-            t = live*R.TAKE*p[1 - grab, ix]*R.DT; p[1 - grab, ix] -= t; p[grab, ix] += t
+            if over:
+                ahead = np.where(grab == 0, A - B, B - A); left = np.where(start, 1., np.where(ahead > over*kick*E, 0., left))
+            else: left = np.where(start, kick_len, left - R.DT)
+            live = left > 0; kicked += live
+            t = live*rate*p[1 - grab, ix]*R.DT; p[1 - grab, ix] -= t; p[grab, ix] += t
         give = k*h*R.DT; poor = (x[0] + p[0] > x[1] + p[1]).astype(int); p[poor, ix] += give; h = h - give
         if i >= M0:
             gap += np.abs(x[0] + p[0] - x[1] - p[1])/E; s1 += x; s2 += x*x
