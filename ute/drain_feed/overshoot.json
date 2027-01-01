@@ -1,0 +1,23 @@
+{
+ "kicking": 165,
+ "kick_share_median": 0.03604,
+ "interval": 56.10014285714286,
+ "interval_half_rate": 67.28153846153846,
+ "steady_share": 0.0,
+ "interval_spread": [
+  33.84601739130435,
+  56.10014285714286,
+  109.48008571428572
+ ],
+ "even": 300,
+ "moving": 116,
+ "good": 116,
+ "good_half_rate": 116,
+ "verdict": {
+  "1_kicks_happen": true,
+  "2_quiet_spells": true,
+  "3_step_of_its_own": true,
+  "4_steady": false,
+  "5_helps": false
+ }
+}

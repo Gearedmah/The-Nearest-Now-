@@ -857,3 +857,31 @@ and they are always grabbing. Nothing here has a step size of its own, so this t
 nothing yet about the step size of the bangs. A bang would need a kick that empties the
 build-up and then a quiet spell while it builds again: a kick that overshoots, not one
 that only closes the gap. Not tested. Model only.
+
+## A kick that overshoots (1 Jan 2027)
+
+`who_kicks.py` found kicks with no step of their own. A bang, in Sean's picture, empties the
+build-up and then goes quiet. So the kick now runs until the grabbing room is ahead (past
+even), then stops, and waits for the gap to open again. Marks first
+(`OVERSHOOT_PREDICTIONS.md`, 25459a2), `overshoot.py`, one run. **By the letter, 3 of 5
+held (1, 2, 3); read properly, the test found almost no repeating bangs.**
+
+| Mark | Result | |
+|---|---|---|
+| 1. Kicks in 50+ settings | 165 | held, but see below |
+| 2. Quiet spells (kick on under 50% of the time) | 3.6% median | held, but see below |
+| 3. Spacing its own (changes under 20% when kicks take half as fast) | 56.1 → 67.3 (+19.9%) | held, barely, on 4 settings |
+| 4. Steady spacing in half the kickers | 0 | missed |
+| 5. Good at least 131 | 116, the same as fair | missed |
+
+**My mistake in the marks.** They counted kicks over the whole run, settling time included.
+Looked at after the scored run: in 159 of the 165 "kicking" settings there was one kick, at
+the start, from the uneven split I begin with (A holds 80%), and never another. Only 6
+settings kick again, and only 4 have enough kicks to measure a spacing. Marks 2 and 3 rest
+on those few. Marks should have counted only the read window (time 300 on).
+
+**What it does show.** A kick that overshoots settles the rooms so well, with the giving
+hallway, that they almost never drift far enough to kick again: even 300 of 300, moving
+and good unchanged at 116. One bang, then calm. Where kicks do repeat (a handful of
+settings), the spacing is long (34 to 109 time units) and mostly set by the rooms, not by
+how fast a kick takes. Too few to say more. Model only.
