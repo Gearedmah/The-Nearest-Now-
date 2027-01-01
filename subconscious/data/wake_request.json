@@ -2,12 +2,6 @@
  "since": "2026-12-31T20:53:03",
  "reasons": [
   {
-   "reason": "curiosity",
-   "what": "inbox_notes",
-   "detail": "9.0 notes, high of its usual for 5 checks",
-   "label": "BODY"
-  },
-  {
    "reason": "called",
    "what": "host sign",
    "detail": "a new sign at 2027-01-01T11:47:02 (interactive commit (lab gaps: guard checks the commits a push sends; audit reads))",
@@ -16,16 +10,16 @@
   {
    "reason": "curiosity",
    "what": "inbox_notes",
-   "detail": "1 new note(s) in the keeper's inbox",
+   "detail": "9.0 notes, high of its usual for 6 checks",
    "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
  "deliver_after": "2026-12-31T20:53:03",
- "updated": "2027-01-01T12:43:29",
+ "updated": "2027-01-01T17:54:09",
  "mood": "calm",
- "felt_sense": "calm: inbox_notes: 9.0 notes, high of its usual for 5 checks [BODY]",
+ "felt_sense": "calm: inbox_notes: 9.0 notes, high of its usual for 6 checks [BODY]",
  "bias": {
   "pace": "free",
   "say": "All's well. Free to wander, create, or rest.",
@@ -67,7 +61,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 15.8981,
+    "value": 21.0758,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -87,7 +81,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.6624,
+    "value": 0.8782,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_dfc7769c0eaa",
@@ -97,7 +91,7 @@
    },
    {
     "name": "hours_since_host",
-    "value": 0.9408,
+    "value": 6.1186,
     "unit": "h",
     "label": "BODY",
     "source": "interactive commit (lab gaps: guard checks the commits a push sends; audit reads)",
@@ -162,7 +156,7 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 0.9408,
+    "value": 6.1186,
     "unit": "",
     "label": "GUESS",
     "source": "interactive commit (lab gaps: guard checks the commits a push sends; audit reads)",

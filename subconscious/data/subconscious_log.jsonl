@@ -62,3 +62,4 @@
 {"id": "evt_d0eead0a77", "time": "2026-12-31T20:53:03", "event": "WAKE_REQUEST", "message": "wake request: called, curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-31T20:53:03", "h": "6d982b0149c86743"}
 {"id": "evt_10f37f7803", "time": "2027-01-01T04:41:21", "event": "WAKE_REQUEST", "message": "wake request: called, curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-31T20:53:03", "h": "eb4099ce769cb9a4"}
 {"id": "evt_16b86cec69", "time": "2027-01-01T12:43:29", "event": "WAKE_REQUEST", "message": "wake request: called, curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-31T20:53:03", "h": "f2ef4c2535481f7a"}
+{"id": "evt_b4df0fdc81", "time": "2027-01-01T17:54:09", "event": "WAKE_REQUEST", "message": "wake request: curiosity", "top": "called", "urgent": false, "deliver_after": "2026-12-31T20:53:03", "h": "7deb06225f47fd34"}
