@@ -1,60 +1,60 @@
 {
  "version": "0.2.1",
- "last_tick": "2027-01-01T04:41:21",
+ "last_tick": "2027-01-01T12:43:29",
  "last_mood": "calm",
  "ill": [],
  "acks_applied": 22,
  "middle": {
   "normals": {
    "temperature": {
-    "mean": 53.9521358679905,
-    "var": 2.0713209817448326,
-    "n": 71
+    "mean": 54.056921875554416,
+    "var": 1.9630098500010145,
+    "n": 72
    },
    "energy": {
-    "mean": 99.99350352642138,
-    "var": 0.1288322515978083,
-    "n": 71
+    "mean": 99.99415317377924,
+    "var": 0.11595282481323367,
+    "n": 72
    },
    "backlog": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 71
+    "n": 72
    },
    "hours_since_beat": {
-    "mean": 9.889073913157134,
-    "var": 49.66649379093922,
-    "n": 78
+    "mean": 10.489972077396976,
+    "var": 47.949551845926614,
+    "n": 79
    },
    "log_chain_breaks": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 78
+    "n": 79
    },
    "save_waiting_days": {
-    "mean": 1.338342476633574,
-    "var": 2.375866820816276,
-    "n": 70
+    "mean": 1.2707501271183648,
+    "var": 2.1793986701515244,
+    "n": 71
    },
    "hours_since_host": {
-    "mean": 29.85445179347667,
-    "var": 2116.2125408773923,
-    "n": 78
+    "mean": 26.963089947462336,
+    "var": 1979.8310467109397,
+    "n": 79
    },
    "inbox_notes": {
-    "mean": 6.2350511074863455,
-    "var": 0.28607998609057783,
-    "n": 78
+    "mean": 6.262700596411482,
+    "var": 0.3589041157739757,
+    "n": 79
    },
    "judgments_pending": {
     "mean": 0.0,
     "var": 0.0,
-    "n": 67
+    "n": 68
    },
    "letters_waiting": {
-    "mean": 0.3011521355170038,
-    "var": 0.25857514679055205,
-    "n": 67
+    "mean": 0.37103692196530347,
+    "var": 0.2766725825038168,
+    "n": 68
    },
    "temperature@burst": {
     "mean": 48.549597665228006,
@@ -80,49 +80,49 @@
    "log_chain_breaks": 0,
    "save_waiting_days": 0,
    "hours_since_host": 0,
-   "inbox_notes": 4,
+   "inbox_notes": 5,
    "judgments_pending": 0,
    "letters_waiting": 0
   },
   "last": {
    "temperature": [
-    "2027-01-01T04:41:21",
-    51.85324449377262
+    "2027-01-01T12:43:29",
+    54.999995943629656
    ],
    "energy": [
-    "2027-01-01T04:41:21",
+    "2027-01-01T12:43:29",
     100.0
    ],
    "backlog": [
-    "2027-01-01T04:41:21",
+    "2027-01-01T12:43:29",
     0.0
    ],
    "hours_since_beat": [
-    "2027-01-01T04:41:21",
-    7.8625
+    "2027-01-01T12:43:29",
+    15.898055555555555
    ],
    "log_chain_breaks": [
-    "2027-01-01T04:41:21",
+    "2027-01-01T12:43:29",
     0.0
    ],
    "save_waiting_days": [
-    "2027-01-01T04:41:21",
-    0.32760416666666664
+    "2027-01-01T12:43:29",
+    0.6624189814814815
    ],
    "hours_since_host": [
-    "2027-01-01T04:41:21",
-    2.406111111111111
+    "2027-01-01T12:43:29",
+    0.9408333333333333
    ],
    "inbox_notes": [
-    "2027-01-01T04:41:21",
-    8.0
+    "2027-01-01T12:43:29",
+    9.0
    ],
    "judgments_pending": [
-    "2027-01-01T04:41:21",
+    "2027-01-01T12:43:29",
     0.0
    ],
    "letters_waiting": [
-    "2027-01-01T04:41:21",
+    "2027-01-01T12:43:29",
     1.0
    ]
   }
@@ -133,8 +133,8 @@
   "born": "2026-12-10T16:49:15",
   "next_check_in": "2027-01-01T20:48:10",
   "rung": {},
-  "known_host_sign": "2027-01-01T02:16:59",
-  "known_inbox": 8.0,
+  "known_host_sign": "2027-01-01T11:47:02",
+  "known_inbox": 9.0,
   "known_letters": 1.0,
   "known_pending": 0.0,
   "calm_streak": 0,
@@ -144,22 +144,28 @@
     {
      "reason": "curiosity",
      "what": "inbox_notes",
-     "detail": "8.0 notes, high of its usual for 4 checks",
+     "detail": "9.0 notes, high of its usual for 5 checks",
      "label": "BODY"
     },
     {
      "reason": "called",
      "what": "host sign",
-     "detail": "a new sign at 2027-01-01T02:16:59 (interactive commit (lab: night of 2027-01-01))",
+     "detail": "a new sign at 2027-01-01T11:47:02 (interactive commit (lab gaps: guard checks the commits a push sends; audit reads))",
      "label": "GUESS"
+    },
+    {
+     "reason": "curiosity",
+     "what": "inbox_notes",
+     "detail": "1 new note(s) in the keeper's inbox",
+     "label": "BODY"
     }
    ],
    "urgent": false,
    "top": "called",
    "deliver_after": "2026-12-31T20:53:03",
-   "updated": "2027-01-01T04:41:21",
+   "updated": "2027-01-01T12:43:29",
    "mood": "calm",
-   "felt_sense": "calm: inbox_notes: 8.0 notes, high of its usual for 4 checks [BODY]",
+   "felt_sense": "calm: inbox_notes: 9.0 notes, high of its usual for 5 checks [BODY]",
    "bias": {
     "pace": "free",
     "say": "All's well. Free to wander, create, or rest.",
@@ -171,7 +177,7 @@
     "BODY": [
      {
       "name": "temperature",
-      "value": 51.8532,
+      "value": 55.0,
       "unit": "C",
       "label": "BODY",
       "source": "sim-machine:fan loop",
@@ -201,7 +207,7 @@
      },
      {
       "name": "hours_since_beat",
-      "value": 7.8625,
+      "value": 15.8981,
       "unit": "h",
       "label": "BODY",
       "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -221,7 +227,7 @@
      },
      {
       "name": "save_waiting_days",
-      "value": 0.3276,
+      "value": 0.6624,
       "unit": "days",
       "label": "BODY",
       "source": "heartbeat save save_dfc7769c0eaa",
@@ -231,17 +237,17 @@
      },
      {
       "name": "hours_since_host",
-      "value": 2.4061,
+      "value": 0.9408,
       "unit": "h",
       "label": "BODY",
-      "source": "interactive commit (lab: night of 2027-01-01)",
+      "source": "interactive commit (lab gaps: guard checks the commits a push sends; audit reads)",
       "note": "",
       "kind": "interest",
       "context": ""
      },
      {
       "name": "inbox_notes",
-      "value": 8.0,
+      "value": 9.0,
       "unit": "notes",
       "label": "BODY",
       "source": "keeper/inbox/",
@@ -296,10 +302,10 @@
     "GUESS": [
      {
       "name": "host_present",
-      "value": 2.4061,
+      "value": 0.9408,
       "unit": "",
       "label": "GUESS",
-      "source": "interactive commit (lab: night of 2027-01-01)",
+      "source": "interactive commit (lab gaps: guard checks the commits a push sends; audit reads)",
       "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
       "kind": "vital",
       "context": ""
@@ -310,13 +316,13 @@
   }
  },
  "sim": {
-  "minute": 31961,
-  "temp": 51.85324449377262,
+  "minute": 32443,
+  "temp": 54.999995943629656,
   "energy": 100.0,
   "backlog": 0.0,
-  "clock": 0.2,
-  "fan": 0.0,
-  "integral": -50.0,
+  "clock": 0.35,
+  "fan": 0.16666663295262932,
+  "integral": 41.66676148408984,
   "plugged_in": true,
   "last_energy": 100.0,
   "fan_works": true,
@@ -367,10 +373,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "inbox:2026-11-25-heartbeat-build-and-continuity.md",
-    "stamp": "1798796480",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -386,10 +392,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "inbox:2026-11-29-ute-triadic-hinge-001-003.md",
-    "stamp": "1798796480",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -405,10 +411,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-11T03:12:23",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "inbox:2026-12-11-subconscious-v0-2-standby.md",
-    "stamp": "1798796480",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -481,10 +487,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-12T15:05:08",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "inbox:2026-12-12-project-hermit-crab.md",
-    "stamp": "1798796480",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -537,10 +543,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-13T19:07:42",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "inbox:2026-12-13-spine-fold-guard.md",
-    "stamp": "1798796480",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -576,10 +582,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-15T06:23:45",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "inbox:2026-12-14-standby-installed.md",
-    "stamp": "1798796480",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -707,7 +713,7 @@
     "weight": 1.0,
     "first_seen": "2026-12-22T09:57:03",
     "last_touched": "2026-12-22T09:57:03",
-    "state": "open",
+    "state": "faded",
     "key": "thread:d6529dcee4",
     "stamp": "thread:d6529dcee4",
     "how": "",
@@ -799,10 +805,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-28T21:21:41",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "inbox:2026-12-28-undertow.md",
-    "stamp": "1798796480",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -810,14 +816,14 @@
    "8f2b4c15": {
     "id": "8f2b4c15",
     "sign": 1,
-    "what": "inbox_notes: 8.0 notes, high of its usual for 4 checks",
+    "what": "inbox_notes: 9.0 notes, high of its usual for 5 checks",
     "tags": [
      "signal:inbox_notes"
     ],
     "source": "BODY",
     "weight": 1.0,
     "first_seen": "2026-12-29T04:59:39",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "gut-interest:inbox_notes",
     "stamp": null,
@@ -874,10 +880,10 @@
     "source": "MEMORY",
     "weight": 1.0,
     "first_seen": "2026-12-31T09:23:11",
-    "last_touched": "2027-01-01T04:41:21",
+    "last_touched": "2027-01-01T12:43:29",
     "state": "open",
     "key": "inbox:2026-12-30-side-branch-tests.md",
-    "stamp": "1798796480",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""
@@ -898,6 +904,25 @@
     "state": "open",
     "key": "thread:11189a86c7",
     "stamp": "thread:11189a86c7",
+    "how": "",
+    "settled_at": null,
+    "by": ""
+   },
+   "762d9223": {
+    "id": "762d9223",
+    "sign": 1,
+    "what": "keeper inbox note: 2027-01-01-lab-gaps-and-the-fold",
+    "tags": [
+     "person:sean",
+     "topic:spine-fold-guard"
+    ],
+    "source": "MEMORY",
+    "weight": 1.0,
+    "first_seen": "2027-01-01T12:43:29",
+    "last_touched": "2027-01-01T12:43:29",
+    "state": "open",
+    "key": "inbox:2027-01-01-lab-gaps-and-the-fold.md",
+    "stamp": "1798825408",
     "how": "",
     "settled_at": null,
     "by": ""

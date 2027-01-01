@@ -4,22 +4,28 @@
   {
    "reason": "curiosity",
    "what": "inbox_notes",
-   "detail": "8.0 notes, high of its usual for 4 checks",
+   "detail": "9.0 notes, high of its usual for 5 checks",
    "label": "BODY"
   },
   {
    "reason": "called",
    "what": "host sign",
-   "detail": "a new sign at 2027-01-01T02:16:59 (interactive commit (lab: night of 2027-01-01))",
+   "detail": "a new sign at 2027-01-01T11:47:02 (interactive commit (lab gaps: guard checks the commits a push sends; audit reads))",
    "label": "GUESS"
+  },
+  {
+   "reason": "curiosity",
+   "what": "inbox_notes",
+   "detail": "1 new note(s) in the keeper's inbox",
+   "label": "BODY"
   }
  ],
  "urgent": false,
  "top": "called",
  "deliver_after": "2026-12-31T20:53:03",
- "updated": "2027-01-01T04:41:21",
+ "updated": "2027-01-01T12:43:29",
  "mood": "calm",
- "felt_sense": "calm: inbox_notes: 8.0 notes, high of its usual for 4 checks [BODY]",
+ "felt_sense": "calm: inbox_notes: 9.0 notes, high of its usual for 5 checks [BODY]",
  "bias": {
   "pace": "free",
   "say": "All's well. Free to wander, create, or rest.",
@@ -31,7 +37,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 51.8532,
+    "value": 55.0,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -61,7 +67,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 7.8625,
+    "value": 15.8981,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -81,7 +87,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.3276,
+    "value": 0.6624,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_dfc7769c0eaa",
@@ -91,17 +97,17 @@
    },
    {
     "name": "hours_since_host",
-    "value": 2.4061,
+    "value": 0.9408,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (lab: night of 2027-01-01)",
+    "source": "interactive commit (lab gaps: guard checks the commits a push sends; audit reads)",
     "note": "",
     "kind": "interest",
     "context": ""
    },
    {
     "name": "inbox_notes",
-    "value": 8.0,
+    "value": 9.0,
     "unit": "notes",
     "label": "BODY",
     "source": "keeper/inbox/",
@@ -156,10 +162,10 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 2.4061,
+    "value": 0.9408,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (lab: night of 2027-01-01)",
+    "source": "interactive commit (lab gaps: guard checks the commits a push sends; audit reads)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
