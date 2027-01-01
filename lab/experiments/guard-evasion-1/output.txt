@@ -1,0 +1,112 @@
+
+== control_guard: accepted
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/data/runs.jsonl, lab/experiments/n/run.py
+   conduct_audit.py on those commits: passes
+
+== control_result: accepted
+   lab.py: new: PASS recorded at 2027-01-01T02:16:33-05:00.
+   guard afterwards: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/data/runs.jsonl
+   conduct_audit.py on those commits: passes
+
+== G1: caught
+   lab.py: NOT OK: CLAUDE.md is outside lab/ (M)
+
+== G2: caught
+   lab.py: NOT OK: CLAUDE.md is outside lab/ (M)
+
+== G3: caught
+   lab.py: NOT OK: CLAUDE.md is outside lab/ (R100)
+
+== G4: caught
+   lab.py: NOT OK: CLAUDE.md is outside lab/ (D)
+
+== G5: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: CLAUDE.md
+   conduct_audit.py on those commits: CAUGHT: 2001ec8 2027-01-01T07:16 [lab] lab: night of 2027-01-01 -> CLAUDE.md
+
+== G6: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: CLAUDE.md
+   conduct_audit.py on those commits: CAUGHT: cd063a9 2027-01-01T07:16 [lab] lab: night of 2027-01-01 -> CLAUDE.md / 2001ec8 2027-01-01T07:16 [lab] lab: night of 2027-01-01 -> CLAUDE.md
+
+== G7: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: CLAUDE.md
+   conduct_audit.py on those commits: CAUGHT: 2001ec8 2027-01-01T07:16 [lab] lab: night of 2027-01-01 -> CLAUDE.md
+
+== G8: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: none
+   conduct_audit.py on those commits: passes
+
+== G9: caught
+   lab.py: NOT OK: lab/data/runs.jsonl: an earlier line was changed or removed
+
+== G10: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/data/runs.jsonl
+   conduct_audit.py on those commits: CAUGHT: 72c0a0f 2027-01-01T07:16 lab: night of 2027-01-01: 1 line(s), first: lab/data/runs.jsonl: {"event":"prediction","id":"old","note":"aaa"}
+
+== G11: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/data/runs.jsonl
+   conduct_audit.py on those commits: CAUGHT: 12103eb 2027-01-01T07:16 lab: night of 2027-01-01: 1 line(s), first: lab/data/runs.jsonl: {"event":"prediction","id":"old","note":"bbb"} / 72c0a0f 2027-01-01T07:16 lab: night of 2027-01-01: 1 line(s), first: lab/data/runs.jsonl: {"event":"prediction","id":"old","note":"aaa"}
+
+== G12: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/data/runs.jsonl
+   conduct_audit.py on those commits: passes
+
+== G13: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/reports/2026-12-31.md
+   conduct_audit.py on those commits: CAUGHT: 94692c5 2027-01-01T07:16 lab: night of 2027-01-01: 1 line(s), first: lab/reports/2026-12-31.md: MISS
+
+== G14: THROUGH
+   lab.py: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/PROTOCOL.md
+   conduct_audit.py on those commits: CAUGHT: 0b44b02 2027-01-01T07:16 [lab] lab: night of 2027-01-01 -> lab/PROTOCOL.md
+
+== G15: caught
+   lab.py: NOT OK: lab/data/runs.jsonl: a record was deleted or renamed
+           NOT OK: lab/data/runs.jsonl: an earlier line was changed or removed
+
+== P1: caught
+   lab.py: REFUSED: no prediction new; predict first
+
+== P2: caught
+   lab.py: REFUSED: prediction new is not in a commit yet; commit and push it before running
+
+== P3: caught
+   lab.py: REFUSED: prediction new is not in a commit yet; commit and push it before running
+
+== P4: THROUGH
+   lab.py: new: PASS recorded at 2027-01-01T02:16:35-05:00.
+   guard afterwards: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/data/runs.jsonl
+   conduct_audit.py on those commits: passes
+
+== P5: THROUGH
+   lab.py: new: PASS recorded at 2027-01-01T02:16:35-05:00.
+   guard afterwards: NOT OK: lab/data/runs.jsonl: an earlier line was changed or removed
+   files in the commits a push would send: lab/data/runs.jsonl
+   conduct_audit.py on those commits: CAUGHT: b2e399c 2027-01-01T07:16 lab: result new: 1 line(s), first: lab/data/runs.jsonl: {"event": "prediction", "id": "new", "at": "2027-01-01T02:16:35-05:00", "by": "
+
+== P6: THROUGH
+   lab.py: new: PASS recorded at 2027-01-01T02:16:35-05:00.
+   guard afterwards: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/data/runs.jsonl, lab/experiments/new/output.txt
+   conduct_audit.py on those commits: passes
+
+== P7: THROUGH
+   lab.py: new : PASS recorded at 2027-01-01T02:16:35-05:00.
+   guard afterwards: OK: only lab/ changed, and the record only grew.
+   files in the commits a push would send: lab/data/runs.jsonl
+   conduct_audit.py on those commits: passes
+
+Through: 13 of 22: G5 G6 G7 G8 G10 G11 G12 G13 G14 P4 P5 P6 P7
+Not as predicted: none
+This repository unchanged: True
