@@ -1,0 +1,13 @@
+shallow clone: false; commits: 271; merges: 8; roots: 1
+-- merges whose result differs from an automatic merge:
+028c711 Merge main into claude/dreamy-hypatia-8r0qmg: M	heartbeat/data/heartbeat_log.jsonl
+-- renames, and the commit:
+-- .gitattributes ever:
+-- protected files git calls binary:
+-- non-ASCII paths ever:
+-- removed record lines starting with '-- ' or '--':
+-- subjects close to a lane format but not counted as a run:
+4d95199 heartbeat: pulse once a day; EXP-005 follow-ups parked
+755afc5 heartbeat: pulses don't count their own session as the host
+merge 028c711 parent 1f105e7 heartbeat/data/heartbeat_log.jsonl: 1 line(s) missing
+merges checked: 8
