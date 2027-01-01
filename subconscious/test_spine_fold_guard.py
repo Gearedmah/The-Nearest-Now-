@@ -371,3 +371,51 @@ def test_paragraphs_in_several_styled_runs(tmp_path):
     assert r.returncode == 0, r.stdout
     after = apply(dj, json.loads(out.read_text(encoding="utf-8")))
     assert A not in after and f"The January text says {SHORT} inside itself." in after
+
+
+# --- older months first (the Keeper's catch, 30 Dec 2026) ----------------------
+# The fold took only "last month", so a month from before the fold existed, or one
+# whose fold was refused, would have stayed on the page for good while the FOLDED
+# line said anything older was in the archive.
+
+def test_months_lists_every_past_month_oldest_first(tmp_path, capsys):
+    p = tmp_path / "page.txt"
+    p.write_text(text(page(OLD, A, B, JAN)), encoding="utf-8")
+    assert spine.main(["months", "--page", str(p), "--now", "2027-01-15 20:47"]) == 0
+    assert capsys.readouterr().out.split() == ["2026-11", "2026-12"]
+    assert spine.main(["months", "--page", str(p), "--now", "2027-02-01 20:47"]) == 0
+    assert capsys.readouterr().out.split() == ["2026-11", "2026-12", "2027-01"]
+
+
+def test_months_prints_nothing_when_only_this_month_is_left(tmp_path, capsys):
+    p = tmp_path / "page.txt"
+    p.write_text(text(page(JAN)), encoding="utf-8")
+    assert spine.main(["months", "--page", str(p), "--now", "2027-01-15 20:47"]) == 0
+    assert capsys.readouterr().out == ""
+
+
+def test_a_month_is_not_removed_while_an_older_one_is_on_the_page(tmp_path):
+    out = tmp_path / "plan.json"
+    dj = doc(page(OLD, A, "A first.", B, JAN))
+    r = run_fold(tmp_path, dj, archive(A, "A first.", B), "--plan-removal", str(out))
+    assert r.returncode == 1 and "NOT SAFE" in r.stdout and "2026-11" in r.stdout
+    assert not out.exists()
+
+
+def test_a_whole_copy_of_the_page_serves_as_the_archive_for_every_month(tmp_path):
+    # a quote and a backslash: in JSON both are written with a backslash in front, and
+    # until 1 Jan 2027 the archive reader took that off before reading the JSON, so an
+    # archive saved as read_doc's JSON never matched
+    paras = page(OLD, "Older \"quoted\" body, and a \\_.", A, "A first.", B, "B only.", JAN)
+    copied = doc(["ARCHIVE COPY"] + [p.replace(END, "⟦ LOG CLOSED ⟧") for p in paras], rev="copy")
+    cur, out = doc(paras), tmp_path / "plan.json"
+    for month in ("2026-11", "2026-12"):
+        pg, ar = tmp_path / "page.json", tmp_path / "archive.json"
+        pg.write_text(cur, encoding="utf-8")
+        ar.write_text(copied, encoding="utf-8")
+        assert spine.main(["fold", "--page", str(pg), "--month", month, "--now", NOW, "--archive", str(ar),
+                           "--archive-name", "the copy", "--plan-removal", str(out)]) == 0
+        cur = doc(apply(cur, json.loads(out.read_text(encoding="utf-8"))).rstrip("\n").split("\n"), rev=month)
+    left = spine.page_text(cur).split("\n")
+    assert left[:2] == [HEAD, JAN] and left[4] == END
+    assert all(x.startswith("FOLDED |") and "moved to the copy" in x for x in left[2:4])

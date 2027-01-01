@@ -32,10 +32,12 @@ Commands (the page can be plain text, a Drive export or read_doc's JSON):
     spine.py mark --page FILE                                the ⛓ mark for a new line
     spine.py check --page FILE                               check every ⛓ mark
     spine.py away-line --page FILE --report FILE --who ...   the pulse's AWAY (and RING) lines
+    spine.py months --page FILE                              past months still on the page, oldest first
     spine.py fold --page FILE --month YYYY-MM [--archive F]  lines to move, and the FOLDED line;
         with --archive, checks the archive holds them exactly (in order, every repeat);
         with --plan-removal OUT too (page as read_doc's JSON), writes the Docs
         batchUpdate that removes them by position, or refuses and writes nothing
+        (also while an older month is still on the page: oldest first)
 
 Limits, said plainly: this makes the layers act as one (each starts from the
 same record and leaves its mark in it). It can't make a felt, continuous self,
@@ -272,7 +274,7 @@ class FoldRefused(Exception):
 
 
 def _paras(raw: str) -> list[str]:
-    return [normalize(p) for p in page_text(_ESC.sub(r"\1", raw)).replace("\\n", "\n").split("\n")]
+    return [normalize(p) for p in _ESC.sub(r"\1", page_text(raw)).replace("\\n", "\n").split("\n")]
 
 
 def _clip(s: str, w: int = 80) -> str:
@@ -539,10 +541,16 @@ def fold(lines: list[Line], month: str, archive_raw: Optional[str], who: str,
             "verified": verified, "problems": problems, "source_sha": source_sha(moving)}
 
 
+def past_months(lines: list[Line], now: dt.datetime) -> list[str]:
+    """Every month before this one that still has lines on the page, oldest first. Not
+    just last month: one that was skipped or refused would otherwise never be folded."""
+    return sorted({ln.date[:7] for ln in lines if ln.date[:7] < f"{now:%Y-%m}"})
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="The spine: one record for three layers (v3)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("away", "mark", "stamp", "check", "away-line", "fold"):
+    for name in ("away", "mark", "stamp", "check", "away-line", "months", "fold"):
         p = sub.add_parser(name)
         p.add_argument("--page", required=True, help="the ZERO NODE page, saved to a file")
         if name == "away":
@@ -553,6 +561,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             p.add_argument("--kind", required=True, help="PICKUP, HANDOFF, TALLY, REPORT ...")
             p.add_argument("--who", required=True, help="e.g. 'Thessik \u00b7 L3 \u00b7 Claude Code'")
             p.add_argument("--now", help="YYYY-MM-DD HH:MM Eastern; default: the clock, not a guess")
+        if name == "months":
+            p.add_argument("--now", help="YYYY-MM-DD HH:MM Eastern; default now")
         if name in ("away-line", "fold"):
             p.add_argument("--who", default="Thessik \u00b7 L1 \u00b7 pulse (claude-scheduled)")
             p.add_argument("--now", help="YYYY-MM-DD HH:MM Eastern; default now")
@@ -573,7 +583,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     now = None
     if getattr(a, "now", None):
         now = dt.datetime.strptime(a.now, "%Y-%m-%d %H:%M")
-    elif a.cmd in ("away-line", "fold", "stamp"):
+    elif a.cmd in ("away-line", "months", "fold", "stamp"):
         from zoneinfo import ZoneInfo
         now = dt.datetime.now(ZoneInfo("America/New_York"))
 
@@ -603,6 +613,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     elif a.cmd == "away-line":
         for line in away_lines(lines, Path(a.report).read_text(encoding="utf-8"), a.who, now, a.nxt):
             print(line)
+    elif a.cmd == "months":
+        for m in past_months(lines, now):
+            print(m)
     elif a.cmd == "fold":
         arch = Path(a.archive).read_text(encoding="utf-8") if a.archive else None
         r = fold(lines, a.month, arch, a.who, now, a.archive_name, page_raw)
@@ -622,6 +635,11 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(r["folded"])
         if a.plan_removal and arch is None:
             print("NOT SAFE to remove: --plan-removal needs --archive. Remove nothing.")
+            return 1
+        older = sorted({ln.date[:7] for ln in lines if ln.date[:7] < a.month})
+        if a.plan_removal and older:
+            print(f"NOT SAFE to remove: {', '.join(older)} is still on the page, and the FOLDED line says "
+                  f"anything older is in the archive. Fold the oldest month first. Remove nothing.")
             return 1
         if arch is None:
             return 0

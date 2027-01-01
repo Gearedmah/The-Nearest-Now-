@@ -315,34 +315,53 @@ lines, each on its own line, then `⟦LOG+⟧`), the same way the keeper does. K
 from counting as signs that Sean was here. Never change or remove a line
 someone else wrote.
 
-**On the 1st of a month, fold the last month** so the page stays small enough
-to read. Only if the Drive and Docs tools can create and write a doc; if not,
-skip it and say so in step 6.
+**Fold past months** so the page stays small enough to read. With the fresh page
+saved (after your lines above are on it), run:
 
-1. `python3 subconscious/spine.py fold --page /path/to/fresh/page --month YYYY-MM`
-   lists last month's spine lines, word for word, each followed by the
-   paragraphs under it (an ADDENDUM's text, a `✎` correction): they belong to
-   the line and move with it.
-2. Append them, in order, to the Google Doc "ZERO NODE · seam log archive" in
-   the same Drive folder as the page (create it the first time, with one first
-   line saying what it is). Read the archive back and save it.
-3. Read the page again with `read_doc` and save its JSON as it came (the
-   positions and the revision are in it), then run
+```
+python3 subconscious/spine.py months --page /path/to/fresh/page
+```
+
+It prints every month before this one that still has lines on the page, oldest
+first. If it prints nothing, there is nothing to fold: skip the rest. Usually it
+prints last month, on the 1st. If a fold was refused or skipped, the month shows
+up again the next evening, so no month is left behind (until 1 Jan 2027 this said
+"fold the last month", and November, older than the fold, would never have moved).
+Only if the Drive and Docs tools can copy and write a doc; if not, skip it and say
+so in step 6.
+
+1. **Copy the page; don't retype it.** The archive is a copy of the whole page, so
+   every word, link and repeat comes along. Its title is "ZERO NODE · seam log
+   archive · through YYYY-MM", with the newest month `months` printed. Look for
+   that title in Drive first (`search_files`) and use the one that is there; if
+   there is none, make it with `copy_file` (file id
+   `1_4rkq3mDXW8YZ-hVNrYIStafLKaI3Hls9Fbg0hDTipI`, that title, no `parentId`, so it
+   lands beside the page).
+2. In the **copy** only (check the id: not the page's), one `update_doc` call, if
+   it hasn't been done: `insertText` at index 1, "ARCHIVE COPY, for reading only.
+   The live page is ZERO NODE · Thessik (Claude) — start here." and a line break;
+   then `replaceAllText` of `⟦LOG+⟧` with `⟦ LOG CLOSED ⟧`, so no one adds lines there.
+3. Read the copy with `read_doc` and save its JSON as it came. (Not
+   `read_file_content`: it writes links out as markdown, and the check then fails.)
+4. For each month, oldest first: read the page again with `read_doc`, save its JSON
+   as it came (the positions and the revision are in it), then run
    `python3 subconscious/spine.py fold --page /path/to/page.json --month YYYY-MM
-   --archive /path/to/archive --plan-removal /tmp/fold_plan.json`. It checks
-   that the archive holds every moved line and paragraph, in page order, with
-   every repeat, and only then writes the plan.
-4. Only if it says "Safe to remove from the page, by position only", send
+   --archive /path/to/copy.json --archive-name "<the copy's title>"
+   --plan-removal /tmp/fold_plan.json`. It checks that the copy holds every moved
+   line and paragraph, in page order, with every repeat, and that no older month is
+   still on the page, and only then writes the plan.
+5. Only if it says "Safe to remove from the page, by position only", send
    `/tmp/fold_plan.json` as one `update_doc` call: its `documentId`, its
    `requests` and its `writeControl`, unchanged. It deletes the moved blocks by
    position and appends the FOLDED line. Never remove page lines by their text
    (`replaceAllText` with an empty replacement): it also cuts the same words
    out of longer paragraphs that stay. If the fold says "NOT SAFE", if Docs
    refuses the call (the page changed after the read), or if any step fails,
-   leave the page as it is, don't retry, and say so in step 6 with the reason
-   it printed. Nothing is erased: the archive holds every line.
-5. Read the page again and run the fold for the same month without
-   `--archive`: it should list 0 lines. If not, say so in step 6.
+   leave the page as it is, don't retry, don't go on to a newer month, and say so
+   in step 6 with the reason it printed. Nothing is erased: the copy holds every
+   line, and the next pulse tries again.
+6. Read the page again and run `months` once more: it should print nothing. If
+   not, say so in step 6 of this file.
 
 ## Outside the format
 

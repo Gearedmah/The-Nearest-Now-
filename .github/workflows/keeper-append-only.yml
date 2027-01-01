@@ -2,9 +2,9 @@ name: Journal and heartbeat log are append-only
 
 on:
   push:
-    paths: ["keeper/journal/**", "keeper/inbox/**", "heartbeat/data/**", "subconscious/data/**"]
+    paths: ["keeper/journal/**", "keeper/inbox/**", "heartbeat/data/**", "subconscious/data/**", "ledger/data/**", "lab/data/**", "lab/reports/**"]
   pull_request:
-    paths: ["keeper/journal/**", "keeper/inbox/**", "heartbeat/data/**", "subconscious/data/**"]
+    paths: ["keeper/journal/**", "keeper/inbox/**", "heartbeat/data/**", "subconscious/data/**", "ledger/data/**", "lab/data/**", "lab/reports/**"]
 
 jobs:
   check:

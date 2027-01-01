@@ -32,7 +32,7 @@ PROTECTED = [
 
 def git(*args):
     return subprocess.run(
-        ["git", *args], check=True, capture_output=True, text=True
+        ["git", "-c", "core.quotePath=false", *args], check=True, capture_output=True, text=True
     ).stdout
 
 
@@ -52,16 +52,19 @@ def main():
 
     problems = []
 
-    status = git("diff", "-M", "--name-status", *rev_args, "--", *PROTECTED)
+    status = git("diff", "--no-renames", "--name-status", *rev_args, "--", *PROTECTED)
     for line in status.splitlines():
         code, *paths = line.split("\t")
         if code[0] in "DR":
             problems.append(f"{code[0]} {' -> '.join(paths)}: file removed or renamed")
 
-    numstat = git("diff", "--numstat", *rev_args, "--", *PROTECTED)
+    numstat = git("diff", "--no-renames", "--numstat", *rev_args, "--", *PROTECTED)
     for line in numstat.splitlines():
         added, deleted, path = line.split("\t", 2)
-        if deleted not in ("0", "-") and not any(path in p for p in problems):
+        if deleted == "-":
+            # a NUL byte or a .gitattributes line: git then counts no lines at all
+            problems.append(f"{path}: git calls it binary, so its lines can't be checked")
+        elif deleted != "0" and not any(path in p for p in problems):
             problems.append(f"{path}: {deleted} line(s) removed or changed")
 
     if problems:

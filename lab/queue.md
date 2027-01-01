@@ -75,6 +75,7 @@ R3, R4 and R6 to R9 of audit-evasion-1, with no false alarm on the whole real
 history except merge 028c711? Build it as a copy under lab/experiments/, with
 new cases written before the change. Real world next: a working session decides
 whether to change the audit.
+settled 2027-01-01 by a working session, not a lab run: the audit is changed (keeper/inbox/2027-01-01-lab-gaps-and-the-fold.md)
 
 ## guard-fix · proposed
 Would a copy of lab.py whose guard checks each commit in origin/main..HEAD, and
@@ -82,3 +83,4 @@ the one-prediction-one-result order in runs.jsonl, catch G5, G6, G10 to G14, P6
 and P7 of guard-evasion-1 and still accept every real lab night so far? Build it
 as a copy under lab/experiments/. Real world next: a working session decides
 whether to change lab.py. A lab run should not change its own guard.
+settled 2027-01-01 by a working session, not a lab run: the guard is changed (same note)

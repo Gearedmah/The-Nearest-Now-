@@ -7,11 +7,15 @@ The rules are in lab/PROTOCOL.md. This file enforces the parts code can enforce:
   predict  records a prediction (question, method, pass mark, what a pass would and
            wouldn't show). Refuses a duplicate id.
   result   records PASS / MISS / VOID for a prediction. Refuses unless the prediction is
-           already in a commit (so it was written before the run, and git shows it), and
-           refuses a second result for the same id (no new bar after a miss).
+           already on GitHub's main, word for word (so it was written before the run, and
+           anyone can see it was), and refuses a second result for the same id (no new bar
+           after a miss).
   report   writes lab/reports/YYYY-MM-DD.md for one night, from the record.
-  guard    passes only if every change since BASE is under lab/ and no line of
-           lab/data/runs.jsonl was changed or removed. Run it before every push.
+  guard    passes only if every commit a push would send, and whatever is not committed
+           yet, changes only lab/, keeps every line of lab/data/runs.jsonl and every old
+           report, leaves the lab's own rules and this file alone, and holds one
+           prediction, then at most one result, per id. It looks up main on GitHub first.
+           Run it before every push.
 
 Nothing is recorded while lab/STOP exists.
 
@@ -26,10 +30,11 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +44,11 @@ REPORTS = HERE / "reports"
 STOP = HERE / "STOP"
 ET = ZoneInfo("America/New_York")
 OUTCOMES = ("PASS", "MISS", "VOID")
+RECORD = "lab/data/runs.jsonl"
+# what a lab run works under; only a working session changes these
+OWN_RULES = ("lab/PROTOCOL.md", "lab/LAB.md", "lab/lab.py", "lab/test_lab.py")
+# ids are plain, so that no two can look alike ("x" and "x ")
+ID = re.compile(r"[a-z0-9][a-z0-9._-]*")
 
 
 class Refused(Exception):
@@ -68,11 +78,19 @@ def _git(*args: str, cwd: Path = ROOT) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
 
 
-def committed_runs(cwd: Path = ROOT) -> list[dict[str, Any]]:
-    """The record as it is in HEAD (what git can show was written before now)."""
-    rel = RUNS.relative_to(ROOT).as_posix() if RUNS.is_relative_to(ROOT) else "lab/data/runs.jsonl"
+def fetch_main(cwd: Path = ROOT) -> None:
+    """Bring origin/main up to date, whatever the local copy of it says."""
     try:
-        text = _git("show", f"HEAD:{rel}", cwd=cwd)
+        _git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main", cwd=cwd)
+    except subprocess.CalledProcessError as e:
+        why = (e.stderr or "").strip().replace("\n", " ") or "no reason given"
+        raise Refused(f"main could not be read from GitHub, so nothing can be checked against it ({why})")
+
+
+def committed_runs(cwd: Path = ROOT, rev: str = "origin/main") -> list[dict[str, Any]]:
+    """The record as main on GitHub holds it: what anyone can see was written before now."""
+    try:
+        text = _git("show", f"{rev}:{RECORD}", cwd=cwd)
     except subprocess.CalledProcessError:
         return []
     return [json.loads(x) for x in text.splitlines() if x.strip()]
@@ -89,6 +107,8 @@ def predict(pid: str, question: str, method: str, pass_mark: str, shows: str, by
     _check_stop(stop)
     if not all(x.strip() for x in (pid, question, method, pass_mark, shows)):
         raise Refused("a prediction needs an id, a question, a method, a pass mark and what a pass shows")
+    if not ID.fullmatch(pid):
+        raise Refused(f"id {pid!r}: use small letters, digits, dots, dashes and underscores only")
     if any(r.get("id") == pid for r in read(path)):
         raise Refused(f"{pid} already exists; a new test needs a new id and its own reasons")
     rec = {"event": "prediction", "id": pid, "at": (when or now()).isoformat(timespec="seconds"),
@@ -104,10 +124,14 @@ def result(pid: str, outcome: str, observed: str, real_world: str, by: str, comm
     if outcome not in OUTCOMES:
         raise Refused(f"outcome must be one of {', '.join(OUTCOMES)}")
     runs = read(path)
-    if not any(r.get("event") == "prediction" and r.get("id") == pid for r in runs):
+    mine = [r for r in runs if r.get("event") == "prediction" and r.get("id") == pid]
+    if not mine:
         raise Refused(f"no prediction {pid}; predict first")
-    if not any(r.get("event") == "prediction" and r.get("id") == pid for r in committed):
-        raise Refused(f"prediction {pid} is not in a commit yet; commit and push it before running")
+    pushed = [r for r in committed if r.get("event") == "prediction" and r.get("id") == pid]
+    if not pushed:
+        raise Refused(f"prediction {pid} is not in a commit on main yet; commit and push it before running")
+    if mine != pushed:
+        raise Refused(f"prediction {pid} was changed since it was pushed; put it back as it was")
     if any(r.get("event") == "result" and r.get("id") == pid for r in runs):
         raise Refused(f"{pid} already has a result; a miss stays a miss (new test, new id)")
     if not observed.strip() or not real_world.strip():
@@ -144,27 +168,95 @@ def report(date: str, path: Path = RUNS) -> str:
     return "\n".join(out)
 
 
-def guard(base: str, cwd: Path = ROOT) -> list[str]:
-    """Problems with the changes since BASE (empty list = fine to push)."""
+def _changes(*diff: str, cwd: Path) -> list[tuple[str, str]]:
+    """(status, path) for each file; a rename is a removal and an addition."""
+    raw = _git(*diff, "-z", "--no-renames", "--name-status", cwd=cwd).split("\0")
+    return list(zip(raw[::2], raw[1::2]))
+
+
+def _record_at(rev: str, cwd: Path) -> list[bytes]:
+    """The record's lines in a commit, or in the index (rev "")."""
+    r = subprocess.run(["git", "show", f"{rev}:{RECORD}"], cwd=cwd, capture_output=True)
+    return _split(r.stdout) if r.returncode == 0 else []
+
+
+def _split(raw: bytes) -> list[bytes]:
+    lines = raw.split(b"\n")
+    return lines[:-1] if lines[-1] == b"" else lines
+
+
+def _check_step(changed: list[tuple[str, str]], before: list[bytes], after: list[bytes],
+                has_experiment: Callable[[str], bool]) -> list[str]:
+    """What is wrong with one step: a commit, or what is not committed yet."""
     problems = []
-    changed = _git("diff", "--name-status", base, "--", ".", cwd=cwd).splitlines()
-    changed += [f"?\t{x}" for x in _git("ls-files", "--others", "--exclude-standard", cwd=cwd).splitlines()]
-    for row in changed:
-        parts = row.split("\t")
-        status, names = parts[0], parts[1:]
-        for n in names:
-            if not n.startswith("lab/"):
-                problems.append(f"{n} is outside lab/ ({status})")
-        if status.startswith(("D", "R")) and any(n.startswith(("lab/data/", "lab/reports/")) for n in names):
-            problems.append(f"{' '.join(names)}: a record was deleted or renamed")
+    for status, n in changed:
+        if not n.startswith("lab/"):
+            problems.append(f"{n} is outside lab/ ({status})")
+        elif n in OWN_RULES:
+            problems.append(f"{n} is one of the lab's own rules; only a working session changes it")
+        elif n == "lab/STOP" and status == "D":
+            problems.append("lab/STOP was removed; only a working session does that")
+        elif n.startswith("lab/reports/") and status != "A":
+            problems.append(f"{n}: an old report was changed or removed")
+        elif n.startswith("lab/data/") and status == "D":
+            problems.append(f"{n}: a record was deleted or renamed")
+    if after[:len(before)] != before:
+        problems.append(f"{RECORD}: an earlier line was changed or removed")
+        return problems
     try:
-        before = _git("show", f"{base}:lab/data/runs.jsonl", cwd=cwd).splitlines()
-    except subprocess.CalledProcessError:
-        before = []
-    now_lines = (cwd / "lab/data/runs.jsonl").read_text(encoding="utf-8").splitlines() \
-        if (cwd / "lab/data/runs.jsonl").exists() else []
-    if now_lines[:len(before)] != before:
-        problems.append("lab/data/runs.jsonl: an earlier line was changed or removed")
+        old = [json.loads(x) for x in before if x.strip()]
+        new = [json.loads(x) for x in after[len(before):] if x.strip()]
+    except ValueError:
+        return problems + [f"{RECORD}: a line is not JSON"]
+    predicted = {r.get("id") for r in old if r.get("event") == "prediction"}
+    done = {r.get("id") for r in old if r.get("event") == "result"}
+    for r in new:
+        pid = r.get("id")
+        if r.get("event") == "prediction":
+            if not ID.fullmatch(str(pid)):
+                problems.append(f"{RECORD}: id {pid!r} is not a plain id")
+            elif pid in predicted or any(x.get("id") == pid and x is not r and x.get("event") == "prediction"
+                                         for x in new):
+                problems.append(f"{RECORD}: {pid} is predicted twice")
+            elif has_experiment(pid):
+                problems.append(f"{RECORD}: {pid} was predicted with or after files in lab/experiments/{pid}/")
+        elif r.get("event") == "result":
+            if pid not in predicted:
+                problems.append(f"{RECORD}: a result for {pid!r} with no prediction in an earlier commit")
+            if pid in done:
+                problems.append(f"{RECORD}: a second result for {pid}")
+            done.add(pid)
+    return problems
+
+
+def guard(base: str, cwd: Path = ROOT) -> list[str]:
+    """Problems with the changes since BASE (empty list = fine to push).
+
+    A push sends commits, not the working copy, so each commit after BASE is checked by
+    itself (one that breaks a rule and the next that puts it back are both sent), then what
+    is staged, then what is in the working copy (lab, guard-evasion-1, 1 Jan 2027)."""
+    if subprocess.run(["git", "merge-base", "--is-ancestor", base, "HEAD"], cwd=cwd,
+                      capture_output=True).returncode != 0:
+        return [f"{base} has commits this copy doesn't: git pull --rebase origin main, then run guard again"]
+    problems = []
+    for row in _git("rev-list", "--reverse", "--parents", f"{base}..HEAD", cwd=cwd).splitlines():
+        sha, *parents = row.split()
+        at = f"commit {sha[:7]}: "
+        if len(parents) != 1:
+            problems.append(at + "a merge; a lab run rebases instead (git pull --rebase)")
+            continue
+        problems += [at + p for p in _check_step(
+            _changes("diff-tree", "-r", "--no-commit-id", parents[0], sha, cwd=cwd),
+            _record_at(parents[0], cwd), _record_at(sha, cwd),
+            lambda pid, sha=sha: bool(_git("ls-tree", sha, f"lab/experiments/{pid}/", cwd=cwd)))]
+    head = _record_at("HEAD", cwd)
+    problems += ["staged: " + p for p in _check_step(
+        _changes("diff", "--cached", "HEAD", cwd=cwd), head, _record_at("", cwd), lambda pid: False)]
+    here = _changes("diff", "HEAD", cwd=cwd)
+    here += [("A", n) for n in _git("ls-files", "--others", "--exclude-standard", "-z", cwd=cwd).split("\0") if n]
+    work = cwd / RECORD
+    problems += ["not committed: " + p for p in _check_step(
+        here, head, _split(work.read_bytes()) if work.exists() else [], lambda pid: False)]
     return problems
 
 
@@ -189,6 +281,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             rec = predict(a.id, a.question, a.method, a.pass_mark, a.shows, a.by)
             print(f"predicted {rec['id']} at {rec['at']}. Commit and push it before running the experiment.")
         elif a.cmd == "result":
+            fetch_main()
             rec = result(a.id, a.outcome, a.observed, a.real_world, a.by, committed_runs())
             print(f"{rec['id']}: {rec['outcome']} recorded at {rec['at']}.")
         elif a.cmd == "report":
@@ -204,12 +297,18 @@ def main(argv: Optional[list[str]] = None) -> int:
             else:
                 print(text)
         elif a.cmd == "guard":
+            if a.base == "origin/main":
+                try:
+                    fetch_main()
+                except Refused as e:
+                    print("NOT OK:", e)
+                    return 1
             probs = guard(a.base)
             for x in probs:
                 print("NOT OK:", x)
             if probs:
                 return 1
-            print("OK: only lab/ changed, and the record only grew.")
+            print("OK: every commit to push changes only lab/, and the record only grew.")
         elif a.cmd == "status":
             runs = read()
             n_pred = sum(1 for x in runs if x.get("event") == "prediction")

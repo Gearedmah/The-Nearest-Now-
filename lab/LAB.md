@@ -25,8 +25,11 @@ except this file and the protocol.
    items you ran as `done <date>`, by adding a line under each, never deleting
    one. You may add new items as `proposed`. Only a working session marks an
    item `ready`.
-5. **Guard, then push.** `python3 lab/lab.py guard` must print OK. If it
-   doesn't, push nothing more and say exactly what it printed. Commit as
-   `lab: night of YYYY-MM-DD` and push to main.
+5. **Commit, guard, then push.** Commit as `lab: night of YYYY-MM-DD`. Then
+   `python3 lab/lab.py guard` must print OK; it checks every commit the push would
+   send, so run it after committing, before every push (the predict and result
+   pushes too). If it says main has moved on, `git pull --rebase origin main` and
+   run it again. If it prints anything else, push nothing more and say exactly
+   what it printed. Then push to main.
 6. **End** with three lines: what ran, PASS/MISS/VOID for each, and the one
    thing most worth Sean's morning.
