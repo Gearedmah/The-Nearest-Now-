@@ -1,8 +1,7 @@
 {
   "liveness": "ALIVE",
-  "probation_pings": 35,
+  "probation_pings": 36,
   "challenge_history": [
-    "ok 9477",
     "ok 5737",
     "ok 4249",
     "ok 7444",
@@ -21,7 +20,8 @@
     "ok 3949",
     "ok 4254",
     "ok 8303",
-    "ok 9544"
+    "ok 9544",
+    "ok 8183"
   ],
   "standby_entered_at": null,
   "standby_backoff_step": 0,
