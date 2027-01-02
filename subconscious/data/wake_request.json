@@ -4,16 +4,22 @@
   {
    "reason": "curiosity",
    "what": "inbox_notes",
-   "detail": "9.0 notes, high of its usual for 7 checks",
+   "detail": "9.0 notes, high of its usual for 8 checks",
    "label": "BODY"
+  },
+  {
+   "reason": "called",
+   "what": "host sign",
+   "detail": "a new sign at 2027-01-02T02:14:12 (interactive commit (lab: night of 2027-01-02))",
+   "label": "GUESS"
   }
  ],
  "urgent": false,
- "top": "curiosity",
+ "top": "called",
  "deliver_after": "2027-01-01T22:24:48",
- "updated": "2027-01-01T22:24:48",
+ "updated": "2027-01-02T05:49:10",
  "mood": "calm",
- "felt_sense": "calm: inbox_notes: 9.0 notes, high of its usual for 7 checks [BODY]",
+ "felt_sense": "calm: inbox_notes: 9.0 notes, high of its usual for 8 checks [BODY]",
  "bias": {
   "pace": "free",
   "say": "All's well. Free to wander, create, or rest.",
@@ -25,7 +31,7 @@
   "BODY": [
    {
     "name": "temperature",
-    "value": 55.1336,
+    "value": 51.7785,
     "unit": "C",
     "label": "BODY",
     "source": "sim-machine:fan loop",
@@ -55,7 +61,7 @@
    },
    {
     "name": "hours_since_beat",
-    "value": 1.435,
+    "value": 8.8411,
     "unit": "h",
     "label": "BODY",
     "source": "heartbeat/data/heartbeat_log.jsonl",
@@ -75,7 +81,7 @@
    },
    {
     "name": "save_waiting_days",
-    "value": 0.0598,
+    "value": 0.3684,
     "unit": "days",
     "label": "BODY",
     "source": "heartbeat save save_c769a01be8cf",
@@ -85,10 +91,10 @@
    },
    {
     "name": "hours_since_host",
-    "value": 10.6294,
+    "value": 3.5828,
     "unit": "h",
     "label": "BODY",
-    "source": "interactive commit (lab gaps: guard checks the commits a push sends; audit reads)",
+    "source": "interactive commit (lab: night of 2027-01-02)",
     "note": "",
     "kind": "interest",
     "context": ""
@@ -150,10 +156,10 @@
   "GUESS": [
    {
     "name": "host_present",
-    "value": 10.6294,
+    "value": 3.5828,
     "unit": "",
     "label": "GUESS",
-    "source": "interactive commit (lab gaps: guard checks the commits a push sends; audit reads)",
+    "source": "interactive commit (lab: night of 2027-01-02)",
     "note": "a stamp or commit shows a session ran and signed itself, not that Sean was in it",
     "kind": "vital",
     "context": ""
